@@ -292,6 +292,10 @@ const today=()=>new Date().toISOString().slice(0,10);
 
 /* ---------- image library + seasons ---------- */
 const DEF_IMGS=[
+['accesos','poli-accesos.png','Contraseñas y accesos','pose'],
+['dispositivos','poli-dispositivos.png','Dispositivos y datos','pose'],
+['nube','poli-nube.png','Información y nube','pose'],
+['trabajo-remoto','poli-trabajo-remoto.png','Trabajo remoto seguro','pose'],
 ['frena','poli-frena.png','Frena: haz una pausa','pose'],
 ['verifica','poli-verifica.png','Verifica por otro canal','pose'],
 ['reporta','poli-reporta.png','Reporta a tiempo','pose'],
@@ -312,7 +316,7 @@ const DEF_IMGS=[
 ].map(([id,file,label,group])=>({id,file,label,group}));
 const defImgs=()=>DEF_IMGS.map(x=>({...x}));
 function mergeImgs(a){const out=Array.isArray(a)?a.filter(i=>i&&i.id&&i.file&&i.group):[];DEF_IMGS.forEach(d=>{const ex=out.find(i=>i.id===d.id);if(!ex)out.push({...d});else{ex.file=d.file;ex.group=d.group}});return out}
-const ROUTE_IMG={'Phishing':'verifica','Ingeniería social':'frena','Fraudes y pagos':'confirma','Planta y puestos de trabajo':'equipo','Qué hacer ante un incidente':'reporta'};
+const ROUTE_IMG={'Contraseñas y accesos':'accesos','Dispositivos y datos':'dispositivos','Phishing':'verifica','Ingeniería social':'frena','Fraudes y pagos':'confirma','Planta y puestos de trabajo':'equipo','Qué hacer ante un incidente':'reporta'};
 const withImgs=a=>{(a||[]).forEach(r=>{if(r.img===undefined)r.img=ROUTE_IMG[r.k]||''});return a};
 const SEASONS=[
 {k:'normal',label:'Normal',when:'El resto del año',art:null,icon:'transparente'},
