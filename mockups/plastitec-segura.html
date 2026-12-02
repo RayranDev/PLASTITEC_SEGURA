@@ -104,7 +104,7 @@ section.block{margin-top:44px}
 .pledge{background:var(--panel);border:2px solid var(--deep);border-radius:18px;padding:22px;display:grid;gap:12px;box-shadow:4px 5px 0 var(--line);font-size:18px}
 .pledge ul{margin:0;padding-left:22px;display:grid;gap:8px}
 button:disabled{opacity:.55;cursor:not-allowed}
-@media print{.top,footer,.actions,.skip,.say,.stepper,.paper>a,.toast{display:none!important}body{background:#fff}}
+@media print{.top,footer,.actions,.skip,.say,.stepper,.paper>a,.toast,.pb{display:none!important}body{background:#fff}}
 .edgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,32px);align-items:start}
 .edgrid form.ed{max-width:none}
 .pvwrap{position:sticky;top:84px}
@@ -118,6 +118,41 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @container(max-width:600px){.slide{grid-template-columns:1fr}.slide .art{display:none}}
 @media(max-width:900px){.edgrid{grid-template-columns:1fr}.pvwrap{position:static}.pv{max-height:none}}
 .areabox{display:grid;gap:14px;margin-top:16px;max-width:760px}
+nav a.navpoli{border:1.5px solid var(--mid);background:var(--tint)}
+nav a.navpoli img{width:26px;height:26px;border-radius:8px;margin-right:8px;background:#00020a}
+nav a.navpoli[aria-current=page]{background:var(--deep);border-color:var(--deep)}
+/* poli bubble */
+.pb{position:fixed;right:16px;bottom:16px;z-index:7;display:flex;align-items:flex-end;max-width:min(330px,calc(100vw - 24px))}
+.pb[hidden]{display:none}
+.pb-main{display:flex;align-items:flex-end;gap:12px;text-decoration:none;color:inherit;border-radius:18px}
+.pb-msg{position:relative;background:var(--panel);border:1.5px solid var(--deep);border-radius:16px 16px 4px 16px;padding:9px 14px 10px;box-shadow:3px 4px 0 var(--line);display:grid;gap:1px;line-height:1.3;max-width:240px}
+.pb-msg:after{content:"";position:absolute;right:-7px;bottom:11px;width:12px;height:12px;background:var(--panel);border-right:1.5px solid var(--deep);border-top:1.5px solid var(--deep);transform:rotate(45deg)}
+.pb-msg b{font:700 11px Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.pb-msg span{font-size:15px;font-weight:600}
+.pb-msg.swap{animation:pop .35s ease-out}
+.pb-av{width:56px;height:56px;border-radius:14px;background:#00020a;overflow:hidden;border:2px solid var(--bright);flex:none;display:block}
+.pb-av img{width:100%;height:100%;object-fit:cover;display:block}
+.pb-x{position:absolute;top:-14px;left:-10px;min-height:30px;width:30px;padding:0;border-radius:50%;font-size:14px;line-height:1;background:var(--panel)}
+.pv .pb{position:static;max-width:none;justify-content:flex-end}.pv .pb-x{display:none}
+.pbstage{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:34px 16px 16px;display:flex;justify-content:flex-end}
+.pbstage .pb{position:static}
+.pvopt{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--panel)}
+/* admin editors */
+.sec{border:1.5px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px;background:var(--panel);margin:0;min-width:0}
+.sec legend{font-weight:700;padding:0 8px;color:var(--deep)}
+.sec.qb{background:var(--wash)}
+.qhead{display:flex;gap:10px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+.qhead label{flex:1;min-width:200px}
+.mv{display:flex;gap:4px;align-items:center}
+.mv button{min-height:38px;min-width:38px;padding:4px 8px}
+.lst{display:grid;gap:8px}.lst .lbl{font-weight:600}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}
+.li textarea{min-height:56px}
+.chk{border:1.5px solid var(--deep);border-radius:12px;padding:12px 14px;background:var(--panel);display:grid;gap:6px}
+.chk ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.chk li.ok{color:#1d6b40}.chk li.no{color:var(--warn)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:720px){.pb{right:10px;bottom:10px}.pb-av{width:44px;height:44px;border-radius:12px}.pb-msg{max-width:min(205px,calc(100vw - 86px));padding:7px 11px 8px}.pb-msg span{font-size:14px}.pb-main{gap:10px}}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
 .poli-hero{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(18px,4vw,40px);align-items:center;background:linear-gradient(120deg,var(--hero1),var(--hero2));color:#fff;border-radius:20px;padding:clamp(20px,4vw,40px);margin-top:22px}
 .poli-hero .logo{width:220px;height:220px;border-radius:24px;border-width:3px}
@@ -156,7 +191,7 @@ form.ed{display:grid;gap:14px;max-width:720px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 20px;border-radius:12px;z-index:9;max-width:92vw}
 .swatch{display:flex;gap:10px;flex-wrap:wrap}.swatch button{padding:10px 16px}
 .sim{border:2px dashed var(--mid);background:var(--wash);border-radius:12px;padding:14px 18px;display:grid;gap:6px;margin-top:12px}
-footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--sub);font-size:14px}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 100px;color:var(--sub);font-size:14px}
 @media(max-width:720px){.poli-hero{grid-template-columns:1fr}.poli-hero .logo{width:150px;height:150px}.say{grid-template-columns:44px minmax(0,1fr);gap:14px}.say .logo{width:44px;height:44px}.slide{grid-template-columns:1fr;padding-bottom:14px}.slide .art{display:none}.slide,.slide.on{min-height:340px}.carousel{min-height:340px}.tip{grid-template-columns:1fr}.row{grid-template-columns:1fr}.row .acts{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
@@ -169,6 +204,10 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;colo
 </div></header>
 <div class="wrap"><main id="app" tabindex="-1"></main>
 <footer>Plastitec S.A. · Portal de ciberseguridad · Versión de demostración: los datos se guardan solo en este navegador. · <a id="adminlink" class="quiet" href="#admin">Acceso del equipo de TI</a></footer></div>
+<div id="pb" class="pb" hidden>
+ <a class="pb-main" href="#poli"><span class="pb-msg" id="pbMsg"><b id="pbWho">Poli</b><span id="pbText">Conóceme</span></span><span class="pb-av"><img src="assets/poli-avatar.png" alt=""></span></a>
+ <button type="button" class="pb-x" id="pbX" aria-label="Cerrar el mensaje de Poli">✕</button>
+</div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
 (()=>{
@@ -268,6 +307,29 @@ function ACTS(){
  P('Qué hacer ante un incidente','El mismo correo llega a todos','Varios compañeros reciben el mismo correo sospechoso con un adjunto.','¿Qué haces?',2,[['Lo reenvío al grupo para avisar.','Reenviarlo propaga el riesgo.'],['Lo borro y sigo con lo mío.','TI no podría detectar a quién más le llegó.'],['No lo abro, lo reporto a TI con la hora y el asunto, y aviso al equipo por el canal oficial.','Correcto. Un reporte colectivo ayuda a bloquear la campaña.']]);
  return out;
 }
+const AREAS=[
+{k:'Compuesto en granza',what:'Se preparan y mezclan los materiales hasta obtener la granza (el peletizado) con la que se fabrica todo lo demás.',risk:'Las fórmulas y proporciones son información valiosa. Si alguien las copia o las altera, se afecta la calidad del producto y su confidencialidad.',habit:'No envíes fórmulas ni fichas por correo o chat personal. Guárdalas solo en los lugares autorizados.',guide:19},
+{k:'Extrusión',what:'Las máquinas transforman la granza en película, manga y tubo.',risk:'Si alguien cambia los parámetros de una máquina o la detiene por un virus, se pierde producción y material.',habit:'No conectes memorias ni equipos personales a las máquinas. Los cambios de parámetros solo los hace quien está autorizado.',guide:19},
+{k:'Inyección',what:'Se inyectan piezas como los puertos y las tapas twist-off de las bolsas.',risk:'Los programas de las máquinas y de los moldes pueden quedar bloqueados o alterados por un programa malicioso.',habit:'Cualquier carga de programas se pide a TI o a Mantenimiento, nunca desde una memoria USB personal.',guide:12},
+{k:'Soldadura e impresión',what:'Se sueldan las bolsas y se imprime la información del producto, incluido el número de lote.',risk:'Una instrucción de impresión falsa o manipulada puede dejar mal identificado un lote de un producto médico.',habit:'Antes de imprimir una etiqueta «corregida», confirma la versión aprobada con Calidad por el canal de siempre.',guide:5},
+{k:'Cuarto limpio y ensamble',what:'Se arman bolsas, tubos y dispositivos en condiciones controladas.',risk:'Los registros de proceso y de lote son la prueba de que todo se hizo bien. Si se pierden o se alteran, se pierde la trazabilidad.',habit:'Entra siempre con tu propio usuario, bloquea la pantalla y no compartas contraseñas en los puestos.',guide:9},
+{k:'Calidad y trazabilidad',what:'Ensayos, certificados y documentos de cada lote para cada cliente.',risk:'Un correo falso de un «cliente» o «auditor» podría pedir certificados o resultados de ensayos. Entregarlos a quien no corresponde expone información confidencial.',habit:'Verifica quién pide la información y por qué canal. Los certificados se envían solo a contactos registrados.',guide:7},
+{k:'Compras y logística',what:'Se compran materias primas, se reciben y se despachan pedidos.',risk:'Las facturas falsas, los cambios de cuenta y las fichas técnicas trampa llegan justo a esta área.',habit:'Confirma todo cambio de cuenta por el contacto registrado y no abras adjuntos que no esperabas.',guide:8},
+{k:'Administración y apoyo',what:'Finanzas, talento humano, gerencia y sistemas.',risk:'Son el blanco favorito de la suplantación del gerente, los pagos falsos y el robo de datos personales.',habit:'Sigue siempre el proceso de aprobación y protege los datos personales de las personas.',guide:18}
+];
+const defaultPoli=()=>({bubble:true,greeting:'Conóceme',tips:[
+'Frena, verifica, reporta: tres pasos que cuidan a todo el equipo.',
+'¿Un correo con afán y un enlace? Respira y verifica antes de hacer clic.',
+'Tu contraseña es personal: ni a TI ni a tu jefe se la compartes.',
+'Una memoria USB que encontraste no es un regalo: entrégala a TI.',
+'Bloquea tu pantalla cada vez que te levantes: Windows + L.',
+'¿Cambio de cuenta bancaria por correo? Confírmalo con el contacto registrado.',
+'Reportar a tiempo no es una falta: es ayudar a todos.',
+'Ante la duda, pregunta. Es mejor confirmar que lamentar.',
+'Si no reconoces a alguien en una zona restringida, avisa a su responsable.',
+'Una frase larga y fácil de recordar vale más que una clave corta y rara.']});
+function seedRoutes(acts){return TOPICS.map((t,i)=>({id:i,k:t.k,intro:t.intro,why:t.why,lesson:[...t.lesson],impacts:[...t.impacts],commits:[...t.commits],guide:t.guide,pub:true,qs:acts.filter(a=>a.topic===t.k&&a.pub!==false).map(a=>({id:a.id,kind:a.kind==='taller'?'taller':'prueba',title:a.title,scene:a.scene,prompt:a.prompt,options:a.options.map(o=>[o[0],o[1]]),right:a.right}))}))}
+const seedAreas=()=>AREAS.map((a,i)=>({id:i+1,...a,pub:true}));
 const seed=()=>({palette:'clinic',nextId:1000,sugDone:[],sugShown:false,
 news:[
 {id:1,title:'Fichas técnicas sin sorpresas',cat:'Campaña',featured:true,pub:true,date:'2026-12-01',summary:'¿Llegó una nueva ficha de un proveedor? Comprueba el origen antes de llevar ese documento a planta.',body:`Riesgo · Suplantación de proveedores
@@ -508,19 +570,28 @@ Qué hacer
 · Si ya escribiste tu clave en una página dudosa, cámbiala y avisa a TI.
 · Activa la verificación en dos pasos.`}
 ],
-acts:ACTS()});
+routes:seedRoutes(ACTS()),areas:seedAreas(),poli:defaultPoli()});
 const SUGGESTIONS=[
 {id:'s1',source:'INCIBE-CERT (simulación)',cat:'Alerta',title:'Facturas falsas con adjuntos comprimidos',summary:'Circulan correos con facturas en archivos .zip que instalan software malicioso.',body:'Si recibes una factura que no esperabas, no abras el archivo comprimido. Confirma con Compras o con el proveedor por un canal conocido y avisa a TI si algo no coincide.'},
 {id:'s2',source:'ColCERT (simulación)',cat:'Guía',title:'Cómo reconocer una videollamada falsa de un directivo',summary:'Los fraudes por voz o video imitan a jefes para pedir pagos urgentes.',body:'Ante una petición urgente de dinero o de datos, aunque parezca tu jefe, cuelga y vuelve a contactar por el número que ya tenías. Ninguna aprobación de pago debería saltarse el proceso interno.'}];
 let S;
-const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.news)&&Array.isArray(v.acts))return v}catch{}return seed()};
+/* Older saves hold a flat `acts` list and no routes/areas/poli: fold them into the new model without touching the news. */
+function migrate(v){
+ if(!Array.isArray(v.routes))v.routes=seedRoutes(Array.isArray(v.acts)?v.acts:[]);
+ delete v.acts;
+ if(!Array.isArray(v.areas))v.areas=seedAreas();
+ const dp=defaultPoli();v.poli=Object.assign(dp,v.poli&&typeof v.poli==='object'?v.poli:{});
+ if(!Array.isArray(v.poli.tips))v.poli.tips=defaultPoli().tips;
+ v.palette=v.palette||'clinic';v.nextId=v.nextId||1000;v.sugDone=v.sugDone||[];
+ return v}
+const load=()=>{let raw=null;try{raw=localStorage.getItem(KEY);const v=JSON.parse(raw);if(v&&Array.isArray(v.news)&&(Array.isArray(v.acts)||Array.isArray(v.routes))){if(Array.isArray(v.acts)&&!Array.isArray(v.routes)){try{localStorage.setItem(KEY+'-backup',raw)}catch{}}return migrate(v)}}catch{try{if(raw)localStorage.setItem(KEY+'-backup',raw)}catch{}}return seed()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 S=load();
 const isAdmin=()=>{try{return sessionStorage.getItem('ps-admin')==='1'}catch{return false}};
 const nid=()=>S.nextId++;
 let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)};
 /* ---------- state ---------- */
-let areaSel=0,pvTab='article',pvAnswer=null,showAll=false,filter='Todas',R=null,tab='news',edit=null,delId=null,slideI=0,timer=null,auto=true,loginErr='';
+let areaSel=0,pvTab='article',pvQ=0,pvAnswer=null,showAll=false,filter='Todas',R=null,tab='news',edit=null,delId=null,slideI=0,timer=null,auto=true,loginErr='';
 const liveNews=()=>S.news.filter(n=>n.pub).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
 /* ---------- views ---------- */
 function card(n){return `<a class="card" data-cat="${esc(n.cat)}" href="#noticia/${n.id}"><span class="band"></span><span class="in"><span class="tag">${esc(n.cat)}</span><h3>${esc(n.title)}</h3><span>${esc(n.summary)}</span><span class="meta">${fmt(n.date)}</span></span></a>`}
@@ -530,10 +601,10 @@ function carousel(){
  if(slideI>=f.length)slideI=0;
  return `<section class="carousel" aria-roledescription="carrusel" aria-label="Noticias destacadas" id="car">${f.map((n,i)=>`<article class="slide${i===slideI?' on':''}" data-cat="${esc(n.cat)}" role="group" aria-roledescription="diapositiva" aria-label="${i+1} de ${f.length}" ${i===slideI?'':'aria-hidden="true" inert'}><div class="copy"><span class="tag">${esc(n.cat)} · ${fmt(n.date)}</span><h2>${esc(n.title)}</h2><p>${esc(n.summary)}</p><a class="primary" href="#noticia/${n.id}">Leer ahora</a></div><div class="art" aria-hidden="true"><img src="assets/poli-armadillo.png" alt=""></div></article>`).join('')}<div class="ctrl"><button data-act="prev" aria-label="Noticia anterior">‹</button><button data-act="next" aria-label="Noticia siguiente">›</button><div class="dots">${f.map((n,i)=>`<button data-act="go" data-i="${i}" aria-label="Ir a la noticia ${i+1}" ${i===slideI?'aria-current="true"':''}></button>`).join('')}</div><button data-act="auto" aria-label="${auto?'Pausar carrusel':'Reanudar carrusel'}">${auto?'❚❚ Pausar':'▶ Reanudar'}</button></div></section>`}
 function vHome(){
- const l=liveNews(),list=l.filter(n=>filter==='Todas'||n.cat===filter),acts=S.acts.filter(a=>a.pub);
+ const l=liveNews(),list=l.filter(n=>filter==='Todas'||n.cat===filter);
  return `${carousel()}<section class="block" aria-labelledby="h-news"><div class="head"><h2 id="h-news">Últimas noticias</h2><div class="chips" role="group" aria-label="Filtrar por tema">${['Todas',...CATS].map(c=>`<button data-act="cat" data-v="${c}" aria-pressed="${filter===c}">${c}</button>`).join('')}</div></div><div class="grid">${list.slice(0,showAll?999:9).map(card).join('')||'<p class="meta">Aún no hay noticias en este tema.</p>'}</div>${list.length>9&&!showAll?`<div class="actions" style="margin-top:16px"><button data-act="more">Ver las ${list.length} noticias</button></div>`:''}</section>
- <section class="block" aria-labelledby="h-prac"><div class="head"><h2 id="h-prac">Aprende con Poli</h2><a href="#aprende">Ver todas las rutas ›</a></div><div class="grid">${TOPICS.map((x,i)=>topicCard(i)).join('')}</div></section>
- <section class="block"><div class="tip"><span class="logo"><img src="assets/poli-avatar.png" alt=""></span><div><b>Consejo de Poli</b><p>Si algo te pide urgencia, dinero o una contraseña, haz una pausa y verifica por un canal que ya conocías. <a href="#poli" style="color:var(--light)">Conoce su historia ›</a></p></div></div></section>`}
+ <section class="block" aria-labelledby="h-prac"><div class="head"><h2 id="h-prac">Aprende con Poli</h2><a href="#aprende">Ver todas las rutas ›</a></div><div class="grid">${liveRoutes().map((x,i)=>topicCard(x,i)).join('')}</div></section>
+ <section class="block"><div class="tip"><span class="logo"><img src="assets/poli-avatar.png" alt=""></span><div><b>Consejo de Poli</b><p>Si algo te pide urgencia, dinero o una contraseña, haz una pausa y verifica por un canal que ya conocías. <a href="#poli" style="color:var(--light)">Conoce mi historia ›</a></p></div></div></section>`}
 function articleHtml(n,draft){return `<article class="paper"><a href="#inicio">‹ Volver a noticias</a><span class="tag" style="color:var(--mid)">${esc(n.cat)} · ${fmt(n.date)}${draft?' · Borrador':''}</span><h1>${esc(n.title)}</h1><p class="meta">${esc(n.summary)}</p>${n.source?`<p class="meta">Fuente: ${/^https?:\/\//.test(n.url||'')?`<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.source)} ↗</a>`:esc(n.source)}</p>`:''}<div class="body">${esc(n.body)}</div><div class="actions"><a class="primary" href="#aprende">Aprender con Poli</a></div></article>`}
 function vNews(id){const n=S.news.find(x=>x.id===id&&(x.pub||isAdmin()));if(!n)return vMissing();return articleHtml(n,!n.pub)}
 function vMissing(){return `<div class="paper"><h1>No encontramos esa página</h1><a class="primary" href="#inicio">Volver al inicio</a></div>`}
@@ -541,32 +612,28 @@ const poliSay=(title,text,tone='')=>`<div class="say ${tone}" role="status"><spa
 const PROG_KEY='plastitec-segura-progreso';
 const getProg=()=>{try{return JSON.parse(localStorage.getItem(PROG_KEY))||{}}catch{return {}}};
 const setProg=(ti,commits)=>{try{const p=getProg();p[ti]={commits,date:today()};localStorage.setItem(PROG_KEY,JSON.stringify(p))}catch{}};
-const stepsOf=(kind,topic)=>S.acts.filter(a=>a.pub&&a.kind===kind&&a.topic===topic).sort((a,b)=>a.id-b.id);
+const liveRoutes=()=>S.routes.filter(r=>r.pub);
+const routeById=id=>S.routes.find(r=>r.id===id&&r.pub);
+const liveAreas=()=>S.areas.filter(a=>a.pub);
+const repasoPool=()=>liveRoutes().flatMap(r=>r.qs.filter(q=>q.kind==='prueba').map(q=>({...q,topic:r.k,guide:r.guide})));
+const guideLink=(id,label,pre='')=>{const n=S.news.find(x=>x.id===id&&(x.pub||isAdmin()));return n?`${pre}<a href="#noticia/${n.id}">${label}</a>`:''};
 const STAGES=[['why','Por qué importa'],['cases','Decide con Poli'],['ideas','Ideas para llevar'],['review','Repaso'],['commit','Mi compromiso']];
 const stepper=ph=>`<ol class="stepper" aria-label="Etapas de la ruta">${STAGES.map(([k,l],i)=>`<li class="${STAGES.findIndex(s=>s[0]===ph)>i||ph==='done'?'done':''}" ${k===ph?'aria-current="step"':''}><span>${i+1}</span>${l}</li>`).join('')}</ol>`;
-function topicCard(i){const T=TOPICS[i],done=getProg()[i];return `<a class="card act" data-cat="${done?'Consejo':'Campaña'}" href="#aprende/${i}"><span class="band"></span><span class="in"><span class="pill">${done?'✓ Completada':'Ruta '+(i+1)}</span><h3>${esc(T.k)}</h3><span>${esc(T.intro)}</span><span class="meta">5 etapas · unos 10 minutos · sin notas</span></span></a>`}
-const AREAS=[
-{k:'Compuesto en granza',what:'Se preparan y mezclan los materiales hasta obtener la granza (el peletizado) con la que se fabrica todo lo demás.',risk:'Las fórmulas y proporciones son información valiosa. Si alguien las copia o las altera, se afecta la calidad del producto y su confidencialidad.',habit:'No envíes fórmulas ni fichas por correo o chat personal. Guárdalas solo en los lugares autorizados.',guide:19},
-{k:'Extrusión',what:'Las máquinas transforman la granza en película, manga y tubo.',risk:'Si alguien cambia los parámetros de una máquina o la detiene por un virus, se pierde producción y material.',habit:'No conectes memorias ni equipos personales a las máquinas. Los cambios de parámetros solo los hace quien está autorizado.',guide:19},
-{k:'Inyección',what:'Se inyectan piezas como los puertos y las tapas twist-off de las bolsas.',risk:'Los programas de las máquinas y de los moldes pueden quedar bloqueados o alterados por un programa malicioso.',habit:'Cualquier carga de programas se pide a TI o a Mantenimiento, nunca desde una memoria USB personal.',guide:12},
-{k:'Soldadura e impresión',what:'Se sueldan las bolsas y se imprime la información del producto, incluido el número de lote.',risk:'Una instrucción de impresión falsa o manipulada puede dejar mal identificado un lote de un producto médico.',habit:'Antes de imprimir una etiqueta «corregida», confirma la versión aprobada con Calidad por el canal de siempre.',guide:5},
-{k:'Cuarto limpio y ensamble',what:'Se arman bolsas, tubos y dispositivos en condiciones controladas.',risk:'Los registros de proceso y de lote son la prueba de que todo se hizo bien. Si se pierden o se alteran, se pierde la trazabilidad.',habit:'Entra siempre con tu propio usuario, bloquea la pantalla y no compartas contraseñas en los puestos.',guide:9},
-{k:'Calidad y trazabilidad',what:'Ensayos, certificados y documentos de cada lote para cada cliente.',risk:'Un correo falso de un «cliente» o «auditor» podría pedir certificados o resultados de ensayos. Entregarlos a quien no corresponde expone información confidencial.',habit:'Verifica quién pide la información y por qué canal. Los certificados se envían solo a contactos registrados.',guide:7},
-{k:'Compras y logística',what:'Se compran materias primas, se reciben y se despachan pedidos.',risk:'Las facturas falsas, los cambios de cuenta y las fichas técnicas trampa llegan justo a esta área.',habit:'Confirma todo cambio de cuenta por el contacto registrado y no abras adjuntos que no esperabas.',guide:8},
-{k:'Administración y apoyo',what:'Finanzas, talento humano, gerencia y sistemas.',risk:'Son el blanco favorito de la suplantación del gerente, los pagos falsos y el robo de datos personales.',habit:'Sigue siempre el proceso de aprobación y protege los datos personales de las personas.',guide:18}
-];
-function areasSection(){const a=AREAS[areaSel];return `<section class="block" aria-labelledby="h-areas"><div class="head"><h2 id="h-areas">Tu área en la cadena de Plastitec</h2><span class="meta">Elige dónde trabajas y mira qué puede pasar ahí</span></div><div class="chips" role="group" aria-label="Área de trabajo">${AREAS.map((x,i)=>`<button data-act="area" data-i="${i}" aria-pressed="${i===areaSel}">${esc(x.k)}</button>`).join('')}</div><div class="areabox"><div class="scene"><b>Qué se hace aquí</b><p>${esc(a.what)}</p></div>${poliSay('Qué podría salir mal',esc(a.risk),'no')}${poliSay('Lo que sí puedes hacer',esc(a.habit),'ok')}<p class="meta">Son situaciones imaginadas para pensar; no describen incidentes reales de la empresa. <a href="#noticia/${a.guide}">Leer la guía relacionada ›</a></p></div></section>`}
+function topicCard(r,i){const done=getProg()[r.id];return `<a class="card act" data-cat="${done?'Consejo':'Campaña'}" href="#aprende/${r.id}"><span class="band"></span><span class="in"><span class="pill">${done?'✓ Completada':'Ruta '+(i+1)}</span><h3>${esc(r.k)}</h3><span>${esc(r.intro)}</span><span class="meta">5 etapas · unos 10 minutos · sin notas</span></span></a>`}
+function areaBox(a){return `<div class="areabox"><div class="scene"><b>Qué se hace aquí</b><p>${esc(a.what)}</p></div>${poliSay('Qué podría salir mal',esc(a.risk),'no')}${poliSay('Lo que sí puedes hacer',esc(a.habit),'ok')}<p class="meta">Son situaciones imaginadas para pensar; no describen incidentes reales de la empresa.${guideLink(a.guide,'Leer la guía relacionada ›',' ')}</p></div>`}
+function areasSection(){const L=liveAreas();if(!L.length)return '';if(areaSel>=L.length)areaSel=0;const a=L[areaSel];return `<section class="block" aria-labelledby="h-areas"><div class="head"><h2 id="h-areas">Tu área en la cadena de Plastitec</h2><span class="meta">Elige dónde trabajas y mira qué puede pasar ahí</span></div><div class="chips" role="group" aria-label="Área de trabajo">${L.map((x,i)=>`<button data-act="area" data-i="${i}" aria-pressed="${i===areaSel}">${esc(x.k)}</button>`).join('')}</div>${areaBox(a)}</section>`}
 function vPractice(){
- const done=Object.keys(getProg()).length;
- return `<section class="block"><span class="tag" style="color:var(--mid)">Aprende con Poli</span><h1 style="font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;margin:8px 0 14px">Rutas para tomar conciencia</h1>${poliSay('','Aquí no hay exámenes ni notas. Cada ruta te cuenta por qué un tema importa en Plastitec, te pone en situaciones imaginadas para decidir con calma y termina con un compromiso que tú eliges.')}${stepper('')}<div class="grid" style="margin-top:22px">${TOPICS.map((t,i)=>topicCard(i)).join('')}</div><p class="meta" style="margin-top:12px">${done} de ${TOPICS.length} rutas completadas. Tu avance se guarda solo en este navegador y no lo ve nadie más.</p></section>
- ${areasSection()}<section class="block"><div class="head"><h2>Repaso sorpresa</h2></div><div class="grid"><a class="card act" data-cat="Alerta" href="#repaso"><span class="band"></span><span class="in"><span class="pill">10 situaciones</span><h3>Repaso sorpresa con Poli</h3><span class="meta">Mezcla situaciones de todos los temas para recordar lo aprendido. Sin nota.</span></span></a></div></section>`}
+ const L=liveRoutes(),done=L.filter(r=>getProg()[r.id]).length,pool=repasoPool();
+ return `<section class="block"><span class="tag" style="color:var(--mid)">Aprende con Poli</span><h1 style="font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;margin:8px 0 14px">Rutas para tomar conciencia</h1>${poliSay('','Aquí no hay exámenes ni notas. Cada ruta te cuenta por qué un tema importa en Plastitec, te pone en situaciones imaginadas para decidir con calma y termina con un compromiso que tú eliges.')}${stepper('')}<div class="grid" style="margin-top:22px">${L.map((t,i)=>topicCard(t,i)).join('')||'<p class="meta">Pronto habrá rutas aquí.</p>'}</div><p class="meta" style="margin-top:12px">${done} de ${L.length} rutas completadas. Tu avance se guarda solo en este navegador y no lo ve nadie más.</p></section>
+ ${areasSection()}${pool.length?`<section class="block"><div class="head"><h2>Repaso sorpresa</h2></div><div class="grid"><a class="card act" data-cat="Alerta" href="#repaso"><span class="band"></span><span class="in"><span class="pill">${Math.min(10,pool.length)} situaciones</span><h3>Repaso sorpresa con Poli</h3><span class="meta">Mezcla situaciones de todos los temas. Una sola oportunidad por pregunta y sin nota.</span></span></a></div></section>`:''}`}
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const prep=q=>{const idx=shuf(q.options.map((_,i)=>i));return{...q,options:idx.map(i=>q.options[i]),right:idx.indexOf(q.right)}};
 function startRun(mode,arg){
- if(mode==='repaso'){const list=shuf(S.acts.filter(a=>a.pub&&a.kind==='prueba')).slice(0,10).map(prep);R=list.length?{mode,key:'repaso',list,step:0,answer:null,missed:[],phase:'review'}:null;return}
- const T=TOPICS[arg];if(!T){R=null;return}
- R={mode:'journey',key:'aprende:'+arg,ti:arg,topic:T,cases:stepsOf('taller',T.k).map(prep),review:stepsOf('prueba',T.k).map(prep),step:0,answer:null,missed:[],chosen:[],phase:'why'}}
-function goNext(){const seq=['why','cases','ideas','review','commit','done'];let i=seq.indexOf(R.phase)+1;while((seq[i]==='cases'&&!R.cases.length)||(seq[i]==='review'&&!R.review.length))i++;R.phase=seq[i];R.step=0;R.answer=null}
+ if(mode==='repaso'){const list=shuf(repasoPool()).slice(0,10).map(prep);R=list.length?{mode,key:'repaso',list,step:0,answer:null,missed:[],phase:'review',intro:true}:null;return}
+ const T=routeById(arg);if(!T){R=null;return}
+ const mk=k=>T.qs.filter(q=>q.kind===k).map(q=>prep({...q,topic:T.k,guide:T.guide}));
+ R={mode:'journey',key:'aprende:'+arg,ti:arg,topic:T,cases:mk('taller'),review:mk('prueba'),step:0,answer:null,missed:[],chosen:[],phase:'why',intro:false}}
+function goNext(){const seq=['why','cases','ideas','review','commit','done'];let i=seq.indexOf(R.phase)+1;while((seq[i]==='cases'&&!R.cases.length)||(seq[i]==='review'&&!R.review.length)||(seq[i]==='commit'&&!R.review.length))i++;R.phase=seq[i];R.step=0;R.answer=null;if(R.phase==='review'){R.intro=true;R.missed=[]}}
 const curList=()=>R.phase==='cases'?R.cases:R.mode==='repaso'?R.list:R.review;
 const bullets=l=>`<ul style="margin:6px 0 0;padding-left:20px;display:grid;gap:6px">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 function qView(){
@@ -574,33 +641,39 @@ function qView(){
  const fb=has?poliSay(ok?'Buena decisión':retry?'Pensemos juntos':'Veamos esta decisión',esc(q.options[ans][1]),ok?'ok':'no'):'';
  let act='';
  if(retry)act=ok?`<button class="primary" data-act="advance">${last?'Seguir con la ruta':'Siguiente caso'}</button>`:has?`<button class="primary" data-act="retry">Intentar de nuevo</button>`:'';
- else if(has)act=`<button class="primary" data-act="advance">${last?(rp?'Ver qué repasar':'Seguir con la ruta'):'Siguiente situación'}</button>`;
- const label=retry?`Decide con Poli · caso ${R.step+1} de ${n} · aquí puedes equivocarte`:`${rp?'Repaso sorpresa':'Repaso'} · situación ${R.step+1} de ${n} · sin nota`;
+ else if(has)act=`<button class="primary" data-act="advance">${last?(rp||R.missed.length?'Ver mi resultado':'Elegir mi compromiso'):'Siguiente pregunta'}</button>`;
+ const label=retry?`Decide con Poli · caso ${R.step+1} de ${n} · aquí puedes equivocarte`:`${rp?'Repaso sorpresa':'Repaso'} · pregunta ${R.step+1} de ${n} · una sola oportunidad`;
  return `<div class="paper"><a href="#aprende">‹ Rutas de aprendizaje</a>${rp?'':stepper(R.phase)}<span class="tag" style="color:var(--mid)">${esc(label)}</span><div class="bar" aria-hidden="true"><i style="width:${Math.round(R.step/n*100)}%"></i></div><h1>${esc(q.title)}</h1><div class="scene"><span class="meta">Situación imaginada</span><p>${esc(q.scene)}</p></div><h2 style="font-size:24px">${esc(q.prompt)}</h2><div class="options">${q.options.map(([t],i)=>`<button data-act="answer" data-i="${i}" aria-pressed="${ans===i}" ${!retry&&has?'disabled':''}>${esc(t)}</button>`).join('')}</div>${fb}<div class="actions">${act}</div></div>`}
+function reviewIntro(){
+ const rp=R.mode==='repaso',n=curList().length;
+ const rules=['Cada pregunta se responde una sola vez: no hay segundo intento.','No hay pistas antes de contestar. Después de cada respuesta yo te explico por qué.',rp?'Si alguna no sale bien, te muestro qué repasar y puedes volver a intentarlo cuando quieras.':'Para llegar a tu compromiso necesitas acertar todas. Si alguna no sale bien, te muestro qué repasar y puedes reintentar el repaso completo las veces que quieras.','No tiene nota y nadie ve tus respuestas: es solo para ver qué se te quedó.'];
+ return `<div class="paper"><a href="#aprende">‹ Rutas de aprendizaje</a>${rp?'':stepper('review')}<span class="tag" style="color:var(--mid)">${rp?'Repaso sorpresa':'Repaso · '+esc(R.topic.k)}</span><h1>Aquí tienes una sola oportunidad</h1>${poliSay('','Llegó el momento de ver qué se te quedó. Esta parte funciona distinto a los casos de antes: aquí no se repite la pregunta.')}<div class="scene"><b>Cómo funciona</b>${bullets(rules)}</div><div class="actions"><button class="primary" data-act="begin-review">Empezar el repaso (${n} ${n===1?'pregunta':'preguntas'})</button></div></div>`}
+function missedList(){return R.missed.length?`<div class="scene"><b>Para repasar con calma</b><ul style="margin:6px 0 0;padding-left:20px;display:grid;gap:6px">${R.missed.map(m=>`<li>${esc(m.title)}${guideLink(m.guide,'Leer la guía',' · ')}</li>`).join('')}</ul></div>`:''}
 function vRun(){
  if(!R)return `<div class="paper"><h1>Todavía no hay actividades aquí</h1><a class="primary" href="#aprende">Ver las rutas</a></div>`;
  const ph=R.phase,T=R.topic,back=`<a href="#aprende">‹ Rutas de aprendizaje</a>`;
  if(R.mode==='repaso'){
-  if(ph!=='done')return qView();
-  return `<div class="paper">${back}<span class="tag" style="color:var(--mid)">Repaso sorpresa</span><h1>Qué te llevas</h1>${R.missed.length?poliSay('','Gracias por intentarlo. Estas situaciones merecen un segundo vistazo. Léelas con calma, no hay prisa.','ok')+`<div class="scene"><b>Para repasar con calma</b><ul style="margin:6px 0 0;padding-left:20px;display:grid;gap:6px">${R.missed.map(m=>`<li>${esc(m.title)} · <a href="#noticia/${m.guide}">Leer la guía</a></li>`).join('')}</ul></div>`:poliSay('¡Qué buen repaso!','Tus decisiones coincidieron con las que recomendamos en todas las situaciones. Sigue con ese criterio.','ok')}<div class="actions"><button class="primary" data-act="again">Otro repaso</button><a href="#aprende">Volver a las rutas</a></div></div>`}
+  if(ph!=='done')return R.intro?reviewIntro():qView();
+  return `<div class="paper">${back}<span class="tag" style="color:var(--mid)">Repaso sorpresa · resultado</span><h1>Qué te llevas</h1>${R.missed.length?poliSay('Gracias por intentarlo','Esta vez no salieron todas, y está bien: para eso es el repaso. Estas situaciones merecen un segundo vistazo. Léelas con calma y, cuando quieras, reintenta el repaso.','ok')+missedList():poliSay('¡Qué buen repaso!','Tus decisiones coincidieron con las que recomendamos en todas las situaciones. Sigue con ese criterio.','ok')}<div class="actions"><button class="primary" data-act="again">${R.missed.length?'Reintentar repaso':'Otro repaso'}</button><a href="#aprende">Volver a las rutas</a></div></div>`}
  if(ph==='why')return `<div class="paper">${back}${stepper(ph)}<span class="tag" style="color:var(--mid)">Ruta · ${esc(T.k)}</span><h1>¿Por qué me importa?</h1>${poliSay('',esc(T.why))}<div class="scene"><b>Lo que está en juego</b>${bullets(T.impacts)}</div><p class="meta">Este recorrido toma unos diez minutos y no tiene nota. Nadie ve tus respuestas.</p><div class="actions"><button class="primary" data-act="next-phase">Empezar la ruta</button></div></div>`;
  if(ph==='cases')return qView();
  if(ph==='ideas')return `<div class="paper">${back}${stepper(ph)}<span class="tag" style="color:var(--mid)">Ruta · ${esc(T.k)}</span><h1>Ideas para llevar</h1>${poliSay('','Si recuerdas solo esto, ya habrás dado un gran paso:')}<div class="scene">${bullets(T.lesson)}</div><div class="actions"><button class="primary" data-act="next-phase">${R.review.length?'Seguir al repaso':'Elegir mi compromiso'}</button></div></div>`;
- if(ph==='review')return qView();
- if(ph==='commit')return `<div class="paper">${back}${stepper(ph)}<span class="tag" style="color:var(--mid)">Ruta · ${esc(T.k)}</span><h1>Mi compromiso</h1>${poliSay('','Saber algo es el primer paso; hacerlo es el importante. Elige las frases con las que te comprometes (al menos una).')}<div class="options" role="group" aria-label="Compromisos">${T.commits.map((c,i)=>`<button data-act="commit" data-i="${i}" aria-pressed="${R.chosen.includes(i)}">${R.chosen.includes(i)?'☑':'☐'} ${esc(c)}</button>`).join('')}</div>${R.missed.length?`<div class="scene"><b>Si quieres profundizar</b><ul style="margin:6px 0 0;padding-left:20px;display:grid;gap:6px">${R.missed.map(m=>`<li>${esc(m.title)} · <a href="#noticia/${m.guide}">Leer la guía</a></li>`).join('')}</ul></div>`:''}<div class="actions"><button class="primary" data-act="finish" ${R.chosen.length?'':'disabled'}>Guardar mi compromiso</button></div></div>`;
- const next=TOPICS[R.ti+1];
- return `<div class="paper">${back}${stepper('done')}<span class="tag" style="color:var(--mid)">Ruta completada</span><h1>¡Gracias por tomarte este tiempo!</h1><div class="pledge"><span class="tag" style="color:var(--mid);justify-self:start">Mi compromiso · ${esc(T.k)}</span><ul>${R.chosen.map(i=>`<li>${esc(T.commits[i])}</li>`).join('')}</ul><p class="meta">${fmt(today())} · Plastitec Segura</p></div>${poliSay('¡Una pieza más que encaja!','Cada persona que se compromete protege a todo el equipo. Gracias por ser parte de esto.','ok')}<div class="actions">${next?`<a class="primary" href="#aprende/${R.ti+1}">Siguiente ruta: ${esc(next.k)}</a>`:''}<button data-act="print">Imprimir mi tarjeta</button><a href="#noticia/${T.guide}">Leer la guía del tema</a></div></div>`}
+ if(ph==='review')return R.intro?reviewIntro():qView();
+ if(ph==='reviewResult')return `<div class="paper">${back}${stepper('review')}<span class="tag" style="color:var(--mid)">Repaso · ${esc(T.k)}</span><h1>Un intento más y llegas a tu compromiso</h1>${poliSay('Todavía no','Para llegar al compromiso hay que acertar todas, y esta vez alguna se resistió. No pasa nada: para eso es el repaso. Mira estas situaciones con calma y vuelve a intentarlo cuando quieras. ¡Tú puedes!','ok')}${missedList()}<div class="actions"><button class="primary" data-act="retry-review">Reintentar repaso</button><button data-act="review-ideas">Releer las ideas para llevar</button></div></div>`;
+ if(ph==='commit')return `<div class="paper">${back}${stepper(ph)}<span class="tag" style="color:var(--mid)">Ruta · ${esc(T.k)}</span><h1>Mi compromiso</h1>${poliSay('',(R.review.length?'Acertaste todo el repaso, ¡bien! ':'')+'Saber algo es el primer paso; hacerlo es el importante. Elige las frases con las que te comprometes (al menos una).')}<div class="options" role="group" aria-label="Compromisos">${T.commits.map((c,i)=>`<button data-act="commit" data-i="${i}" aria-pressed="${R.chosen.includes(i)}">${R.chosen.includes(i)?'☑':'☐'} ${esc(c)}</button>`).join('')}</div><div class="actions"><button class="primary" data-act="finish" ${R.chosen.length?'':'disabled'}>Guardar mi compromiso</button></div></div>`;
+ const lr=liveRoutes(),next=lr[lr.findIndex(x=>x.id===R.ti)+1];
+ return `<div class="paper">${back}${stepper('done')}<span class="tag" style="color:var(--mid)">Ruta completada</span><h1>¡Gracias por tomarte este tiempo!</h1><div class="pledge"><span class="tag" style="color:var(--mid);justify-self:start">Mi compromiso · ${esc(T.k)}</span><ul>${R.chosen.map(i=>`<li>${esc(T.commits[i])}</li>`).join('')}</ul><p class="meta">${fmt(today())} · Plastitec Segura</p></div>${poliSay('¡Una pieza más que encaja!','Cada persona que se compromete protege a todo el equipo. Gracias por ser parte de esto.','ok')}<div class="actions">${next?`<a class="primary" href="#aprende/${next.id}">Siguiente ruta: ${esc(next.k)}</a>`:''}<button data-act="print">Imprimir mi tarjeta</button>${guideLink(T.guide,'Leer la guía del tema')}</div></div>`}
 function vPoli(){
  return `<section class="poli-hero"><span class="logo"><img src="assets/poli-avatar.png" alt="Poli, el armadillo de Plastitec Segura"></span><div><span class="tag" style="color:var(--light)">Conoce a tu guía</span><h1>Hola, soy Poli</h1><p>Soy el armadillo que te acompaña en Plastitec Segura. Mi trabajo es ayudarte a cuidar la información de todos, sin complicaciones ni regaños.</p><span class="motto">Frena · Verifica · Reporta</span></div></section>
- <section class="block"><div class="head"><h2>Ficha de Poli</h2></div><div class="facts"><div class="fact"><span>Nombre</span><b>Poli</b><p class="meta">De «polímero», el material con el que se trabaja aquí.</p></div><div class="fact"><span>Especie</span><b>Armadillo</b><p class="meta">Con un caparazón de placas que encajan.</p></div><div class="fact"><span>Oficio</span><b>Guía de ciberseguridad</b><p class="meta">Acompaña al equipo en talleres y pruebas.</p></div><div class="fact"><span>Superpoder</span><b>Hacer que todo encaje</b><p class="meta">Cada persona es una pieza de la protección.</p></div></div></section>
- <section class="block"><div class="head"><h2>Su historia</h2><span class="meta">Un relato imaginado para acompañarte</span></div><div class="story">
- <p>Poli nació entre moldes, planchas y piezas recién salidas de la máquina. De ahí viene su nombre: <b>polímero</b>, la materia con la que se fabrican piezas que ayudan a cuidar la salud de las personas.</p>
- <p>Desde pequeño notó algo curioso: las piezas buenas encajan con precisión, y una sola que falle puede afectar al conjunto. Entonces miró su propio caparazón y entendió el secreto: está hecho de placas que se acoplan unas con otras. Si una se daña, las demás siguen protegiendo.</p>
- <p>Así aprendió que la seguridad no depende de una sola persona ni de una sola herramienta. Depende de que <b>todas las piezas encajen</b>: quien revisa un correo antes de hacer clic, quien bloquea su pantalla, quien confirma un pago por otro canal, quien avisa a tiempo cuando algo no cuadra.</p>
- <p>Por eso Poli se quedó en Plastitec. No vigila a nadie ni pone sanciones. Cuenta casos del día a día, explica con calma por qué una decisión es buena o conviene revisarla, y te recuerda algo importante: <b>equivocarse y avisar a tiempo también es proteger a los demás</b>.</p>
- <p>Y cuando dudes, Poli te susurra sus tres reglas.</p></div></section>
- <section class="block"><div class="head"><h2>Las tres reglas de Poli</h2></div><div class="rules"><div class="rule"><i>01</i><b>Frena</b><p>Si algo te pide urgencia, dinero o una contraseña, haz una pausa. Nada legítimo se pierde por esperar cinco minutos.</p></div><div class="rule"><i>02</i><b>Verifica</b><p>Confirma por un canal que ya conocías: el contacto registrado, la llamada al número oficial, el responsable del área.</p></div><div class="rule"><i>03</i><b>Reporta</b><p>Avisa a TI aunque no estés seguro o ya hayas hecho clic. Reportar rápido ayuda a todos y nunca es motivo de reproche.</p></div></div></section>
- <section class="block"><div class="tip"><span class="logo"><img src="assets/poli-avatar.png" alt=""></span><div><b>Dato real sobre los armadillos</b><p>Su caparazón está formado por placas óseas, y algunas especies pueden enrollarse en bola para protegerse. Protección por piezas que encajan: la mejor metáfora para este portal.</p></div></div></section>
+ <section class="block"><div class="head"><h2>Ficha de Poli</h2></div><div class="facts"><div class="fact"><span>Nombre</span><b>Poli</b><p class="meta">Me llamo así por «polímero», el material con el que se trabaja aquí.</p></div><div class="fact"><span>Especie</span><b>Armadillo</b><p class="meta">Mi caparazón es de placas que encajan.</p></div><div class="fact"><span>Oficio</span><b>Guía de ciberseguridad</b><p class="meta">Te acompaño en las rutas y los repasos.</p></div><div class="fact"><span>Superpoder</span><b>Hacer que todo encaje</b><p class="meta">Cada persona es una pieza de la protección y yo ayudo a que encajen.</p></div></div></section>
+ <section class="block"><div class="head"><h2>Mi historia</h2><span class="meta">Un relato imaginado para acompañarte</span></div><div class="story">
+ <p>Nací entre moldes, planchas y piezas recién salidas de la máquina. De ahí viene mi nombre: <b>polímero</b>, la materia con la que se fabrican piezas que ayudan a cuidar la salud de las personas.</p>
+ <p>Desde que empecé a recorrer la planta noté algo curioso: las piezas buenas encajan con precisión, y una sola que falle puede afectar al conjunto. Un día miré mi propio caparazón y entendí el secreto: está hecho de placas que se acoplan unas con otras. Si una se daña, las demás siguen protegiendo.</p>
+ <p>Así aprendí que la seguridad no depende de una sola persona ni de una sola herramienta. Depende de que <b>todas las piezas encajen</b>: quien revisa un correo antes de hacer clic, quien bloquea su pantalla, quien confirma un pago por otro canal, quien avisa a tiempo cuando algo no cuadra.</p>
+ <p>Por eso me quedé en Plastitec. No vigilo a nadie ni pongo sanciones. Te cuento casos del día a día, te explico con calma por qué una decisión es buena o conviene revisarla, y te recuerdo algo importante: <b>equivocarse y avisar a tiempo también es proteger a los demás</b>.</p>
+ <p>Y cuando dudes, acuérdate de mis tres reglas.</p></div></section>
+ <section class="block"><div class="head"><h2>Mis tres reglas</h2></div><div class="rules"><div class="rule"><i>01</i><b>Frena</b><p>Si algo te pide urgencia, dinero o una contraseña, haz una pausa. Nada legítimo se pierde por esperar cinco minutos.</p></div><div class="rule"><i>02</i><b>Verifica</b><p>Confirma por un canal que ya conocías: el contacto registrado, la llamada al número oficial, el responsable del área.</p></div><div class="rule"><i>03</i><b>Reporta</b><p>Avisa a TI aunque no estés seguro o ya hayas hecho clic. Reportar rápido ayuda a todos y nunca es motivo de reproche.</p></div></div></section>
+ <section class="block"><div class="tip"><span class="logo"><img src="assets/poli-avatar.png" alt=""></span><div><b>Un dato real sobre los armadillos</b><p>Yo soy un personaje, pero los armadillos de verdad tienen el caparazón formado por placas óseas, y algunas especies pueden enrollarse en bola para protegerse. Ese detalle me encanta: protección hecha de piezas que encajan, igual que lo que hacemos entre todos en Plastitec.</p></div></div></section>
  <section class="block"><div class="actions"><a class="primary" href="#aprende">Aprender con Poli</a><a href="#inicio">Volver a las noticias</a></div></section>`}
 function vLibrary(){const l=liveNews().filter(n=>n.cat==='Guía'||n.cat==='Consejo');return `<section class="block"><div class="head"><h2>Guías y consejos</h2><span class="meta">Consulta rápida para tu puesto</span></div><div class="grid">${l.map(card).join('')}</div></section>`}
 /* ---------- admin ---------- */
@@ -609,33 +682,113 @@ function vLogin(){return `<form class="login" data-form="login"><h1 style="font-
 /* ---------- live preview (admin) ---------- */
 const PH={title:'Aquí aparecerá el título',summary:'Aquí aparecerá el resumen.',body:'Aquí aparecerá el contenido.'};
 function readNews(f){const d=new FormData(f);const s=k=>String(d.get(k)||'').trim();return{id:0,title:s('title'),cat:CATS.includes(d.get('cat'))?d.get('cat'):'Consejo',summary:s('summary'),body:s('body'),featured:d.get('featured')==='on',source:s('source'),url:/^https?:\/\//.test(s('url'))?s('url'):'',date:today(),pub:true}}
-function readAct(f){const d=new FormData(f);const s=k=>String(d.get(k)||'').trim();const opts=[0,1,2,3].map(i=>({i,t:s('t'+i),f:s('f'+i)})).filter(x=>x.t);return{kind:d.get('kind'),topic:s('topic'),title:s('title'),scene:s('scene'),prompt:s('prompt'),opts,right:opts.findIndex(x=>x.i===+d.get('right'))}}
 function slidePreview(n){return `<section class="carousel" aria-hidden="true"><article class="slide on" data-cat="${esc(n.cat)}"><div class="copy"><span class="tag">${esc(n.cat)} · ${fmt(n.date)}</span><h2>${esc(n.title)}</h2><p>${esc(n.summary)}</p><a class="primary" href="#">Leer ahora</a></div><div class="art"><img src="assets/poli-armadillo.png" alt=""></div></article><div class="ctrl"><span style="font-size:13px;opacity:.75">Así se verá en la portada</span></div></section>`}
+const clone=o=>JSON.parse(JSON.stringify(o));
+const getPath=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const setPath=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+const blankQ=kind=>({id:nid(),kind:kind==='prueba'?'prueba':'taller',title:'',scene:'',prompt:'',options:[['',''],['','']],right:0});
+const blankRoute=()=>({id:null,k:'',intro:'',why:'',lesson:[''],impacts:[''],commits:[''],guide:null,pub:false,qs:[]});
+const blankArea=()=>({id:null,k:'',what:'',risk:'',habit:'',guide:null,pub:false});
+const fx=s=>String(s??'').trim();
+function routeChecks(d){
+ const L=a=>(a||[]).filter(x=>fx(x)),c=[],add=(ok,t)=>c.push({ok,t});
+ add(!!fx(d.k),'Tiene un nombre');
+ add(!!fx(d.intro),'Tiene una introducción corta');
+ add(!!fx(d.why)&&L(d.impacts).length>0,'Explica por qué importa y qué está en juego');
+ add(L(d.lesson).length>0,'Tiene al menos una idea para llevar');
+ add(d.qs.some(q=>q.kind==='prueba'),'Tiene al menos una pregunta de tipo «prueba» (sirve para abrir el compromiso)');
+ add(d.qs.length>=3,`Tiene al menos 3 preguntas (ahora hay ${d.qs.length})`);
+ let badQ=0;
+ d.qs.forEach((q,i)=>{const opts=q.options.filter(o=>fx(o[0])),pr=[];
+  if(!fx(q.title)||!fx(q.scene)||!fx(q.prompt))pr.push('completa título, situación y pregunta');
+  if(opts.length<2)pr.push('escribe al menos 2 respuestas');
+  else{if(!(q.options[q.right]&&fx(q.options[q.right][0])))pr.push('marca la respuesta correcta');if(opts.some(o=>!fx(o[1])))pr.push('falta la explicación de Poli en alguna respuesta')}
+  if(pr.length){badQ++;add(false,`Pregunta ${i+1}: ${pr.join('; ')}`)}});
+ if(d.qs.length&&!badQ)add(true,'Todas las preguntas tienen respuestas, respuesta correcta y explicación de Poli');
+ add(L(d.commits).length>0,'Tiene al menos un compromiso');
+ return c}
+const routeOk=d=>routeChecks(d).every(x=>x.ok);
+function cleanRoute(d){
+ const L=a=>(a||[]).map(fx).filter(Boolean);
+ return{...d,k:fx(d.k),intro:fx(d.intro),why:fx(d.why),lesson:L(d.lesson),impacts:L(d.impacts),commits:L(d.commits),
+  qs:d.qs.map(q=>{const keep=q.options.map((o,i)=>({o:[fx(o[0]),fx(o[1])],i})).filter(x=>x.o[0]);
+   return{id:q.id,kind:q.kind==='prueba'?'prueba':'taller',title:fx(q.title),scene:fx(q.scene),prompt:fx(q.prompt),options:keep.map(x=>x.o),right:keep.findIndex(x=>x.i===q.right)}})}}
+const chkHtml=c=>{const bad=c.filter(x=>!x.ok).length;return `<b>Antes de publicar</b><ul>${c.map(x=>`<li class="${x.ok?'ok':'no'}"><span aria-hidden="true">${x.ok?'✓':'○'}</span> ${esc(x.t)}<span class="sr"> (${x.ok?'listo':'pendiente'})</span></li>`).join('')}</ul><p class="meta">${bad?'Mientras falte algo puedes guardar un borrador.':'Todo listo para publicar.'}</p>`};
+function renderChk(){const box=document.getElementById('chk');if(!box||!edit||edit.k!=='routes')return;const c=routeChecks(edit.d);box.innerHTML=chkHtml(c);const b=document.getElementById('pubBtn');if(b)b.disabled=c.some(x=>!x.ok)}
+function listEd(path,items,label,hint,ph){return `<div class="lst" role="group" aria-label="${esc(label)}"><span class="lbl">${esc(label)}</span>${hint?`<span class="meta">${esc(hint)}</span>`:''}${items.map((x,i)=>`<div class="li"><textarea data-p="${path}.${i}" maxlength="240" placeholder="${esc(ph||'')}" aria-label="${esc(label)} ${i+1}">${esc(x)}</textarea><span class="mv"><button type="button" data-act="l-up" data-path="${path}" data-i="${i}" aria-label="Subir" ${i?'':'disabled'}>↑</button><button type="button" data-act="l-dn" data-path="${path}" data-i="${i}" aria-label="Bajar" ${i<items.length-1?'':'disabled'}>↓</button><button type="button" class="danger" data-act="l-rm" data-path="${path}" data-i="${i}" aria-label="Quitar">✕</button></span></div>`).join('')}<div><button type="button" data-act="l-add" data-path="${path}">＋ Añadir</button></div></div>`}
+function guideSelect(path,cur){const isG=n=>n.cat==='Guía'||n.cat==='Consejo';const gs=[...S.news].sort((a,b)=>(+isG(b))-(+isG(a))||a.title.localeCompare(b.title,'es'));return `<label>Guía relacionada<select data-p="${path}" data-num><option value="">Ninguna</option>${gs.map(n=>`<option value="${n.id}" ${n.id===cur?'selected':''}>${esc(n.cat)} · ${esc(n.title.length>70?n.title.slice(0,70)+'…':n.title)}</option>`).join('')}</select></label>`}
+function qBlock(q,i,n){
+ const conf=delId==='q'+i;
+ return `<fieldset class="sec qb"><legend>Pregunta ${i+1}</legend><div class="qhead"><label>Tipo<select data-p="qs.${i}.kind"><option value="taller" ${q.kind==='taller'?'selected':''}>Caso para decidir (se puede reintentar)</option><option value="prueba" ${q.kind==='prueba'?'selected':''}>Pregunta de repaso (una sola oportunidad)</option></select></label><span class="mv">${conf?`<span class="err">¿Quitar?</span><button type="button" class="danger" data-act="q-rm-ok" data-q="${i}">Sí</button><button type="button" data-act="del-no">No</button>`:`<button type="button" data-act="q-up" data-q="${i}" aria-label="Subir la pregunta ${i+1}" ${i?'':'disabled'}>↑</button><button type="button" data-act="q-dn" data-q="${i}" aria-label="Bajar la pregunta ${i+1}" ${i<n-1?'':'disabled'}>↓</button><button type="button" class="danger" data-act="q-rm" data-q="${i}" aria-label="Quitar la pregunta ${i+1}">Quitar</button>`}</span></div><label>Título<input data-p="qs.${i}.title" maxlength="80" value="${esc(q.title)}"></label><label>Situación imaginada<textarea data-p="qs.${i}.scene" maxlength="500">${esc(q.scene)}</textarea></label><label>Pregunta<input data-p="qs.${i}.prompt" maxlength="120" value="${esc(q.prompt)}"></label><p class="meta">De dos a cuatro respuestas. Marca la correcta; cada una lleva lo que dirá Poli. En el portal el orden de las respuestas se mezcla.</p>${q.options.map((o,j)=>`<div class="opt"><input type="radio" name="right-${i}" data-p="qs.${i}.right" data-num value="${j}" aria-label="Respuesta ${j+1} es la correcta" ${q.right===j?'checked':''}><div style="display:grid;gap:6px"><label>Respuesta ${j+1}<input data-p="qs.${i}.options.${j}.0" maxlength="140" value="${esc(o[0])}"></label><label>Lo que dirá Poli<textarea data-p="qs.${i}.options.${j}.1" maxlength="300">${esc(o[1])}</textarea></label>${q.options.length>2?`<div><button type="button" data-act="o-rm" data-q="${i}" data-o="${j}">Quitar esta respuesta</button></div>`:''}</div></div>`).join('')}${q.options.length<4?`<div><button type="button" data-act="o-add" data-q="${i}">＋ Agregar respuesta</button></div>`:''}</fieldset>`}
+function routeEditor(d){
+ const isNew=edit.id===null,c=routeChecks(d),bad=c.some(x=>!x.ok);
+ return `<div class="edgrid"><form class="ed" data-form="routes" data-draft><h2>${isNew?'Nueva ruta':'Editar ruta'}</h2><p class="meta">Arma la ruta completa en cinco partes. A la derecha ves cómo se verá, incluso lo que aún no has guardado.</p>
+ <fieldset class="sec"><legend>1 · Datos</legend><label>Nombre de la ruta<input data-p="k" maxlength="60" value="${esc(d.k)}"></label><label>Introducción (aparece en la tarjeta)<textarea data-p="intro" maxlength="200" style="min-height:70px">${esc(d.intro)}</textarea></label>${guideSelect('guide',d.guide)}</fieldset>
+ <fieldset class="sec"><legend>2 · Lección</legend>${listEd('lesson',d.lesson,'Ideas para llevar','Frases cortas que la persona debe recordar. Aparecen después de los casos.','Escribe una idea')}</fieldset>
+ <fieldset class="sec"><legend>3 · Por qué importa</legend><label>Lo que dice Poli sobre por qué importa<textarea data-p="why" maxlength="600">${esc(d.why)}</textarea></label>${listEd('impacts',d.impacts,'Lo que está en juego','Consecuencias reales para el trabajo en Plastitec.','Escribe una consecuencia')}</fieldset>
+ <fieldset class="sec"><legend>4 · Preguntas</legend><p class="meta">Un «caso para decidir» se puede reintentar y nunca califica. Una «pregunta de repaso» da una sola oportunidad.</p>${d.qs.map((q,i)=>qBlock(q,i,d.qs.length)).join('')||'<p class="meta">Todavía no hay preguntas. Agrega al menos tres.</p>'}<div class="actions"><button type="button" data-act="q-add" data-kind="taller">＋ Agregar caso</button><button type="button" data-act="q-add" data-kind="prueba">＋ Agregar pregunta de repaso</button></div></fieldset>
+ <fieldset class="sec"><legend>5 · Compromiso</legend>${listEd('commits',d.commits,'Frases de compromiso','Escríbelas en primera persona, por ejemplo: «Revisaré el remitente antes de abrir un adjunto».','Escribe un compromiso')}</fieldset>
+ <div id="chk" class="chk" role="group" aria-label="Lista de verificación">${chkHtml(c)}</div>
+ <div class="actions"><button class="primary" id="pubBtn" type="submit" value="pub" ${bad?'disabled':''}>Publicar</button><button type="submit" value="draft">Guardar borrador</button><button type="button" data-act="cancel">Cancelar</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
+function routeList(){
+ const n=S.routes.length;
+ return `<div class="head"><h2>Rutas de aprendizaje</h2><button class="primary" data-act="new-routes">＋ Nueva ruta</button></div><p class="meta">Una ruta es un recorrido completo: por qué importa, casos para decidir, ideas para llevar, repaso y compromiso. Al crearla armas todo eso en un solo lugar, con vista previa. El orden de esta lista es el orden en el portal.</p>${S.routes.map((r,i)=>{const c=r.qs.filter(q=>q.kind==='taller').length;return `<div class="row"><div><span class="badge ${r.pub?'pub':'draft'}">${r.pub?'Publicada':'Borrador'}</span><span class="badge">${c} casos · ${r.qs.length-c} de repaso</span>${routeOk(r)?'':'<span class="badge draft">Incompleta</span>'}<br><b>${esc(r.k)}</b></div><div class="acts">${rowBtns('routes',r.id,r.pub,{mv:1,dup:1,first:i===0,last:i===n-1})}</div></div>`}).join('')||'<p class="meta">Aún no hay rutas.</p>'}`}
+function areaEditor(d){
+ return `<div class="edgrid"><form class="ed" data-form="areas" data-draft><h2>${edit.id===null?'Nueva área':'Editar área'}</h2><label>Nombre del área<input data-p="k" maxlength="50" value="${esc(d.k)}"></label><label>Qué se hace aquí<textarea data-p="what" maxlength="260">${esc(d.what)}</textarea></label><label>Qué podría salir mal (lo dice Poli)<textarea data-p="risk" maxlength="320">${esc(d.risk)}</textarea></label><label>Lo que sí puedes hacer (lo dice Poli)<textarea data-p="habit" maxlength="320">${esc(d.habit)}</textarea></label>${guideSelect('guide',d.guide)}<div class="actions"><button class="primary" type="submit" value="pub">Publicar</button><button type="submit" value="draft">Guardar borrador</button><button type="button" data-act="cancel">Cancelar</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
+function areaList(){
+ const n=S.areas.length;
+ return `<div class="head"><h2>Áreas de la planta</h2><button class="primary" data-act="new-areas">＋ Nueva área</button></div><p class="meta">Es la sección «Tu área en la cadena de Plastitec» de Aprende con Poli. El orden de esta lista es el orden de los botones.</p>${S.areas.map((a,i)=>`<div class="row"><div><span class="badge ${a.pub?'pub':'draft'}">${a.pub?'Publicada':'Borrador'}</span><br><b>${esc(a.k)}</b></div><div class="acts">${rowBtns('areas',a.id,a.pub,{mv:1,first:i===0,last:i===n-1})}</div></div>`).join('')||'<p class="meta">Aún no hay áreas.</p>'}`}
+function poliEditor(d){
+ return `<div class="edgrid"><form class="ed" data-form="poli" data-draft><h2>Burbuja de Poli</h2><p class="meta">Es el mensaje flotante de la esquina del portal. Invita a conocer a Poli y, de vez en cuando, muestra una frase de ciberseguridad.</p><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" data-p="bubble" style="width:22px;height:22px" ${d.bubble?'checked':''}>Mostrar la burbuja en el portal</label><label>Saludo (lo primero que se ve)<input data-p="greeting" maxlength="40" value="${esc(d.greeting)}"></label>${listEd('tips',d.tips,'Frases de ciberseguridad','Cada unos 14 segundos aparece una frase durante unos 7 segundos. Mejor cortas (máximo 110 caracteres).','Escribe una frase')}<div class="actions"><button class="primary" type="submit" value="pub">Guardar cambios</button><button type="button" data-act="cancel">Descartar cambios</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
+const pbHtml=(text,tip)=>`<div class="pbstage"><div class="pb"><span class="pb-msg"><b>${tip?'Consejo de Poli':'Poli'}</b><span>${esc(text)}</span></span><span class="pb-av"><img src="assets/poli-avatar.png" alt=""></span></div></div>`;
+function poliPv(d){
+ const tips=(d.tips||[]).map(fx).filter(Boolean),tabs=[['g','Saludo'],...tips.map((x,i)=>[String(i),'Frase '+(i+1)])];
+ const sel=tabs.some(x=>x[0]===pvTab)?pvTab:'g';
+ const text=sel==='g'?(fx(d.greeting)||'Conóceme'):tips[+sel];
+ return `<div class="pvtabs" role="group" aria-label="Mensaje a ver">${tabs.map(([k,l])=>`<button type="button" data-act="pv-tab" data-v="${k}" aria-pressed="${sel===k}">${l}</button>`).join('')}</div>${d.bubble?'':'<p class="err">La burbuja está desactivada: no aparecerá en el portal.</p>'}${pbHtml(text,sel!=='g')}<p class="meta">Así se ve en la esquina inferior derecha. En el portal se alterna entre el saludo y las frases, y se detiene si la persona pasa el cursor por encima. Quien lo prefiera puede cerrarla.</p>`}
+function areaPv(d){
+ const a={...d,k:fx(d.k)||'Nombre del área',what:fx(d.what)||'Aquí aparecerá lo que se hace en el área.',risk:fx(d.risk)||'Aquí aparecerá lo que podría salir mal.',habit:fx(d.habit)||'Aquí aparecerá lo que sí se puede hacer.'};
+ return `<div class="paper" style="margin:0;max-width:none"><h2 style="font-size:24px;letter-spacing:-.03em">Tu área en la cadena de Plastitec</h2><div class="chips"><button type="button" aria-pressed="true" tabindex="-1">${esc(a.k)}</button></div>${areaBox(a)}</div>`}
+function questionPv(q,topic){
+ const opts=q.options.map((o,j)=>({t:o[0],j})).filter(x=>fx(x.t));
+ const ans=pvAnswer!==null&&opts.some(x=>x.j===pvAnswer)?pvAnswer:null,ok=ans!==null&&ans===q.right;
+ const good=opts.some(x=>x.j===q.right);
+ const fb=ans===null?'':!good?`<p class="err">Marca cuál es la respuesta correcta para ver el mensaje de Poli.</p>`:poliSay(ok?'Buena decisión':'Veamos esta decisión',esc(fx(q.options[ans][1])||'Escribe aquí la explicación de Poli.'),ok?'ok':'no');
+ return `<div class="paper" style="margin:0;max-width:none"><span class="tag" style="color:var(--mid)">${q.kind==='taller'?'Decide con Poli · caso':'Repaso · una sola oportunidad'} · ${esc(topic)}</span><h2 style="font-size:28px;letter-spacing:-.03em">${esc(fx(q.title)||PH.title)}</h2><div class="scene"><span class="meta">Situación imaginada</span><p>${esc(fx(q.scene)||'Aquí aparecerá la situación.')}</p></div><h3 style="font-size:20px">${esc(fx(q.prompt)||'Aquí aparecerá la pregunta.')}</h3><div class="options">${opts.length?opts.map(x=>`<button type="button" data-act="pv-answer" data-i="${x.j}" aria-pressed="${ans===x.j}">${esc(x.t)}</button>`).join(''):'<p class="meta">Escribe al menos dos respuestas.</p>'}</div>${fb}</div><p class="meta">Prueba las respuestas para ver lo que dirá Poli. En el portal el orden de las respuestas se mezcla en cada intento.</p>`}
+function routePv(d){
+ const T={...d,k:fx(d.k)||'Nombre de la ruta',intro:fx(d.intro)||'Aquí aparecerá la introducción.'};
+ const L=a=>(a||[]).map(fx).filter(Boolean),tabs=[['card','Tarjeta'],['lesson','Lección'],['q','Pregunta'],['commit','Compromiso']];
+ const tv=tabs.some(x=>x[0]===pvTab)?pvTab:'card';let c='';
+ if(tv==='card')c=`<div class="grid" style="grid-template-columns:minmax(0,340px)">${topicCard(T,0)}</div><p class="meta">Así se verá en la lista de Aprende con Poli.</p>`;
+ else if(tv==='lesson')c=`<div class="paper" style="margin:0;max-width:none"><span class="tag" style="color:var(--mid)">Ruta · ${esc(T.k)}</span><h1 style="font-size:28px;letter-spacing:-.03em">¿Por qué me importa?</h1>${poliSay('',esc(fx(d.why)||'Aquí aparecerá lo que dice Poli.'))}<div class="scene"><b>Lo que está en juego</b>${L(d.impacts).length?bullets(L(d.impacts)):'<p class="meta">Agrega lo que está en juego.</p>'}</div><h2 style="font-size:22px">Ideas para llevar</h2><div class="scene">${L(d.lesson).length?bullets(L(d.lesson)):'<p class="meta">Agrega al menos una idea.</p>'}</div></div>`;
+ else if(tv==='q'){if(!d.qs.length)c='<p class="meta" style="padding:12px">Agrega una pregunta para verla aquí.</p>';else{const i=Math.min(pvQ,d.qs.length-1);c=`<div class="chips" role="group" aria-label="Pregunta a ver">${d.qs.map((q,k)=>`<button type="button" data-act="pv-q" data-i="${k}" aria-pressed="${k===i}" aria-label="Pregunta ${k+1}">${k+1}</button>`).join('')}</div>${questionPv(d.qs[i],T.k)}`}}
+ else c=`<div class="paper" style="margin:0;max-width:none"><span class="tag" style="color:var(--mid)">Ruta · ${esc(T.k)}</span><h1 style="font-size:28px;letter-spacing:-.03em">Mi compromiso</h1>${poliSay('','Saber algo es el primer paso; hacerlo es el importante. Elige las frases con las que te comprometes (al menos una).')}<div class="options">${L(d.commits).map(x=>`<span class="pvopt">☐ ${esc(x)}</span>`).join('')||'<p class="meta">Agrega al menos un compromiso.</p>'}</div><p class="meta">En el portal este paso solo se abre después de acertar todo el repaso.</p></div>`;
+ return `<div class="pvtabs" role="group" aria-label="Qué parte ver">${tabs.map(([k,l])=>`<button type="button" data-act="pv-tab" data-v="${k}" aria-pressed="${tv===k}">${l}</button>`).join('')}</div><div>${c}</div>`}
 function renderPv(){
  const box=document.getElementById('pv'),f=document.querySelector('#app form.ed');if(!box||!f)return;
- const note='<div class="pvnote"><b>Vista previa en vivo</b> · Así lo verá el equipo. Nadie más lo ve hasta que publiques.</div>';
- if(f.dataset.form==='news'){
+ const kind=f.dataset.form,note=m=>`<div class="pvnote"><b>Vista previa en vivo</b> · ${m}</div>`;
+ if(kind==='news'){
   const r=readNews(f),n={...r,title:r.title||PH.title,summary:r.summary||PH.summary,body:r.body||PH.body};
   const tabs=[['slide','Carrusel'],['card','Tarjeta'],['article','Artículo']];
   const content=pvTab==='slide'?(r.featured?slidePreview(n):'<p class="meta" style="padding:12px">Esta noticia no saldrá en el carrusel. Marca «Mostrar en el carrusel de portada» para verla aquí.</p>'):pvTab==='card'?`<div class="grid" style="grid-template-columns:minmax(0,340px)">${card(n)}</div>`:articleHtml(n,true);
-  box.innerHTML=note+`<div class="pvtabs" role="group" aria-label="Dónde se verá">${tabs.map(([k,l])=>`<button type="button" data-act="pv-tab" data-v="${k}" aria-pressed="${pvTab===k}">${l}</button>`).join('')}</div><div>${content}</div>`;
- }else{
-  const r=readAct(f),ans=pvAnswer!==null&&pvAnswer<r.opts.length?pvAnswer:null;
-  const ok=ans!==null&&ans===r.right;
-  const fb=ans===null?'':r.right<0?`<p class="err">Marca cuál es la respuesta correcta para ver el mensaje de Poli.</p>`:poliSay(ok?'Buena decisión':'Veamos esta decisión',esc(r.opts[ans].f||'Escribe aquí la explicación de Poli.'),ok?'ok':'no');
-  box.innerHTML=note+`<div class="paper" style="margin:0;max-width:none"><span class="tag" style="color:var(--mid)">${r.kind==='taller'?'Decide con Poli · caso':'Repaso · situación'} · ${esc(r.topic)}</span><h2 style="font-size:28px;letter-spacing:-.03em">${esc(r.title||PH.title)}</h2><div class="scene"><span class="meta">Situación imaginada</span><p>${esc(r.scene||'Aquí aparecerá la situación.')}</p></div><h3 style="font-size:20px">${esc(r.prompt||'Aquí aparecerá la pregunta.')}</h3><div class="options">${r.opts.length?r.opts.map((o,i)=>`<button type="button" data-act="pv-answer" data-i="${i}" aria-pressed="${ans===i}">${esc(o.t)}</button>`).join(''):'<p class="meta">Escribe al menos dos respuestas.</p>'}</div>${fb}</div><p class="meta">Prueba las respuestas para ver lo que dirá Poli. En el portal el orden de las respuestas se mezcla en cada intento.</p>`;
- }
-}
-const rowBtns=(kind,id,pub)=>delId===kind+id?`<span class="err">¿Eliminar?</span><button class="danger" data-act="del-ok" data-k="${kind}" data-id="${id}">Sí, eliminar</button><button data-act="del-no">Cancelar</button>`:`<button data-act="edit-${kind}" data-id="${id}">Editar</button><button data-act="pub-${kind}" data-id="${id}">${pub?'Pasar a borrador':'Publicar'}</button><button class="danger" data-act="del" data-k="${kind}" data-id="${id}">Eliminar</button>`;
+  box.innerHTML=note('Así lo verá el equipo. Nadie más lo ve hasta que publiques.')+`<div class="pvtabs" role="group" aria-label="Dónde se verá">${tabs.map(([k,l])=>`<button type="button" data-act="pv-tab" data-v="${k}" aria-pressed="${pvTab===k}">${l}</button>`).join('')}</div><div>${content}</div>`}
+ else if(kind==='routes')box.innerHTML=note('Así lo verá el equipo. Nadie más lo ve hasta que publiques.')+routePv(edit.d);
+ else if(kind==='areas')box.innerHTML=note('Así lo verá el equipo. Nadie más lo ve hasta que publiques.')+areaPv(edit.d);
+ else if(kind==='poli')box.innerHTML=note('Así se verá la burbuja. Los cambios se aplican al guardar.')+poliPv(edit.d)}
+const rowBtns=(kind,id,pub,o={})=>delId===kind+id?`<span class="err">¿Eliminar?</span><button class="danger" data-act="del-ok" data-k="${kind}" data-id="${id}">Sí, eliminar</button><button data-act="del-no">Cancelar</button>`:`<button data-act="edit-${kind}" data-id="${id}">Editar</button>${o.mv?`<button data-act="mv-up" data-k="${kind}" data-id="${id}" aria-label="Subir" ${o.first?'disabled':''}>↑</button><button data-act="mv-dn" data-k="${kind}" data-id="${id}" aria-label="Bajar" ${o.last?'disabled':''}>↓</button>`:''}${o.dup?`<button data-act="dup-${kind}" data-id="${id}">Duplicar</button>`:''}<button data-act="pub-${kind}" data-id="${id}">${pub?'Pasar a borrador':'Publicar'}</button><button class="danger" data-act="del" data-k="${kind}" data-id="${id}">Eliminar</button>`;
 function vAdmin(){
- const tabs=[['news','Noticias'],['acts','Rutas de aprendizaje'],['inbox','Bandeja semanal'],['look','Apariencia']];
+ const tabs=[['news','Noticias'],['guides','Guías'],['routes','Rutas de aprendizaje'],['areas','Áreas'],['poli','Poli'],['inbox','Bandeja semanal'],['look','Apariencia']];
  let body='';
- if(tab==='news'){
-  if(edit&&edit.k==='news'){const n=S.news.find(x=>x.id===edit.id)||{};body=`<div class="edgrid"><form class="ed" data-form="news"><h2>${n.id?'Editar noticia':'Nueva noticia'}</h2><label>Título<input name="title" required maxlength="80" value="${esc(n.title)}"></label><label>Tema<select name="cat">${CATS.map(c=>`<option ${n.cat===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Resumen (aparece en el carrusel y las tarjetas)<input name="summary" required maxlength="160" value="${esc(n.summary)}"></label><label>Contenido<textarea name="body" required maxlength="3500">${esc(n.body)}</textarea><span class="meta" style="font-weight:400">Una línea en blanco separa los párrafos. Lo que ves a la derecha es cómo lo verá el equipo.</span></label><label>Fuente (opcional, para noticias reales)<input name="source" maxlength="120" value="${esc(n.source)}"></label><label>Enlace de la fuente (opcional)<input name="url" type="url" maxlength="400" placeholder="https://" value="${esc(n.url)}"></label><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" name="featured" style="width:22px;height:22px" ${n.featured?'checked':''}>Mostrar en el carrusel de portada</label><div class="actions"><button class="primary" type="submit" value="pub">Publicar</button><button type="submit" value="draft">Guardar borrador</button><button type="button" data-act="cancel">Cancelar</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
-  else body=`<div class="head"><h2>Noticias</h2><button class="primary" data-act="new-news">＋ Nueva noticia</button></div>${[...S.news].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(n=>`<div class="row"><div><span class="badge ${n.pub?'pub':'draft'}">${n.pub?'Publicado':'Borrador'}</span><span class="badge">${esc(n.cat)}</span>${n.featured?'<span class="badge">Carrusel</span>':''}<br><b>${esc(n.title)}</b></div><div class="acts">${rowBtns('news',n.id,n.pub)}</div></div>`).join('')}`;
- }else if(tab==='acts'){
-  if(edit&&edit.k==='acts'){const a=S.acts.find(x=>x.id===edit.id)||{options:[]};body=`<div class="edgrid"><form class="ed" data-form="act"><h2>${a.id?'Editar actividad':'Nueva actividad'}</h2><label>Tipo<select name="kind"><option value="taller" ${a.kind==='taller'?'selected':''}>Caso para decidir (se puede reintentar)</option><option value="prueba" ${a.kind==='prueba'?'selected':''}>Pregunta de repaso (una sola respuesta)</option></select></label><label>Tema<select name="topic">${TOPICS.map(x=>`<option ${a.topic===x.k?'selected':''}>${x.k}</option>`).join('')}</select></label><label>Título<input name="title" required maxlength="80" value="${esc(a.title)}"></label><label>Caso o situación<textarea name="scene" required maxlength="500">${esc(a.scene)}</textarea></label><label>Pregunta<input name="prompt" required maxlength="120" value="${esc(a.prompt)}"></label><p class="meta">Escribe de dos a cuatro respuestas y marca la correcta. Cada una lleva la explicación que dirá Poli.</p>${[0,1,2,3].map(i=>{const o=a.options[i]||['',''];return `<div class="opt"><input type="radio" name="right" value="${i}" aria-label="Respuesta ${i+1} es la correcta" ${(a.right??1)===i?'checked':''}><div style="display:grid;gap:6px"><label>Respuesta ${i+1}<input name="t${i}" maxlength="140" value="${esc(o[0])}"></label><label>Explicación de Poli<textarea name="f${i}" maxlength="300">${esc(o[1])}</textarea></label></div></div>`}).join('')}<div class="actions"><button class="primary" type="submit" value="pub">Publicar</button><button type="submit" value="draft">Guardar borrador</button><button type="button" data-act="cancel">Cancelar</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
-  else body=`<div class="head"><h2>Casos y preguntas de las rutas</h2><button class="primary" data-act="new-acts">＋ Nueva actividad</button></div>${S.acts.map(a=>`<div class="row"><div><span class="badge ${a.pub?'pub':'draft'}">${a.pub?'Publicado':'Borrador'}</span><span class="badge">${a.kind==='taller'?'Caso':'Repaso'}</span><span class="badge">${esc(a.topic||'Sin tema')}</span><br><b>${esc(a.title)}</b></div><div class="acts">${rowBtns('acts',a.id,a.pub)}</div></div>`).join('')}`;
+ if(tab==='news'||tab==='guides'){
+  if(edit&&edit.k==='news'){const n=S.news.find(x=>x.id===edit.id)||{cat:edit.cat};body=`<div class="edgrid"><form class="ed" data-form="news"><h2>${n.id?(n.cat==='Guía'||n.cat==='Consejo'?'Editar guía':'Editar noticia'):(edit.cat==='Guía'?'Nueva guía':'Nueva noticia')}</h2><label>Título<input name="title" required maxlength="80" value="${esc(n.title)}"></label><label>Tema<select name="cat">${CATS.map(c=>`<option ${n.cat===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Resumen (aparece en el carrusel y las tarjetas)<input name="summary" required maxlength="160" value="${esc(n.summary)}"></label><label>Contenido<textarea name="body" required maxlength="3500">${esc(n.body)}</textarea><span class="meta" style="font-weight:400">Una línea en blanco separa los párrafos. Lo que ves a la derecha es cómo lo verá el equipo.</span></label><label>Fuente (opcional, para noticias reales)<input name="source" maxlength="120" value="${esc(n.source)}"></label><label>Enlace de la fuente (opcional)<input name="url" type="url" maxlength="400" placeholder="https://" value="${esc(n.url)}"></label><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" name="featured" style="width:22px;height:22px" ${n.featured?'checked':''}>Mostrar en el carrusel de portada</label><div class="actions"><button class="primary" type="submit" value="pub">Publicar</button><button type="submit" value="draft">Guardar borrador</button><button type="button" data-act="cancel">Cancelar</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
+  else{const gd=tab==='guides';body=`<div class="head"><h2>${gd?'Guías y consejos':'Noticias'}</h2><button class="primary" data-act="new-news" ${gd?'data-cat="Guía"':''}>＋ ${gd?'Nueva guía':'Nueva noticia'}</button></div>${gd?'<p class="meta">Estas guías aparecen en la página Guías, y las rutas y las áreas pueden enlazarlas como «guía relacionada». Al crear una, el tema ya viene en «Guía» y ves la vista previa mientras escribes.</p>':''}${[...S.news].filter(n=>!gd||n.cat==='Guía'||n.cat==='Consejo').sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(n=>`<div class="row"><div><span class="badge ${n.pub?'pub':'draft'}">${n.pub?'Publicado':'Borrador'}</span><span class="badge">${esc(n.cat)}</span>${n.featured?'<span class="badge">Carrusel</span>':''}<br><b>${esc(n.title)}</b></div><div class="acts">${rowBtns('news',n.id,n.pub)}</div></div>`).join('')}`;}
+ }else if(tab==='routes'){
+  body=edit&&edit.k==='routes'?routeEditor(edit.d):routeList();
+ }else if(tab==='areas'){
+  body=edit&&edit.k==='areas'?areaEditor(edit.d):areaList();
+ }else if(tab==='poli'){
+  if(!edit||edit.k!=='poli')edit={k:'poli',id:null,d:clone(S.poli)};
+  body=poliEditor(edit.d);
  }else if(tab==='inbox'){
   const left=SUGGESTIONS.filter(s=>!S.sugDone.includes(s.id));
   body=`<div class="head"><h2>Bandeja semanal</h2></div><p>Cada semana el portal puede revisar fuentes confiables (por ejemplo INCIBE-CERT y ColCERT) y preparar borradores. Nada se publica sin tu aprobación.</p><p class="meta"><b>Esto es una simulación:</b> todavía no hay fuentes conectadas.</p><div class="actions" style="margin:12px 0"><button class="primary" data-act="scan">Buscar sugerencias (simulación)</button></div>${S.sugShown?(left.length?left.map(s=>`<div class="sim"><span class="tag" style="color:var(--mid);justify-self:start">${esc(s.cat)} · ${esc(s.source)}</span><b>${esc(s.title)}</b><span>${esc(s.summary)}</span><div class="actions"><button class="primary" data-act="sug-add" data-id="${s.id}">Crear borrador</button><button data-act="sug-skip" data-id="${s.id}">Descartar</button></div></div>`).join(''):'<p class="meta">No quedan sugerencias por revisar.</p>'):''}`;
@@ -644,7 +797,7 @@ function vAdmin(){
  }
  return `<div class="head" style="margin-top:28px"><div><span class="tag" style="color:var(--mid)">Panel de administración · Demo</span><h1 style="font-size:34px;letter-spacing:-.04em">Gestiona el portal</h1></div><button data-act="logout">Cerrar sesión</button></div><div class="tabs" role="group" aria-label="Secciones">${tabs.map(([k,v])=>`<button data-act="tab" data-v="${k}" aria-pressed="${tab===k}">${v}</button>`).join('')}</div><div class="panel">${body}</div>`}
 /* ---------- router ---------- */
-const NAV=[['inicio','Noticias'],['aprende','Aprende con Poli'],['guias','Guías'],['poli','Conoce a Poli']];
+const NAV=[['poli','Conoce a Poli'],['inicio','Noticias'],['aprende','Aprende con Poli'],['guias','Guías']];
 function route(){
  stopAuto();
  const [name,arg]=(location.hash.slice(1)||'inicio').split('/');let html='',cur=name;
@@ -653,20 +806,21 @@ function route(){
  if(name==='admin'&&!isAdmin()){html=vLogin()}
  else if(name==='admin'){html=vAdmin()}
  else if(name==='noticia')html=vNews(+arg),cur='inicio';
- else if(name==='aprende'){if(arg===undefined){R=null;html=vPractice()}else{const ti=+arg;if(!R||R.key!=='aprende:'+ti)startRun('journey',ti);html=vRun()}cur='aprende'}
+ else if(name==='aprende'){if(arg===undefined||arg===''){R=null;html=vPractice()}else{const ti=+arg;if(!R||R.key!=='aprende:'+ti)startRun('journey',ti);html=vRun()}cur='aprende'}
  else if(name==='repaso'){if(!R||R.key!=='repaso')startRun('repaso');html=vRun();cur='aprende'}
  else if(name==='guias')html=vLibrary();
  else if(name==='poli')html=vPoli();
  else if(name==='inicio')html=vHome();
  else html=vMissing();
- $('#nav').innerHTML=(isAdmin()?[...NAV,['admin','Panel']]:NAV).map(([k,v])=>`<a href="#${k}" ${cur===k?'aria-current="page"':''}>${v}</a>`).join('');
+ $('#nav').innerHTML=(isAdmin()?[...NAV,['admin','Panel']]:NAV).map(([k,v])=>`<a href="#${k}" ${k==='poli'?'class="navpoli" ':''}${cur===k?'aria-current="page"':''}>${k==='poli'?'<img src="assets/poli-avatar.png" alt="">':''}${v}</a>`).join('');
  $('#adminlink').textContent=isAdmin()?'Panel de administración':'Acceso del equipo de TI';
  $('#app').innerHTML=html;
+ pbSync(name);
  if(name==='admin'&&isAdmin()&&edit)renderPv();
  if(name==='inicio')startAuto();
 }
 let first=true;
-function rerender(keepFocus){const f=document.activeElement,key=f&&f.dataset&&f.dataset.act?`[data-act="${f.dataset.act}"]${f.dataset.v?`[data-v="${f.dataset.v}"]`:''}${f.dataset.i?`[data-i="${f.dataset.i}"]`:''}`:null;route();if(keepFocus&&key)$('#app').querySelector(key)?.focus()}
+function rerender(keepFocus){const f=document.activeElement,key=f&&f.dataset&&f.dataset.act?`[data-act="${f.dataset.act}"]${f.dataset.v?`[data-v="${f.dataset.v}"]`:''}${f.dataset.i?`[data-i="${f.dataset.i}"]`:''}${f.dataset.id?`[data-id="${f.dataset.id}"]`:''}`:null;route();if(keepFocus&&key)$('#app').querySelector(key)?.focus()}
 window.addEventListener('hashchange',()=>{if(!/^#(aprende\/|repaso)/.test(location.hash))R=null;edit=null;delId=null;route();window.scrollTo(0,0);if(!first)$('#app').focus({preventScroll:true})});
 /* ---------- carousel ---------- */
 const slides=()=>[...document.querySelectorAll('#car .slide')];
@@ -674,33 +828,64 @@ function show(i){const s=slides();if(!s.length)return;slideI=(i+s.length)%s.leng
 const on=(d,v)=>v?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current');
 function startAuto(){stopAuto();const car=$('#car');if(!car||!auto||matchMedia('(prefers-reduced-motion:reduce)').matches)return;car.setAttribute('aria-live','off');timer=setInterval(()=>{if(!car.matches(':hover,:focus-within'))show(slideI+1)},6500)}
 function stopAuto(){clearInterval(timer);timer=null}
+/* ---------- Poli bubble ---------- */
+const PB={tip:false,i:0,paused:false,gone:false,t:null};
+const RMQ=matchMedia('(prefers-reduced-motion:reduce)');
+const pbGone=()=>{if(PB.gone)return true;try{return sessionStorage.getItem('ps-poli-x')==='1'}catch{return false}};
+function pbText(text,tip){const m=$('#pbMsg');$('#pbText').textContent=text;$('#pbWho').textContent=tip?'Consejo de Poli':'Poli';m.classList.remove('swap');void m.offsetWidth;m.classList.add('swap')}
+function pbSync(name){$('#pb').hidden=!(S.poli.bubble!==false&&!pbGone()&&name!=='poli'&&name!=='admin');if($('#pb').hidden)PB.paused=false;if(!PB.tip)$('#pbText').textContent=fx(S.poli.greeting)||'Conóceme'}
+function pbLoop(ms){clearTimeout(PB.t);PB.t=setTimeout(()=>{
+ if($('#pb').hidden||PB.paused||RMQ.matches)return pbLoop(1500);
+ if(!PB.tip){const tips=(S.poli.tips||[]).map(fx).filter(Boolean);if(!tips.length)return pbLoop(14000);PB.tip=true;pbText(tips[PB.i++%tips.length],true);pbLoop(7000)}
+ else{PB.tip=false;pbText(fx(S.poli.greeting)||'Conóceme',false);pbLoop(7000)}},ms)}
+$('#pbX').addEventListener('click',()=>{PB.gone=true;try{sessionStorage.setItem('ps-poli-x','1')}catch{}$('#pb').hidden=true;$('#app').focus({preventScroll:true})});
+['mouseenter','focusin'].forEach(ev=>$('#pb').addEventListener(ev,()=>{PB.paused=true}));
+['mouseleave','focusout'].forEach(ev=>$('#pb').addEventListener(ev,()=>{PB.paused=false}));
+pbLoop(6000);
 /* ---------- events ---------- */
 $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=+b.dataset.id,v=b.dataset.v;
  if(a==='prev')return show(slideI-1);if(a==='next')return show(slideI+1);if(a==='go')return show(+b.dataset.i);
  if(a==='auto'){auto=!auto;b.textContent=auto?'❚❚ Pausar':'▶ Reanudar';b.setAttribute('aria-label',auto?'Pausar carrusel':'Reanudar carrusel');$('#car').setAttribute('aria-live',auto?'off':'polite');auto?startAuto():stopAuto();return}
  if(a==='cat'){filter=v;showAll=false;return rerender(true)}
  if(a==='more'){showAll=true;return rerender()}
- if(a==='answer'){const retry=R.phase==='cases',q=curList()[R.step];if(Number.isInteger(R.answer)&&(!retry||R.answer===q.right))return;R.answer=+b.dataset.i;if(!retry&&R.answer!==q.right)R.missed.push({title:q.title,guide:q.guide||TOPICS.find(x=>x.k===q.topic)?.guide||5});return rerender(true)}
+ if(a==='answer'){const retry=R.phase==='cases',q=curList()[R.step];if(!q||R.intro)return;if(Number.isInteger(R.answer)&&(!retry||R.answer===q.right))return;R.answer=+b.dataset.i;if(!retry&&R.answer!==q.right)R.missed.push({title:q.title,guide:q.guide});return rerender(true)}
  if(a==='next-phase'){goNext();rerender();window.scrollTo(0,0);return}
  if(a==='retry'){R.answer=null;return rerender()}
- if(a==='advance'){R.answer=null;if(R.step>=curList().length-1){if(R.mode==='repaso'){R.phase='done';R.step=0}else goNext()}else R.step++;rerender();window.scrollTo(0,0);return}
- if(a==='commit'){const i=+b.dataset.i;R.chosen=R.chosen.includes(i)?R.chosen.filter(x=>x!==i):[...R.chosen,i].sort();return rerender(true)}
- if(a==='finish'){if(!R.chosen.length)return;setProg(R.ti,R.chosen.map(i=>R.topic.commits[i]));R.phase='done';rerender();window.scrollTo(0,0);return}
+ if(a==='advance'){R.answer=null;if(R.step>=curList().length-1){if(R.mode==='repaso'){R.phase='done';R.step=0}else if(R.phase==='review'&&R.missed.length){R.phase='reviewResult';R.step=0}else goNext()}else R.step++;rerender();window.scrollTo(0,0);return}
+ if(a==='begin-review'){R.intro=false;R.step=0;R.answer=null;R.missed=[];rerender();window.scrollTo(0,0);return}
+ if(a==='retry-review'){R.review=shuf(R.review).map(prep);R.missed=[];R.step=0;R.answer=null;R.phase='review';R.intro=false;rerender();window.scrollTo(0,0);return}
+ if(a==='review-ideas'){R.phase='ideas';R.step=0;R.answer=null;R.missed=[];rerender();window.scrollTo(0,0);return}
+ if(a==='commit'){if(R.phase!=='commit')return;const i=+b.dataset.i;R.chosen=R.chosen.includes(i)?R.chosen.filter(x=>x!==i):[...R.chosen,i].sort();return rerender(true)}
+ if(a==='finish'){if(R.phase!=='commit'||R.missed.length||!R.chosen.length)return;setProg(R.ti,R.chosen.map(i=>R.topic.commits[i]));R.phase='done';rerender();window.scrollTo(0,0);return}
  if(a==='print'){window.print();return}
  if(a==='again'){startRun('repaso');return rerender()}
  if(a==='pv-tab'){pvTab=v;renderPv();document.querySelector('#pv [data-act=pv-tab][aria-pressed=true]')?.focus();return}
+ if(a==='pv-q'){pvQ=+b.dataset.i;pvAnswer=null;renderPv();document.querySelector('#pv [data-act=pv-q][aria-pressed=true]')?.focus();return}
  if(a==='pv-answer'){pvAnswer=+b.dataset.i;renderPv();document.querySelector('#pv [data-act=pv-answer][aria-pressed=true]')?.focus();return}
  if(a==='area'){areaSel=+b.dataset.i;return rerender(true)}
  /* admin */
- if(a==='tab'){tab=v;edit=null;delId=null;return rerender(true)}
+ if(a==='tab'){tab=v;edit=null;delId=null;pvTab=v==='poli'?'g':'article';return rerender(true)}
  if(a==='logout'){try{sessionStorage.removeItem('ps-admin')}catch{}return rerender()}
- if(a==='new-news'||a==='new-acts'){edit={k:a.slice(4),id:0};pvTab='article';pvAnswer=null;return rerender()}
- if(a==='edit-news'||a==='edit-acts'){edit={k:a.slice(5),id:id};pvAnswer=null;pvTab=(a==='edit-news'&&S.news.find(x=>x.id===id)?.featured)?'slide':'article';return rerender()}
- if(a==='cancel'){edit=null;return rerender()}
- if(a==='pub-news'||a==='pub-acts'){const it=S[a.slice(4)].find(x=>x.id===id);it.pub=!it.pub;save();toast(it.pub?'Publicado en el portal.':'Pasó a borrador: ya no se ve en el portal.');return rerender(true)}
+ if(a==='new-news'){edit={k:'news',id:0,cat:b.dataset.cat||null};pvTab='article';pvAnswer=null;return rerender()}
+ if(a==='new-routes'||a==='new-areas'){const k=a.slice(4);edit={k,id:null,d:k==='routes'?blankRoute():blankArea()};pvTab='card';pvQ=0;pvAnswer=null;return rerender()}
+ if(a==='edit-news'){edit={k:'news',id:id};pvAnswer=null;pvTab=S.news.find(x=>x.id===id)?.featured?'slide':'article';return rerender()}
+ if(a==='edit-routes'||a==='edit-areas'){const k=a.slice(5);edit={k,id:id,d:clone(S[k].find(x=>x.id===id))};pvTab='card';pvQ=0;pvAnswer=null;return rerender()}
+ if(a==='cancel'){edit=null;delId=null;return rerender()}
+ if(a==='pub-news'||a==='pub-routes'||a==='pub-areas'){const k=a.slice(4),it=S[k].find(x=>x.id===id);if(!it.pub&&k==='routes'){const bad=routeChecks(it).find(x=>!x.ok);if(bad){toast('Antes de publicar: '+bad.t+'.');return}}if(!it.pub&&k==='areas'&&!(fx(it.what)&&fx(it.risk)&&fx(it.habit))){toast('Antes de publicar: completa qué se hace, el riesgo y el hábito.');return}it.pub=!it.pub;save();toast(it.pub?'Publicado en el portal.':'Pasó a borrador: ya no se ve en el portal.');return rerender(true)}
+ if(a==='mv-up'||a==='mv-dn'){const arr=S[b.dataset.k],i=arr.findIndex(x=>x.id===id),j=a==='mv-up'?i-1:i+1;if(i<0||j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];save();return rerender(true)}
+ if(a==='dup-routes'){const r=S.routes.find(x=>x.id===id),c=clone(r);c.id=nid();c.k+=' (copia)';c.pub=false;c.qs.forEach(q=>{q.id=nid()});S.routes.splice(S.routes.indexOf(r)+1,0,c);save();toast('Duplicada como borrador.');return rerender()}
  if(a==='del'){delId=b.dataset.k+id;return rerender(true)}
  if(a==='del-no'){delId=null;return rerender()}
  if(a==='del-ok'){const k=b.dataset.k;S[k]=S[k].filter(x=>x.id!==id);delId=null;save();toast('Eliminado.');return rerender()}
+ /* draft editors: lists, questions, options */
+ if(a==='l-add'){const arr=getPath(edit.d,b.dataset.path);arr.push('');rerender();$('#app').querySelector(`[data-p="${b.dataset.path}.${arr.length-1}"]`)?.focus();renderChk();return}
+ if(a==='l-up'||a==='l-dn'||a==='l-rm'){const path=b.dataset.path,arr=getPath(edit.d,path),i=+b.dataset.i,j=a==='l-up'?i-1:i+1;if(a==='l-rm')arr.splice(i,1);else{if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]]}rerender();$('#app').querySelector(a==='l-rm'?`[data-act="l-add"][data-path="${path}"]`:`[data-act="${a}"][data-path="${path}"][data-i="${j}"]`)?.focus();renderChk();return}
+ if(a==='q-add'){const qs=edit.d.qs;qs.push(blankQ(b.dataset.kind));pvTab='q';pvQ=qs.length-1;pvAnswer=null;rerender();$('#app').querySelector(`[data-p="qs.${qs.length-1}.title"]`)?.focus();return}
+ if(a==='q-up'||a==='q-dn'){const qs=edit.d.qs,i=+b.dataset.q,j=a==='q-up'?i-1:i+1;if(j<0||j>=qs.length)return;[qs[i],qs[j]]=[qs[j],qs[i]];pvQ=j;rerender();$('#app').querySelector(`[data-act="${a}"][data-q="${j}"]`)?.focus();return}
+ if(a==='q-rm'){delId='q'+b.dataset.q;return rerender()}
+ if(a==='q-rm-ok'){const qs=edit.d.qs;qs.splice(+b.dataset.q,1);delId=null;pvQ=Math.max(0,Math.min(pvQ,qs.length-1));pvAnswer=null;rerender();renderChk();return}
+ if(a==='o-add'){const q=edit.d.qs[+b.dataset.q];if(q.options.length>=4)return;q.options.push(['','']);rerender();$('#app').querySelector(`[data-p="qs.${b.dataset.q}.options.${q.options.length-1}.0"]`)?.focus();renderChk();return}
+ if(a==='o-rm'){const q=edit.d.qs[+b.dataset.q],j=+b.dataset.o;if(q.options.length<=2)return;q.options.splice(j,1);if(q.right===j)q.right=-1;else if(q.right>j)q.right--;pvAnswer=null;rerender();renderChk();return}
  if(a==='scan'){S.sugShown=true;save();toast('Simulación: se encontraron 2 sugerencias.');return rerender(true)}
  if(a==='sug-skip'){S.sugDone.push(b.dataset.id);save();return rerender()}
  if(a==='sug-add'){const s=SUGGESTIONS.find(x=>x.id===b.dataset.id);S.news.unshift({id:nid(),title:s.title,cat:s.cat,summary:s.summary,body:s.body,source:s.source,featured:false,pub:false,date:today()});S.sugDone.push(s.id);save();toast('Borrador creado en Noticias. Revísalo antes de publicar.');return rerender()}
@@ -710,10 +895,13 @@ $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if
 $('#app').addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.form,d=new FormData(f),pub=e.submitter?.value==='pub';
  if(k==='login'){if(d.get('u')==='admin'&&d.get('p')==='admin'){try{sessionStorage.setItem('ps-admin','1')}catch{}loginErr='';tab='news';return route()}loginErr='Usuario o contraseña incorrectos.';return route()}
  if(k==='news'){const t=String(d.get('title')).trim(),s=String(d.get('summary')).trim(),bd=String(d.get('body')).trim();if(!t||!s||!bd)return toast('Completa título, resumen y contenido.');const rec={title:t,cat:CATS.includes(d.get('cat'))?d.get('cat'):'Consejo',summary:s,body:bd,featured:d.get('featured')==='on',source:String(d.get('source')).trim(),url:/^https?:\/\//.test(String(d.get('url')).trim())?String(d.get('url')).trim():'',pub};const ex=S.news.find(x=>x.id===edit.id);if(ex)Object.assign(ex,rec);else S.news.unshift({id:nid(),date:today(),...rec});}
- if(k==='act'){const opts=[0,1,2,3].map(i=>[String(d.get('t'+i)).trim(),String(d.get('f'+i)).trim()]).map((o,i)=>({o,i})).filter(x=>x.o[0]);const right=opts.findIndex(x=>x.i===+d.get('right'));if(opts.length<2)return toast('Escribe al menos dos respuestas.');if(right<0)return toast('Marca una respuesta correcta que tenga texto.');const rec={topic:TOPICS.some(x=>x.k===d.get('topic'))?d.get('topic'):TOPICS[0].k,kind:d.get('kind')==='taller'?'taller':'prueba',title:String(d.get('title')).trim(),scene:String(d.get('scene')).trim(),prompt:String(d.get('prompt')).trim(),options:opts.map(x=>[x.o[0],x.o[1]||'Sin explicación todavía.']),right,pub};if(!rec.title||!rec.scene||!rec.prompt)return toast('Completa título, caso y pregunta.');const ex=S.acts.find(x=>x.id===edit.id);if(ex)Object.assign(ex,rec);else S.acts.push({id:nid(),...rec})}
+ if(k==='routes'){const r=cleanRoute(edit.d);if(!r.k)return toast('Ponle un nombre a la ruta.');if(pub&&!routeOk(r))return toast('Completa la lista de verificación para publicar.');r.pub=pub;const i=S.routes.findIndex(x=>x.id===edit.id);if(i>=0)S.routes[i]=r;else{r.id=nid();S.routes.push(r)}}
+ if(k==='areas'){const a={...edit.d};['k','what','risk','habit'].forEach(x=>{a[x]=fx(a[x])});if(!a.k)return toast('Ponle un nombre al área.');if(pub&&!(a.what&&a.risk&&a.habit))return toast('Completa qué se hace, qué podría salir mal y lo que sí se puede hacer.');a.pub=pub;const i=S.areas.findIndex(x=>x.id===edit.id);if(i>=0)S.areas[i]=a;else{a.id=nid();S.areas.push(a)}}
+ if(k==='poli'){const d=edit.d;S.poli={bubble:!!d.bubble,greeting:fx(d.greeting)||'Conóceme',tips:(d.tips||[]).map(fx).filter(Boolean)};save();edit=null;toast('Cambios guardados. Ya se ven en el portal.');return route()}
  save();edit=null;toast(pub?'Publicado en el portal.':'Borrador guardado. No se ve en el portal.');route();
 });
-$('#app').addEventListener('input',e=>{if(e.target.closest&&e.target.closest('form.ed'))renderPv()});
+$('#app').addEventListener('input',e=>{const t=e.target,f=t.closest&&t.closest('form.ed');if(!f)return;const p=t.dataset&&t.dataset.p;if(p&&edit&&edit.d){let v=t.type==='checkbox'?t.checked:t.value;if(t.dataset.num)v=v===''?null:+v;setPath(edit.d,p,v)}renderPv();if(f.dataset.form==='routes')renderChk()});
+$('#app').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.closest('form.ed[data-draft]'))e.preventDefault()});
 route();first=false;
 })();
 </script>
