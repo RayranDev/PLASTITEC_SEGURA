@@ -159,7 +159,7 @@ nav a.navpoli[aria-current=page]{background:var(--deep);border-color:var(--deep)
 .poli-hero h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.05em;line-height:1}
 .poli-hero p{color:#d5e6ee;font-size:18px;margin-top:10px;max-width:46ch}
 .poli-hero .motto{display:inline-block;margin-top:14px;font:700 14px Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:#0b2437;background:var(--light);border-radius:99px;padding:6px 14px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
 .fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:3px}
 .fact span{font:700 11px Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
 .story{max-width:720px;display:grid;gap:16px;font-size:18px}
@@ -192,7 +192,7 @@ form.ed{display:grid;gap:14px;max-width:720px}
 .swatch{display:flex;gap:10px;flex-wrap:wrap}.swatch button{padding:10px 16px}
 .sim{border:2px dashed var(--mid);background:var(--wash);border-radius:12px;padding:14px 18px;display:grid;gap:6px;margin-top:12px}
 footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 100px;color:var(--sub);font-size:14px}
-@media(max-width:720px){.poli-hero{grid-template-columns:1fr}.poli-hero .logo{width:150px;height:150px}.say{grid-template-columns:44px minmax(0,1fr);gap:14px}.say .logo{width:44px;height:44px}.slide{grid-template-columns:1fr;padding-bottom:84px}.slide .art{display:none}.slide,.slide.on{min-height:340px}.carousel{min-height:340px}.tip{grid-template-columns:1fr}.row{grid-template-columns:1fr}.row .acts{justify-content:flex-start}}
+@media(max-width:720px){.poli-hero{grid-template-columns:88px minmax(0,1fr);align-items:start;gap:14px}.poli-hero .logo{width:88px;height:88px;border-radius:18px}.poli-hero p{font-size:16px}.poli-hero h1{font-size:30px}.say{grid-template-columns:44px minmax(0,1fr);gap:14px}.say .logo{width:44px;height:44px}.slide{grid-template-columns:1fr;padding-bottom:84px}.slide .art{display:none}.slide,.slide.on{min-height:340px}.carousel{min-height:340px}.tip{grid-template-columns:1fr}.row{grid-template-columns:1fr}.row .acts{justify-content:flex-start}}
 /* images, seasons, admin shell */
 .slide .art img.scene{mix-blend-mode:normal;border-radius:18px;border:2px solid #ffffff40;box-shadow:0 12px 32px #0007;max-width:460px;aspect-ratio:16/9;object-fit:cover;height:auto}
 .slide .art:has(img.scene):before{display:none}
@@ -202,6 +202,9 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 100px;col
 .fig{margin:0;border-radius:16px;overflow:hidden;border:1.5px solid var(--deep);box-shadow:3px 4px 0 var(--line);background:var(--panel)}
 .fig img{display:block;width:100%;height:auto}
 .fig.sm{max-width:440px}
+.storygrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(20px,4vw,44px);align-items:start}
+.storygrid .fig{position:sticky;top:96px}
+@media(max-width:820px){.storygrid{grid-template-columns:1fr}.storygrid .fig{position:static;max-width:340px}}
 .areabox .fig{max-width:460px}
 .tip.withimg{grid-template-columns:90px minmax(0,1fr) minmax(170px,260px)}
 .tipimg{width:100%;border-radius:12px;border:2px solid #ffffff40;display:block}
@@ -787,12 +790,12 @@ function vRun(){
 function vPoli(){
  return `<section class="poli-hero"><span class="logo"><img src="${iconSrc()}" alt="Poli, el armadillo de Plastitec Segura"></span><div><span class="tag" style="color:var(--light)">Conoce a tu guía</span><h1>Hola, soy Poli</h1><p>Soy el armadillo que te acompaña en Plastitec Segura. Mi trabajo es ayudarte a cuidar la información de todos, sin complicaciones ni regaños.</p><span class="motto">Frena · Verifica · Reporta</span></div></section>
  <section class="block"><div class="head"><h2>Ficha de Poli</h2></div><div class="facts"><div class="fact"><span>Nombre</span><b>Poli</b><p class="meta">Me llamo así por «polímero», el material con el que se trabaja aquí.</p></div><div class="fact"><span>Especie</span><b>Armadillo</b><p class="meta">Mi caparazón es de placas que encajan.</p></div><div class="fact"><span>Oficio</span><b>Guía de ciberseguridad</b><p class="meta">Te acompaño en las rutas y los repasos.</p></div><div class="fact"><span>Superpoder</span><b>Hacer que todo encaje</b><p class="meta">Cada persona es una pieza de la protección y yo ayudo a que encajen.</p></div></div></section>
- <section class="block"><div class="head"><h2>Mi historia</h2></div><div class="story">
+ <section class="block"><div class="head"><h2>Mi historia</h2></div><div class="storygrid"><div class="story">
  <p>Nací entre moldes, planchas y piezas recién salidas de la máquina. De ahí viene mi nombre: <b>polímero</b>, la materia con la que se fabrican piezas que ayudan a cuidar la salud de las personas.</p>
  <p>Desde que empecé a recorrer la planta noté algo curioso: las piezas buenas encajan con precisión, y una sola que falle puede afectar al conjunto. Un día miré mi propio caparazón y entendí el secreto: está hecho de placas que se acoplan unas con otras. Si una se daña, las demás siguen protegiendo.</p>
  <p>Así aprendí que la seguridad no depende de una sola persona ni de una sola herramienta. Depende de que <b>todas las piezas encajen</b>: quien revisa un correo antes de hacer clic, quien bloquea su pantalla, quien confirma un pago por otro canal, quien avisa a tiempo cuando algo no cuadra.</p>
  <p>Por eso me quedé en Plastitec. No vigilo a nadie ni pongo sanciones. Te cuento casos del día a día, te explico con calma por qué una decisión es buena o conviene revisarla, y te recuerdo algo importante: <b>equivocarse y avisar a tiempo también es proteger a los demás</b>.</p>
- <p>Y cuando dudes, acuérdate de mis tres reglas.</p></div>${figHtml('origen',false,'Poli observando cómo encajan las piezas en una planta de producción')}</section>
+ <p>Y cuando dudes, acuérdate de mis tres reglas.</p></div>${figHtml('origen',true,'Poli observando cómo encajan las piezas en una planta de producción')}</div></section>
  <section class="block"><div class="head"><h2>Mis tres reglas</h2></div><div class="rules"><div class="rule">${rimg('frena')}<i>01</i><b>Frena</b><p>Si algo te pide urgencia, dinero o una contraseña, haz una pausa. Nada legítimo se pierde por esperar cinco minutos.</p></div><div class="rule">${rimg('verifica')}<i>02</i><b>Verifica</b><p>Confirma por un canal que ya conocías: el contacto registrado, la llamada al número oficial, el responsable del área.</p></div><div class="rule">${rimg('reporta')}<i>03</i><b>Reporta</b><p>Avisa a TI aunque no estés seguro o ya hayas hecho clic. Reportar rápido ayuda a todos y nunca es motivo de reproche.</p></div></div></section>
  <section class="block"><div class="tip"><span class="logo"><img src="${iconSrc()}" alt=""></span><div><b>Un dato real sobre los armadillos</b><p>Yo soy un personaje, pero los armadillos de verdad tienen el caparazón formado por placas óseas, y algunas especies pueden enrollarse en bola para protegerse. Ese detalle me encanta: protección hecha de piezas que encajan, igual que lo que hacemos entre todos en Plastitec.</p></div></div></section>
  <section class="block"><div class="actions"><a class="primary" href="#aprende">Aprender con Poli</a><a href="#inicio">Volver a las noticias</a></div></section>`}
