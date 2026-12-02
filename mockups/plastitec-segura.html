@@ -27,8 +27,8 @@ a.primary{display:inline-flex;align-items:center;min-height:44px;padding:8px 18p
 .top{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
-.logo{width:56px;height:56px;border-radius:14px;background:#00020a;overflow:hidden;flex:none;border:2px solid var(--bright);display:block}
-.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.logo{width:56px;height:56px;border-radius:14px;background:transparent;overflow:hidden;flex:none;border:2px solid var(--bright);display:block}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
 .brand b{display:block;font-size:20px;letter-spacing:-.03em;line-height:1.1}
 .brand small{font:650 11px Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
 nav{display:flex;gap:4px;flex-wrap:wrap}
@@ -119,7 +119,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:900px){.edgrid{grid-template-columns:1fr}.pvwrap{position:static}.pv{max-height:none}}
 .areabox{display:grid;gap:14px;margin-top:16px;max-width:760px}
 nav a.navpoli{border:1.5px solid var(--mid);background:var(--tint)}
-nav a.navpoli img{width:26px;height:26px;border-radius:8px;margin-right:8px;background:#00020a}
+nav a.navpoli img{width:26px;height:26px;border-radius:8px;margin-right:8px;background:transparent}
 nav a.navpoli[aria-current=page]{background:var(--deep);border-color:var(--deep)}
 /* poli bubble */
 .pb{position:fixed;right:16px;bottom:16px;z-index:7;display:flex;align-items:flex-end;max-width:min(330px,calc(100vw - 24px))}
@@ -130,8 +130,8 @@ nav a.navpoli[aria-current=page]{background:var(--deep);border-color:var(--deep)
 .pb-msg b{font:700 11px Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
 .pb-msg span{font-size:15px;font-weight:600}
 .pb-msg.swap{animation:pop .35s ease-out}
-.pb-av{width:56px;height:56px;border-radius:14px;background:#00020a;overflow:hidden;border:2px solid var(--bright);flex:none;display:block}
-.pb-av img{scale:-1 1;width:100%;height:100%;object-fit:cover;display:block}
+.pb-av{width:56px;height:56px;border-radius:14px;background:transparent;overflow:hidden;border:2px solid var(--bright);flex:none;display:block}
+.pb-av img{scale:-1 1;width:100%;height:100%;object-fit:contain;display:block}
 .pb-x{position:absolute;top:-14px;left:-10px;min-height:30px;width:30px;padding:0;border-radius:50%;font-size:14px;line-height:1;background:var(--panel)}
 .pv .pb{position:static;max-width:none;justify-content:flex-end}.pv .pb-x{display:none}
 .pbstage{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:34px 16px 16px;display:flex;justify-content:flex-end}
@@ -192,20 +192,88 @@ form.ed{display:grid;gap:14px;max-width:720px}
 .swatch{display:flex;gap:10px;flex-wrap:wrap}.swatch button{padding:10px 16px}
 .sim{border:2px dashed var(--mid);background:var(--wash);border-radius:12px;padding:14px 18px;display:grid;gap:6px;margin-top:12px}
 footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 100px;color:var(--sub);font-size:14px}
-@media(max-width:720px){.poli-hero{grid-template-columns:1fr}.poli-hero .logo{width:150px;height:150px}.say{grid-template-columns:44px minmax(0,1fr);gap:14px}.say .logo{width:44px;height:44px}.slide{grid-template-columns:1fr;padding-bottom:14px}.slide .art{display:none}.slide,.slide.on{min-height:340px}.carousel{min-height:340px}.tip{grid-template-columns:1fr}.row{grid-template-columns:1fr}.row .acts{justify-content:flex-start}}
+@media(max-width:720px){.poli-hero{grid-template-columns:1fr}.poli-hero .logo{width:150px;height:150px}.say{grid-template-columns:44px minmax(0,1fr);gap:14px}.say .logo{width:44px;height:44px}.slide{grid-template-columns:1fr;padding-bottom:84px}.slide .art{display:none}.slide,.slide.on{min-height:340px}.carousel{min-height:340px}.tip{grid-template-columns:1fr}.row{grid-template-columns:1fr}.row .acts{justify-content:flex-start}}
+/* images, seasons, admin shell */
+.slide .art img.scene{mix-blend-mode:normal;border-radius:18px;border:2px solid #ffffff40;box-shadow:0 12px 32px #0007;max-width:460px;aspect-ratio:16/9;object-fit:cover;height:auto}
+.slide .art:has(img.scene):before{display:none}
+.card .cimg{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--hero1);border-bottom:1.5px solid var(--deep)}
+.card .cimg img{width:100%;height:100%;object-fit:cover;display:block}
+.card:has(.cimg){grid-template-rows:auto auto 1fr}
+.fig{margin:0;border-radius:16px;overflow:hidden;border:1.5px solid var(--deep);box-shadow:3px 4px 0 var(--line);background:var(--panel)}
+.fig img{display:block;width:100%;height:auto}
+.fig.sm{max-width:440px}
+.areabox .fig{max-width:460px}
+.tip.withimg{grid-template-columns:90px minmax(0,1fr) minmax(170px,260px)}
+.tipimg{width:100%;border-radius:12px;border:2px solid #ffffff40;display:block}
+.rule .rimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--line)}
+.imgpick{display:grid;gap:8px}.imgpick .lbl{font-weight:600}
+.ipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-height:260px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--wash)}
+.ipgrid .ipg{grid-column:1/-1;font:700 11px Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin-top:4px}
+.ipgrid button{flex-direction:column;min-height:0;padding:4px;gap:4px;font-size:12px;line-height:1.2;align-items:stretch;border-radius:10px}
+.ipgrid button img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block;background:var(--hero1)}
+.ipgrid button img.ic{object-fit:contain}
+.ipgrid button[aria-pressed=true]{border:2px solid var(--deep);background:var(--tint);font-weight:650}
+.ipgrid .none{display:grid;place-items:center;min-height:54px;font-weight:600}
+.adm{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start;margin-top:24px}
+.adm.editing{grid-template-columns:minmax(0,1fr)}.adm.editing .adm-side{display:none}
+.adm-side{position:sticky;top:84px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:4px}
+.adm-brand{padding:2px 8px 8px}
+.adm-side nav{display:grid;gap:2px}
+.adm-side nav button{justify-content:space-between;border:0;background:transparent;border-radius:10px;min-height:42px;text-align:left;padding:8px 12px;font-weight:600}
+.adm-side nav button:hover{background:var(--tint)}
+.adm-side nav button[aria-current=page]{background:var(--deep);color:#fff}
+.adm-side .grp{font:700 11px Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);padding:12px 12px 4px}
+.cnt{font-size:12px;font-weight:700;background:var(--tint);color:var(--ink);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.adm-side nav button[aria-current=page] .cnt{background:#ffffff30;color:#fff}
+.adm-foot{display:grid;gap:6px;border-top:1px solid var(--tint);margin-top:8px;padding-top:10px}
+.adm-foot a{padding:6px 12px}
+.adm-main{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.5vw,28px)}
+.adm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.adm-head h1{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.04em;line-height:1.1}
+.adm-head .meta{margin-top:6px;max-width:62ch}
+.crumb{font-size:14px;color:var(--sub);margin-bottom:6px}
+.crumbbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.crumbbar .back{margin-left:auto;min-height:38px;padding:4px 12px}
+.linkbtn{min-height:0!important;border:0!important;background:transparent!important;padding:0!important;display:inline;color:var(--mid);text-decoration:underline;text-underline-offset:3px;font-size:inherit}
+button.big{min-height:52px;padding:10px 22px;font-size:17px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.srch{flex:1;min-width:220px;display:block}
+.quick{display:flex;gap:10px;flex-wrap:wrap}
+.adm-h2{font-size:20px;letter-spacing:-.02em;margin:26px 0 12px}
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.ovcard{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;padding:16px;border-radius:14px;gap:4px;min-height:0}
+.ovn{font-size:34px;font-weight:750;letter-spacing:-.05em;line-height:1;color:var(--mid)}
+.row .rmain{display:flex;gap:12px;align-items:center;min-width:0}
+.rthumb{width:64px;height:40px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:none;background:var(--hero1)}
+.seasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+.seasoncard{flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;padding:10px;gap:6px;min-height:0;border-radius:14px}
+.seasoncard[aria-pressed=true]{border:2px solid var(--deep);background:var(--tint)}
+.sprev{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(120deg,var(--hero1),var(--hero2))}
+.sprev .a{width:100%;height:100%;object-fit:cover;display:block;scale:-1 1}
+.sprev .a.ic{object-fit:contain;padding:6%}
+.sprev .i{position:absolute;right:6px;bottom:6px;width:32%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 2px 4px #0008)}
+.imggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.imgcard{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;background:var(--panel);align-content:start}
+.imgcard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--hero1);display:block}
+.imgcard img.ic{object-fit:contain}
+.inb{border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;display:grid;gap:6px;margin-top:12px;background:var(--panel)}
+.inb.sim{border:2px dashed var(--mid);background:var(--wash)}
+code{font:13px Consolas,monospace;background:var(--tint);border-radius:5px;padding:1px 5px}
+@media(max-width:900px){.adm{grid-template-columns:1fr}.adm-side{position:static;padding:8px}.adm-side nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}.adm-side nav button{flex:none;white-space:nowrap;border:1px solid var(--line);gap:8px}.adm-side .grp{display:none}.adm-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}.adm-brand{display:none}}
+@media(max-width:720px){.tip.withimg{grid-template-columns:1fr}.tipimg{max-width:320px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#app">Saltar al contenido</a>
 <header class="top"><div class="wrap">
- <a class="brand" href="#inicio"><span class="logo"><img src="assets/poli-avatar.png" alt=""></span><span><b>Plastitec Segura</b><small>Ciberseguridad para el equipo</small></span></a>
+ <a class="brand" href="#inicio"><span class="logo"><img data-poli-icon src="assets/poli-transparente.png" alt=""></span><span><b>Plastitec Segura</b><small>Ciberseguridad para el equipo</small></span></a>
  <nav id="nav" aria-label="Principal"></nav>
 </div></header>
 <div class="wrap"><main id="app" tabindex="-1"></main>
 <footer>Plastitec S.A. · Portal de ciberseguridad · Versión de demostración: los datos se guardan solo en este navegador. · <a id="adminlink" class="quiet" href="#admin">Acceso del equipo de TI</a></footer></div>
 <div id="pb" class="pb" hidden>
- <a class="pb-main" href="#poli"><span class="pb-msg" id="pbMsg"><b id="pbWho">Poli</b><span id="pbText">¿Quieres saber más de mí? Haz clic aquí</span></span><span class="pb-av"><img src="assets/poli-avatar.png" alt=""></span></a>
+ <a class="pb-main" href="#poli"><span class="pb-msg" id="pbMsg"><b id="pbWho">Poli</b><span id="pbText">¿Quieres saber más de mí? Haz clic aquí</span></span><span class="pb-av"><img data-poli-icon src="assets/poli-transparente.png" alt=""></span></a>
  <button type="button" class="pb-x" id="pbX" aria-label="Cerrar el mensaje de Poli">✕</button>
 </div>
 <div id="toast" class="toast" role="status" hidden></div>
@@ -218,6 +286,57 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'short',year:'numeric'})}catch{return d}};
 const today=()=>new Date().toISOString().slice(0,10);
+
+/* ---------- image library + seasons ---------- */
+const DEF_IMGS=[
+['frena','poli-frena.png','Frena: haz una pausa','pose'],
+['verifica','poli-verifica.png','Verifica por otro canal','pose'],
+['reporta','poli-reporta.png','Reporta a tiempo','pose'],
+['confirma','poli-confirma.png','Confirma antes de pagar','pose'],
+['equipo','poli-equipo.png','Todo el equipo protege','pose'],
+['origen','poli-origen.png','El origen de Poli en la planta','pose'],
+['halloween','poli-halloween.png','Poli en Halloween','season'],
+['amor-amistad','poli-amor-amistad.png','Poli en Amor y amistad','season'],
+['independencia','poli-independencia.png','Poli en la Independencia','season'],
+['velitas','poli-velitas.png','Poli en el Día de las Velitas','season'],
+['navidad','poli-navidad.png','Poli en Navidad','season'],
+['transparente','poli-transparente.png','Poli solo (sin fondo)','icon'],
+['icono-halloween','poli-icono-halloween.png','Ícono de Halloween','icon'],
+['icono-amor-amistad','poli-icono-amor-amistad.png','Ícono de Amor y amistad','icon'],
+['icono-independencia','poli-icono-independencia.png','Ícono de la Independencia','icon'],
+['icono-velitas','poli-icono-velitas.png','Ícono de las Velitas','icon'],
+['icono-navidad','poli-icono-navidad.png','Ícono de Navidad','icon']
+].map(([id,file,label,group])=>({id,file,label,group}));
+const defImgs=()=>DEF_IMGS.map(x=>({...x}));
+function mergeImgs(a){const out=Array.isArray(a)?a.filter(i=>i&&i.id&&i.file&&i.group):[];DEF_IMGS.forEach(d=>{const ex=out.find(i=>i.id===d.id);if(!ex)out.push({...d});else{ex.file=d.file;ex.group=d.group}});return out}
+const ROUTE_IMG={'Phishing':'verifica','Ingeniería social':'frena','Fraudes y pagos':'confirma','Planta y puestos de trabajo':'equipo','Qué hacer ante un incidente':'reporta'};
+const withImgs=a=>{(a||[]).forEach(r=>{if(r.img===undefined)r.img=ROUTE_IMG[r.k]||''});return a};
+const SEASONS=[
+{k:'normal',label:'Normal',when:'El resto del año',art:null,icon:'transparente'},
+{k:'halloween',label:'Halloween',when:'Del 20 al 31 de octubre',art:'halloween',icon:'icono-halloween'},
+{k:'amor',label:'Amor y amistad',when:'Todo septiembre',art:'amor-amistad',icon:'icono-amor-amistad'},
+{k:'independencia',label:'Independencia',when:'Del 15 de julio al 10 de agosto',art:'independencia',icon:'icono-independencia'},
+{k:'velitas',label:'Velitas',when:'Del 1 al 8 de diciembre',art:'velitas',icon:'icono-velitas'},
+{k:'navidad',label:'Navidad',when:'Del 9 de diciembre al 6 de enero',art:'navidad',icon:'icono-navidad'}];
+function seasonAuto(d=new Date()){const m=d.getMonth()+1,x=d.getDate();
+ if(m===9)return 'amor';
+ if((m===7&&x>=15)||(m===8&&x<=10))return 'independencia';
+ if(m===10&&x>=20)return 'halloween';
+ if(m===12&&x<=8)return 'velitas';
+ if((m===12&&x>=9)||(m===1&&x<=6))return 'navidad';
+ return 'normal'}
+const imgById=id=>(S.images||[]).find(i=>i.id===id)||null;
+const imgSrc=id=>{const i=imgById(id);return i?'assets/'+i.file:''};
+const curSeason=()=>SEASONS.find(x=>x.k===S.season)||SEASONS.find(x=>x.k===seasonAuto());
+const iconSrc=()=>imgSrc(curSeason().icon)||'assets/poli-transparente.png';
+function artImg(id){const i=id&&imgById(id);if(i)return `<img class="${i.group==='icon'?'':'scene'}" src="assets/${esc(i.file)}" alt="">`;const s=curSeason();return s.art?`<img class="scene" src="${esc(imgSrc(s.art))}" alt="">`:`<img src="${esc(imgSrc('transparente')||'assets/poli-transparente.png')}" alt="">`}
+const cimg=id=>imgSrc(id)?`<span class="cimg"><img src="${esc(imgSrc(id))}" alt="" loading="lazy" decoding="async"></span>`:'';
+const figHtml=(id,small,alt)=>imgSrc(id)?`<figure class="fig${small?' sm':''}"><img src="${esc(imgSrc(id))}" alt="${esc(alt||'')}" loading="lazy" decoding="async"></figure>`:'';
+const tipImg=id=>imgSrc(id)?`<img class="tipimg" src="${esc(imgSrc(id))}" alt="" loading="lazy" decoding="async">`:'';
+const rimg=id=>imgSrc(id)?`<img class="rimg" src="${esc(imgSrc(id))}" alt="" loading="lazy" decoding="async">`:'';
+function imgPicker(cur,path){
+ const G=[['pose','Poli en acción'],['season','Temporadas'],['icon','Poli solo e íconos']];
+ return `<div class="imgpick" role="group" aria-label="Imagen"><span class="lbl">Imagen (opcional)</span><input type="hidden" ${path?`data-p="${path}"`:'name="img"'} value="${esc(cur||'')}"><div class="ipgrid"><button type="button" data-act="pick-img" data-id="" aria-pressed="${!cur}"><span class="none">Ninguna</span></button>${G.map(([g,l])=>{const L=S.images.filter(i=>i.group===g);return L.length?`<span class="ipg">${l}</span>`+L.map(i=>`<button type="button" data-act="pick-img" data-id="${esc(i.id)}" aria-pressed="${cur===i.id}" title="${esc(i.label)}"><img class="${g==='icon'?'ic':''}" src="assets/${esc(i.file)}" alt="" loading="lazy" decoding="async"><span>${esc(i.label)}</span></button>`).join(''):''}).join('')}</div><span class="meta">Si no eliges ninguna, se usa la imagen predeterminada de Poli.</span></div>`}
 /* ---------- data ---------- */
 const TOPICS=[
 {k:'Phishing',guide:5,intro:'Aprende a reconocer correos, mensajes y enlaces falsos antes de hacer clic.',lesson:['Revisa la dirección completa del remitente, no solo el nombre.','Pasa el cursor por el enlace (sin hacer clic) y lee a dónde lleva.','Urgencia + enlace + petición de datos es la combinación típica del engaño.','Ante la duda, verifica por otro canal y reporta a TI.']},
@@ -571,7 +690,7 @@ Qué hacer
 · Si ya escribiste tu clave en una página dudosa, cámbiala y avisa a TI.
 · Activa la verificación en dos pasos.`}
 ],
-routes:seedRoutes(ACTS()),areas:seedAreas(),poli:defaultPoli()});
+routes:withImgs(seedRoutes(ACTS())),areas:withImgs(seedAreas()),poli:defaultPoli(),images:defImgs(),season:'auto',inboxSkip:[]});
 const SUGGESTIONS=[
 {id:'s1',source:'INCIBE-CERT (simulación)',cat:'Alerta',title:'Facturas falsas con adjuntos comprimidos',summary:'Circulan correos con facturas en archivos .zip que instalan software malicioso.',body:'Si recibes una factura que no esperabas, no abras el archivo comprimido. Confirma con Compras o con el proveedor por un canal conocido y avisa a TI si algo no coincide.'},
 {id:'s2',source:'ColCERT (simulación)',cat:'Guía',title:'Cómo reconocer una videollamada falsa de un directivo',summary:'Los fraudes por voz o video imitan a jefes para pedir pagos urgentes.',body:'Ante una petición urgente de dinero o de datos, aunque parezca tu jefe, cuelga y vuelve a contactar por el número que ya tenías. Ninguna aprobación de pago debería saltarse el proceso interno.'}];
@@ -584,6 +703,7 @@ function migrate(v){
  const dp=defaultPoli();v.poli=Object.assign(dp,v.poli&&typeof v.poli==='object'?v.poli:{});
  if(!Array.isArray(v.poli.tips))v.poli.tips=defaultPoli().tips;
  v.palette=v.palette||'clinic';v.nextId=v.nextId||1000;v.sugDone=v.sugDone||[];
+ v.images=mergeImgs(v.images);v.season=v.season||'auto';v.inboxSkip=Array.isArray(v.inboxSkip)?v.inboxSkip:[];withImgs(v.routes);withImgs(v.areas);
  return v}
 const load=()=>{let raw=null;try{raw=localStorage.getItem(KEY);const v=JSON.parse(raw);if(v&&Array.isArray(v.news)&&(Array.isArray(v.acts)||Array.isArray(v.routes))){if(Array.isArray(v.acts)&&!Array.isArray(v.routes)){try{localStorage.setItem(KEY+'-backup',raw)}catch{}}return migrate(v)}}catch{try{if(raw)localStorage.setItem(KEY+'-backup',raw)}catch{}}return seed()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -592,24 +712,24 @@ const isAdmin=()=>{try{return sessionStorage.getItem('ps-admin')==='1'}catch{ret
 const nid=()=>S.nextId++;
 let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)};
 /* ---------- state ---------- */
-let areaSel=0,pvTab='article',pvQ=0,pvAnswer=null,showAll=false,filter='Todas',R=null,tab='news',edit=null,delId=null,slideI=0,timer=null,auto=true,loginErr='';
+let areaSel=0,pvTab='article',pvQ=0,pvAnswer=null,showAll=false,filter='Todas',R=null,tab='home',edit=null,delId=null,slideI=0,timer=null,auto=true,loginErr='';
 const liveNews=()=>S.news.filter(n=>n.pub).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
 /* ---------- views ---------- */
-function card(n){return `<a class="card" data-cat="${esc(n.cat)}" href="#noticia/${n.id}"><span class="band"></span><span class="in"><span class="tag">${esc(n.cat)}</span><h3>${esc(n.title)}</h3><span>${esc(n.summary)}</span><span class="meta">${fmt(n.date)}</span></span></a>`}
+function card(n){return `<a class="card" data-cat="${esc(n.cat)}" href="#noticia/${n.id}"><span class="band"></span>${cimg(n.img)}<span class="in"><span class="tag">${esc(n.cat)}</span><h3>${esc(n.title)}</h3><span>${esc(n.summary)}</span><span class="meta">${fmt(n.date)}</span></span></a>`}
 function actCard(a){const t=a.kind==='taller';return `<a class="card act" data-cat="${t?'Campaña':'Guía'}" href="#${t?'taller/'+a.id:'prueba'}"><span class="band"></span><span class="in"><span class="pill">${t?'Taller guiado':'Prueba'}</span><h3>${esc(a.title)}</h3><span class="meta">${t?'Practica con Poli, sin calificación.':'Parte de la prueba de práctica.'}</span></span></a>`}
 function carousel(){
  const f=liveNews().filter(n=>n.featured).slice(0,5);if(!f.length)return '';
  if(slideI>=f.length)slideI=0;
- return `<section class="carousel" aria-roledescription="carrusel" aria-label="Noticias destacadas" id="car">${f.map((n,i)=>`<article class="slide${i===slideI?' on':''}" data-cat="${esc(n.cat)}" role="group" aria-roledescription="diapositiva" aria-label="${i+1} de ${f.length}" ${i===slideI?'':'aria-hidden="true" inert'}><div class="copy"><span class="tag">${esc(n.cat)} · ${fmt(n.date)}</span><h2>${esc(n.title)}</h2><p>${esc(n.summary)}</p><a class="primary" href="#noticia/${n.id}">Leer ahora</a></div><div class="art" aria-hidden="true"><img src="assets/poli-armadillo.png" alt=""></div></article>`).join('')}<div class="ctrl"><button data-act="prev" aria-label="Noticia anterior">‹</button><button data-act="next" aria-label="Noticia siguiente">›</button><div class="dots">${f.map((n,i)=>`<button data-act="go" data-i="${i}" aria-label="Ir a la noticia ${i+1}" ${i===slideI?'aria-current="true"':''}></button>`).join('')}</div><button data-act="auto" aria-label="${auto?'Pausar carrusel':'Reanudar carrusel'}">${auto?'❚❚ Pausar':'▶ Reanudar'}</button></div></section>`}
+ return `<section class="carousel" aria-roledescription="carrusel" aria-label="Noticias destacadas" id="car">${f.map((n,i)=>`<article class="slide${i===slideI?' on':''}" data-cat="${esc(n.cat)}" role="group" aria-roledescription="diapositiva" aria-label="${i+1} de ${f.length}" ${i===slideI?'':'aria-hidden="true" inert'}><div class="copy"><span class="tag">${esc(n.cat)} · ${fmt(n.date)}</span><h2>${esc(n.title)}</h2><p>${esc(n.summary)}</p><a class="primary" href="#noticia/${n.id}">Leer ahora</a></div><div class="art" aria-hidden="true">${artImg(n.img)}</div></article>`).join('')}<div class="ctrl"><button data-act="prev" aria-label="Noticia anterior">‹</button><button data-act="next" aria-label="Noticia siguiente">›</button><div class="dots">${f.map((n,i)=>`<button data-act="go" data-i="${i}" aria-label="Ir a la noticia ${i+1}" ${i===slideI?'aria-current="true"':''}></button>`).join('')}</div><button data-act="auto" aria-label="${auto?'Pausar carrusel':'Reanudar carrusel'}">${auto?'❚❚ Pausar':'▶ Reanudar'}</button></div></section>`}
 function vHome(){
  const l=liveNews(),list=l.filter(n=>filter==='Todas'||n.cat===filter);
  return `${carousel()}<section class="block" aria-labelledby="h-news"><div class="head"><h2 id="h-news">Últimas noticias</h2><div class="chips" role="group" aria-label="Filtrar por tema">${['Todas',...CATS].map(c=>`<button data-act="cat" data-v="${c}" aria-pressed="${filter===c}">${c}</button>`).join('')}</div></div><div class="grid">${list.slice(0,showAll?999:9).map(card).join('')||'<p class="meta">Aún no hay noticias en este tema.</p>'}</div>${list.length>9&&!showAll?`<div class="actions" style="margin-top:16px"><button data-act="more">Ver las ${list.length} noticias</button></div>`:''}</section>
  <section class="block" aria-labelledby="h-prac"><div class="head"><h2 id="h-prac">Aprende con Poli</h2><a href="#aprende">Ver todas las rutas ›</a></div><div class="grid">${liveRoutes().map((x,i)=>topicCard(x,i)).join('')}</div></section>
- <section class="block"><div class="tip"><span class="logo"><img src="assets/poli-avatar.png" alt=""></span><div><b>Consejo de Poli</b><p>Si algo te pide urgencia, dinero o una contraseña, haz una pausa y verifica por un canal que ya conocías. <a href="#poli" style="color:var(--light)">Conoce mi historia ›</a></p></div></div></section>`}
-function articleHtml(n,draft){return `<article class="paper"><a href="#inicio">‹ Volver a noticias</a><span class="tag" style="color:var(--mid)">${esc(n.cat)} · ${fmt(n.date)}${draft?' · Borrador':''}</span><h1>${esc(n.title)}</h1><p class="meta">${esc(n.summary)}</p>${n.source?`<p class="meta">Fuente: ${/^https?:\/\//.test(n.url||'')?`<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.source)} ↗</a>`:esc(n.source)}</p>`:''}<div class="body">${esc(n.body)}</div><div class="actions"><a class="primary" href="#aprende">Aprender con Poli</a></div></article>`}
+ <section class="block"><div class="tip withimg"><span class="logo"><img src="${iconSrc()}" alt=""></span><div><b>Consejo de Poli</b><p>Si algo te pide urgencia, dinero o una contraseña, haz una pausa y verifica por un canal que ya conocías. <a href="#poli" style="color:var(--light)">Conoce mi historia ›</a></p></div>${tipImg('confirma')}</div></section>`}
+function articleHtml(n,draft){return `<article class="paper"><a href="#inicio">‹ Volver a noticias</a><span class="tag" style="color:var(--mid)">${esc(n.cat)} · ${fmt(n.date)}${draft?' · Borrador':''}</span><h1>${esc(n.title)}</h1><p class="meta">${esc(n.summary)}</p>${figHtml(n.img)}${n.source?`<p class="meta">Fuente: ${/^https?:\/\//.test(n.url||'')?`<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.source)} ↗</a>`:esc(n.source)}</p>`:''}<div class="body">${esc(n.body)}</div><div class="actions"><a class="primary" href="#aprende">Aprender con Poli</a></div></article>`}
 function vNews(id){const n=S.news.find(x=>x.id===id&&(x.pub||isAdmin()));if(!n)return vMissing();return articleHtml(n,!n.pub)}
 function vMissing(){return `<div class="paper"><h1>No encontramos esa página</h1><a class="primary" href="#inicio">Volver al inicio</a></div>`}
-const poliSay=(title,text,tone='')=>`<div class="say ${tone}" role="status"><span class="logo"><img src="assets/poli-avatar.png" alt="Poli"></span><div class="bubble"><span class="who">Poli dice</span>${title?`<b>${title}</b>`:''}<p>${text}</p></div></div>`;
+const poliSay=(title,text,tone='')=>`<div class="say ${tone}" role="status"><span class="logo"><img src="${iconSrc()}" alt="Poli"></span><div class="bubble"><span class="who">Poli dice</span>${title?`<b>${title}</b>`:''}<p>${text}</p></div></div>`;
 const PROG_KEY='plastitec-segura-progreso';
 const getProg=()=>{try{return JSON.parse(localStorage.getItem(PROG_KEY))||{}}catch{return {}}};
 const setProg=(ti,commits)=>{try{const p=getProg();p[ti]={commits,date:today()};localStorage.setItem(PROG_KEY,JSON.stringify(p))}catch{}};
@@ -620,8 +740,8 @@ const repasoPool=()=>liveRoutes().flatMap(r=>r.qs.filter(q=>q.kind==='prueba').m
 const guideLink=(id,label,pre='')=>{const n=S.news.find(x=>x.id===id&&(x.pub||isAdmin()));return n?`${pre}<a href="#noticia/${n.id}">${label}</a>`:''};
 const STAGES=[['why','Por qué importa'],['cases','Decide con Poli'],['ideas','Ideas para llevar'],['review','Repaso'],['commit','Mi compromiso']];
 const stepper=ph=>`<ol class="stepper" aria-label="Etapas de la ruta">${STAGES.map(([k,l],i)=>`<li class="${STAGES.findIndex(s=>s[0]===ph)>i||ph==='done'?'done':''}" ${k===ph?'aria-current="step"':''}><span>${i+1}</span>${l}</li>`).join('')}</ol>`;
-function topicCard(r,i){const done=getProg()[r.id];return `<a class="card act" data-cat="${done?'Consejo':'Campaña'}" href="#aprende/${r.id}"><span class="band"></span><span class="in"><span class="pill">${done?'✓ Completada':'Ruta '+(i+1)}</span><h3>${esc(r.k)}</h3><span>${esc(r.intro)}</span><span class="meta">5 etapas · unos 10 minutos · sin notas</span></span></a>`}
-function areaBox(a){return `<div class="areabox"><div class="scene"><b>Qué se hace aquí</b><p>${esc(a.what)}</p></div>${poliSay('Qué podría salir mal',esc(a.risk),'no')}${poliSay('Lo que sí puedes hacer',esc(a.habit),'ok')}<p class="meta">Son situaciones imaginadas para pensar; no describen incidentes reales de la empresa.${guideLink(a.guide,'Leer la guía relacionada ›',' ')}</p></div>`}
+function topicCard(r,i){const done=getProg()[r.id];return `<a class="card act" data-cat="${done?'Consejo':'Campaña'}" href="#aprende/${r.id}"><span class="band"></span>${cimg(r.img)}<span class="in"><span class="pill">${done?'✓ Completada':'Ruta '+(i+1)}</span><h3>${esc(r.k)}</h3><span>${esc(r.intro)}</span><span class="meta">5 etapas · unos 10 minutos · sin notas</span></span></a>`}
+function areaBox(a){return `<div class="areabox">${figHtml(a.img)}<div class="scene"><b>Qué se hace aquí</b><p>${esc(a.what)}</p></div>${poliSay('Qué podría salir mal',esc(a.risk),'no')}${poliSay('Lo que sí puedes hacer',esc(a.habit),'ok')}<p class="meta">Son situaciones imaginadas para pensar; no describen incidentes reales de la empresa.${guideLink(a.guide,'Leer la guía relacionada ›',' ')}</p></div>`}
 function areasSection(){const L=liveAreas();if(!L.length)return '';if(areaSel>=L.length)areaSel=0;const a=L[areaSel];return `<section class="block" aria-labelledby="h-areas"><div class="head"><h2 id="h-areas">Tu área en la cadena de Plastitec</h2><span class="meta">Elige dónde trabajas y mira qué puede pasar ahí</span></div><div class="chips" role="group" aria-label="Área de trabajo">${L.map((x,i)=>`<button data-act="area" data-i="${i}" aria-pressed="${i===areaSel}">${esc(x.k)}</button>`).join('')}</div>${areaBox(a)}</section>`}
 function vPractice(){
  const L=liveRoutes(),done=L.filter(r=>getProg()[r.id]).length,pool=repasoPool();
@@ -648,33 +768,33 @@ function qView(){
 function reviewIntro(){
  const rp=R.mode==='repaso',n=curList().length;
  const rules=['Cada pregunta se responde una sola vez: no hay segundo intento.','No hay pistas antes de contestar. Después de cada respuesta yo te explico por qué.',rp?'Si alguna no sale bien, te muestro qué repasar y puedes volver a intentarlo cuando quieras.':'Para llegar a tu compromiso necesitas acertar todas. Si alguna no sale bien, te muestro qué repasar y puedes reintentar el repaso completo las veces que quieras.','No tiene nota y nadie ve tus respuestas: es solo para ver qué se te quedó.'];
- return `<div class="paper"><a href="#aprende">‹ Rutas de aprendizaje</a>${rp?'':stepper('review')}<span class="tag" style="color:var(--mid)">${rp?'Repaso sorpresa':'Repaso · '+esc(R.topic.k)}</span><h1>Aquí tienes una sola oportunidad</h1>${poliSay('','Llegó el momento de ver qué se te quedó. Esta parte funciona distinto a los casos de antes: aquí no se repite la pregunta.')}<div class="scene"><b>Cómo funciona</b>${bullets(rules)}</div><div class="actions"><button class="primary" data-act="begin-review">Empezar el repaso (${n} ${n===1?'pregunta':'preguntas'})</button></div></div>`}
+ return `<div class="paper"><a href="#aprende">‹ Rutas de aprendizaje</a>${rp?'':stepper('review')}<span class="tag" style="color:var(--mid)">${rp?'Repaso sorpresa':'Repaso · '+esc(R.topic.k)}</span><h1>Aquí tienes una sola oportunidad</h1>${poliSay('','Llegó el momento de ver qué se te quedó. Esta parte funciona distinto a los casos de antes: aquí no se repite la pregunta.')}${figHtml('frena',true,'Poli se detiene frente a una llamada sospechosa')}<div class="scene"><b>Cómo funciona</b>${bullets(rules)}</div><div class="actions"><button class="primary" data-act="begin-review">Empezar el repaso (${n} ${n===1?'pregunta':'preguntas'})</button></div></div>`}
 function missedList(){return R.missed.length?`<div class="scene"><b>Para repasar con calma</b><ul style="margin:6px 0 0;padding-left:20px;display:grid;gap:6px">${R.missed.map(m=>`<li>${esc(m.title)}${guideLink(m.guide,'Leer la guía',' · ')}</li>`).join('')}</ul></div>`:''}
 function vRun(){
  if(!R)return `<div class="paper"><h1>Todavía no hay actividades aquí</h1><a class="primary" href="#aprende">Ver las rutas</a></div>`;
  const ph=R.phase,T=R.topic,back=`<a href="#aprende">‹ Rutas de aprendizaje</a>`;
  if(R.mode==='repaso'){
   if(ph!=='done')return R.intro?reviewIntro():qView();
-  return `<div class="paper">${back}<span class="tag" style="color:var(--mid)">Repaso sorpresa · resultado</span><h1>Qué te llevas</h1>${R.missed.length?poliSay('Gracias por intentarlo','Esta vez no salieron todas, y está bien: para eso es el repaso. Estas situaciones merecen un segundo vistazo. Léelas con calma y, cuando quieras, reintenta el repaso.','ok')+missedList():poliSay('¡Qué buen repaso!','Tus decisiones coincidieron con las que recomendamos en todas las situaciones. Sigue con ese criterio.','ok')}<div class="actions"><button class="primary" data-act="again">${R.missed.length?'Reintentar repaso':'Otro repaso'}</button><a href="#aprende">Volver a las rutas</a></div></div>`}
- if(ph==='why')return `<div class="paper">${back}${stepper(ph)}<span class="tag" style="color:var(--mid)">Ruta · ${esc(T.k)}</span><h1>¿Por qué me importa?</h1>${poliSay('',esc(T.why))}<div class="scene"><b>Lo que está en juego</b>${bullets(T.impacts)}</div><p class="meta">Este recorrido toma unos diez minutos y no tiene nota. Nadie ve tus respuestas.</p><div class="actions"><button class="primary" data-act="next-phase">Empezar la ruta</button></div></div>`;
+  return `<div class="paper">${back}<span class="tag" style="color:var(--mid)">Repaso sorpresa · resultado</span><h1>Qué te llevas</h1>${R.missed.length?poliSay('Gracias por intentarlo','Esta vez no salieron todas, y está bien: para eso es el repaso. Estas situaciones merecen un segundo vistazo. Léelas con calma y, cuando quieras, reintenta el repaso.','ok')+missedList():poliSay('¡Qué buen repaso!','Tus decisiones coincidieron con las que recomendamos en todas las situaciones. Sigue con ese criterio.','ok')+figHtml('confirma',true,'Poli confirma un pago llamando al contacto registrado')}<div class="actions"><button class="primary" data-act="again">${R.missed.length?'Reintentar repaso':'Otro repaso'}</button><a href="#aprende">Volver a las rutas</a></div></div>`}
+ if(ph==='why')return `<div class="paper">${back}${stepper(ph)}<span class="tag" style="color:var(--mid)">Ruta · ${esc(T.k)}</span><h1>¿Por qué me importa?</h1>${figHtml(T.img,true)}${poliSay('',esc(T.why))}<div class="scene"><b>Lo que está en juego</b>${bullets(T.impacts)}</div><p class="meta">Este recorrido toma unos diez minutos y no tiene nota. Nadie ve tus respuestas.</p><div class="actions"><button class="primary" data-act="next-phase">Empezar la ruta</button></div></div>`;
  if(ph==='cases')return qView();
  if(ph==='ideas')return `<div class="paper">${back}${stepper(ph)}<span class="tag" style="color:var(--mid)">Ruta · ${esc(T.k)}</span><h1>Ideas para llevar</h1>${poliSay('','Si recuerdas solo esto, ya habrás dado un gran paso:')}<div class="scene">${bullets(T.lesson)}</div><div class="actions"><button class="primary" data-act="next-phase">${R.review.length?'Seguir al repaso':'Elegir mi compromiso'}</button></div></div>`;
  if(ph==='review')return R.intro?reviewIntro():qView();
  if(ph==='reviewResult')return `<div class="paper">${back}${stepper('review')}<span class="tag" style="color:var(--mid)">Repaso · ${esc(T.k)}</span><h1>Un intento más y llegas a tu compromiso</h1>${poliSay('Todavía no','Para llegar al compromiso hay que acertar todas, y esta vez alguna se resistió. No pasa nada: para eso es el repaso. Mira estas situaciones con calma y vuelve a intentarlo cuando quieras. ¡Tú puedes!','ok')}${missedList()}<div class="actions"><button class="primary" data-act="retry-review">Reintentar repaso</button><button data-act="review-ideas">Releer las ideas para llevar</button></div></div>`;
  if(ph==='commit')return `<div class="paper">${back}${stepper(ph)}<span class="tag" style="color:var(--mid)">Ruta · ${esc(T.k)}</span><h1>Mi compromiso</h1>${poliSay('',(R.review.length?'Acertaste todo el repaso, ¡bien! ':'')+'Saber algo es el primer paso; hacerlo es el importante. Elige las frases con las que te comprometes (al menos una).')}<div class="options" role="group" aria-label="Compromisos">${T.commits.map((c,i)=>`<button data-act="commit" data-i="${i}" aria-pressed="${R.chosen.includes(i)}">${R.chosen.includes(i)?'☑':'☐'} ${esc(c)}</button>`).join('')}</div><div class="actions"><button class="primary" data-act="finish" ${R.chosen.length?'':'disabled'}>Guardar mi compromiso</button></div></div>`;
  const lr=liveRoutes(),next=lr[lr.findIndex(x=>x.id===R.ti)+1];
- return `<div class="paper">${back}${stepper('done')}<span class="tag" style="color:var(--mid)">Ruta completada</span><h1>¡Gracias por tomarte este tiempo!</h1><div class="pledge"><span class="tag" style="color:var(--mid);justify-self:start">Mi compromiso · ${esc(T.k)}</span><ul>${R.chosen.map(i=>`<li>${esc(T.commits[i])}</li>`).join('')}</ul><p class="meta">${fmt(today())} · Plastitec Segura</p></div>${poliSay('¡Una pieza más que encaja!','Cada persona que se compromete protege a todo el equipo. Gracias por ser parte de esto.','ok')}<div class="actions">${next?`<a class="primary" href="#aprende/${next.id}">Siguiente ruta: ${esc(next.k)}</a>`:''}<button data-act="print">Imprimir mi tarjeta</button>${guideLink(T.guide,'Leer la guía del tema')}</div></div>`}
+ return `<div class="paper">${back}${stepper('done')}<span class="tag" style="color:var(--mid)">Ruta completada</span><h1>¡Gracias por tomarte este tiempo!</h1><div class="pledge"><span class="tag" style="color:var(--mid);justify-self:start">Mi compromiso · ${esc(T.k)}</span><ul>${R.chosen.map(i=>`<li>${esc(T.commits[i])}</li>`).join('')}</ul><p class="meta">${fmt(today())} · Plastitec Segura</p></div>${poliSay('¡Una pieza más que encaja!','Cada persona que se compromete protege a todo el equipo. Gracias por ser parte de esto.','ok')}${figHtml('equipo',true,'Poli con el equipo de la planta armando un escudo')}<div class="actions">${next?`<a class="primary" href="#aprende/${next.id}">Siguiente ruta: ${esc(next.k)}</a>`:''}<button data-act="print">Imprimir mi tarjeta</button>${guideLink(T.guide,'Leer la guía del tema')}</div></div>`}
 function vPoli(){
- return `<section class="poli-hero"><span class="logo"><img src="assets/poli-avatar.png" alt="Poli, el armadillo de Plastitec Segura"></span><div><span class="tag" style="color:var(--light)">Conoce a tu guía</span><h1>Hola, soy Poli</h1><p>Soy el armadillo que te acompaña en Plastitec Segura. Mi trabajo es ayudarte a cuidar la información de todos, sin complicaciones ni regaños.</p><span class="motto">Frena · Verifica · Reporta</span></div></section>
+ return `<section class="poli-hero"><span class="logo"><img src="${iconSrc()}" alt="Poli, el armadillo de Plastitec Segura"></span><div><span class="tag" style="color:var(--light)">Conoce a tu guía</span><h1>Hola, soy Poli</h1><p>Soy el armadillo que te acompaña en Plastitec Segura. Mi trabajo es ayudarte a cuidar la información de todos, sin complicaciones ni regaños.</p><span class="motto">Frena · Verifica · Reporta</span></div></section>
  <section class="block"><div class="head"><h2>Ficha de Poli</h2></div><div class="facts"><div class="fact"><span>Nombre</span><b>Poli</b><p class="meta">Me llamo así por «polímero», el material con el que se trabaja aquí.</p></div><div class="fact"><span>Especie</span><b>Armadillo</b><p class="meta">Mi caparazón es de placas que encajan.</p></div><div class="fact"><span>Oficio</span><b>Guía de ciberseguridad</b><p class="meta">Te acompaño en las rutas y los repasos.</p></div><div class="fact"><span>Superpoder</span><b>Hacer que todo encaje</b><p class="meta">Cada persona es una pieza de la protección y yo ayudo a que encajen.</p></div></div></section>
- <section class="block"><div class="head"><h2>Mi historia</h2><span class="meta">Un relato imaginado para acompañarte</span></div><div class="story">
+ <section class="block"><div class="head"><h2>Mi historia</h2></div><div class="story">
  <p>Nací entre moldes, planchas y piezas recién salidas de la máquina. De ahí viene mi nombre: <b>polímero</b>, la materia con la que se fabrican piezas que ayudan a cuidar la salud de las personas.</p>
  <p>Desde que empecé a recorrer la planta noté algo curioso: las piezas buenas encajan con precisión, y una sola que falle puede afectar al conjunto. Un día miré mi propio caparazón y entendí el secreto: está hecho de placas que se acoplan unas con otras. Si una se daña, las demás siguen protegiendo.</p>
  <p>Así aprendí que la seguridad no depende de una sola persona ni de una sola herramienta. Depende de que <b>todas las piezas encajen</b>: quien revisa un correo antes de hacer clic, quien bloquea su pantalla, quien confirma un pago por otro canal, quien avisa a tiempo cuando algo no cuadra.</p>
  <p>Por eso me quedé en Plastitec. No vigilo a nadie ni pongo sanciones. Te cuento casos del día a día, te explico con calma por qué una decisión es buena o conviene revisarla, y te recuerdo algo importante: <b>equivocarse y avisar a tiempo también es proteger a los demás</b>.</p>
- <p>Y cuando dudes, acuérdate de mis tres reglas.</p></div></section>
- <section class="block"><div class="head"><h2>Mis tres reglas</h2></div><div class="rules"><div class="rule"><i>01</i><b>Frena</b><p>Si algo te pide urgencia, dinero o una contraseña, haz una pausa. Nada legítimo se pierde por esperar cinco minutos.</p></div><div class="rule"><i>02</i><b>Verifica</b><p>Confirma por un canal que ya conocías: el contacto registrado, la llamada al número oficial, el responsable del área.</p></div><div class="rule"><i>03</i><b>Reporta</b><p>Avisa a TI aunque no estés seguro o ya hayas hecho clic. Reportar rápido ayuda a todos y nunca es motivo de reproche.</p></div></div></section>
- <section class="block"><div class="tip"><span class="logo"><img src="assets/poli-avatar.png" alt=""></span><div><b>Un dato real sobre los armadillos</b><p>Yo soy un personaje, pero los armadillos de verdad tienen el caparazón formado por placas óseas, y algunas especies pueden enrollarse en bola para protegerse. Ese detalle me encanta: protección hecha de piezas que encajan, igual que lo que hacemos entre todos en Plastitec.</p></div></div></section>
+ <p>Y cuando dudes, acuérdate de mis tres reglas.</p></div>${figHtml('origen',false,'Poli observando cómo encajan las piezas en una planta de producción')}</section>
+ <section class="block"><div class="head"><h2>Mis tres reglas</h2></div><div class="rules"><div class="rule">${rimg('frena')}<i>01</i><b>Frena</b><p>Si algo te pide urgencia, dinero o una contraseña, haz una pausa. Nada legítimo se pierde por esperar cinco minutos.</p></div><div class="rule">${rimg('verifica')}<i>02</i><b>Verifica</b><p>Confirma por un canal que ya conocías: el contacto registrado, la llamada al número oficial, el responsable del área.</p></div><div class="rule">${rimg('reporta')}<i>03</i><b>Reporta</b><p>Avisa a TI aunque no estés seguro o ya hayas hecho clic. Reportar rápido ayuda a todos y nunca es motivo de reproche.</p></div></div></section>
+ <section class="block"><div class="tip"><span class="logo"><img src="${iconSrc()}" alt=""></span><div><b>Un dato real sobre los armadillos</b><p>Yo soy un personaje, pero los armadillos de verdad tienen el caparazón formado por placas óseas, y algunas especies pueden enrollarse en bola para protegerse. Ese detalle me encanta: protección hecha de piezas que encajan, igual que lo que hacemos entre todos en Plastitec.</p></div></div></section>
  <section class="block"><div class="actions"><a class="primary" href="#aprende">Aprender con Poli</a><a href="#inicio">Volver a las noticias</a></div></section>`}
 function vLibrary(){const l=liveNews().filter(n=>n.cat==='Guía'||n.cat==='Consejo');return `<section class="block"><div class="head"><h2>Guías y consejos</h2><span class="meta">Consulta rápida para tu puesto</span></div><div class="grid">${l.map(card).join('')}</div></section>`}
 /* ---------- admin ---------- */
@@ -682,14 +802,14 @@ function vLogin(){return `<form class="login" data-form="login"><h1 style="font-
 
 /* ---------- live preview (admin) ---------- */
 const PH={title:'Aquí aparecerá el título',summary:'Aquí aparecerá el resumen.',body:'Aquí aparecerá el contenido.'};
-function readNews(f){const d=new FormData(f);const s=k=>String(d.get(k)||'').trim();return{id:0,title:s('title'),cat:CATS.includes(d.get('cat'))?d.get('cat'):'Consejo',summary:s('summary'),body:s('body'),featured:d.get('featured')==='on',source:s('source'),url:/^https?:\/\//.test(s('url'))?s('url'):'',date:today(),pub:true}}
-function slidePreview(n){return `<section class="carousel" aria-hidden="true"><article class="slide on" data-cat="${esc(n.cat)}"><div class="copy"><span class="tag">${esc(n.cat)} · ${fmt(n.date)}</span><h2>${esc(n.title)}</h2><p>${esc(n.summary)}</p><a class="primary" href="#">Leer ahora</a></div><div class="art"><img src="assets/poli-armadillo.png" alt=""></div></article><div class="ctrl"><span style="font-size:13px;opacity:.75">Así se verá en la portada</span></div></section>`}
+function readNews(f){const d=new FormData(f);const s=k=>String(d.get(k)||'').trim();return{id:0,title:s('title'),cat:CATS.includes(d.get('cat'))?d.get('cat'):'Consejo',summary:s('summary'),body:s('body'),featured:d.get('featured')==='on',img:s('img'),source:s('source'),url:/^https?:\/\//.test(s('url'))?s('url'):'',date:today(),pub:true}}
+function slidePreview(n){return `<section class="carousel" aria-hidden="true"><article class="slide on" data-cat="${esc(n.cat)}"><div class="copy"><span class="tag">${esc(n.cat)} · ${fmt(n.date)}</span><h2>${esc(n.title)}</h2><p>${esc(n.summary)}</p><a class="primary" href="#">Leer ahora</a></div><div class="art">${artImg(n.img)}</div></article><div class="ctrl"><span style="font-size:13px;opacity:.75">Así se verá en la portada</span></div></section>`}
 const clone=o=>JSON.parse(JSON.stringify(o));
 const getPath=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
 const setPath=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
 const blankQ=kind=>({id:nid(),kind:kind==='prueba'?'prueba':'taller',title:'',scene:'',prompt:'',options:[['',''],['','']],right:0});
-const blankRoute=()=>({id:null,k:'',intro:'',why:'',lesson:[''],impacts:[''],commits:[''],guide:null,pub:false,qs:[]});
-const blankArea=()=>({id:null,k:'',what:'',risk:'',habit:'',guide:null,pub:false});
+const blankRoute=()=>({id:null,k:'',intro:'',why:'',lesson:[''],impacts:[''],commits:[''],guide:null,img:'',pub:false,qs:[]});
+const blankArea=()=>({id:null,k:'',what:'',risk:'',habit:'',guide:null,img:'',pub:false});
 const fx=s=>String(s??'').trim();
 function routeChecks(d){
  const L=a=>(a||[]).filter(x=>fx(x)),c=[],add=(ok,t)=>c.push({ok,t});
@@ -724,7 +844,7 @@ function qBlock(q,i,n){
 function routeEditor(d){
  const isNew=edit.id===null,c=routeChecks(d),bad=c.some(x=>!x.ok);
  return `<div class="edgrid"><form class="ed" data-form="routes" data-draft><h2>${isNew?'Nueva ruta':'Editar ruta'}</h2><p class="meta">Arma la ruta completa en cinco partes. A la derecha ves cómo se verá, incluso lo que aún no has guardado.</p>
- <fieldset class="sec"><legend>1 · Datos</legend><label>Nombre de la ruta<input data-p="k" maxlength="60" value="${esc(d.k)}"></label><label>Introducción (aparece en la tarjeta)<textarea data-p="intro" maxlength="200" style="min-height:70px">${esc(d.intro)}</textarea></label>${guideSelect('guide',d.guide)}</fieldset>
+ <fieldset class="sec"><legend>1 · Datos</legend><label>Nombre de la ruta<input data-p="k" maxlength="60" value="${esc(d.k)}"></label><label>Introducción (aparece en la tarjeta)<textarea data-p="intro" maxlength="200" style="min-height:70px">${esc(d.intro)}</textarea></label>${guideSelect('guide',d.guide)}${imgPicker(d.img,'img')}</fieldset>
  <fieldset class="sec"><legend>2 · Lección</legend>${listEd('lesson',d.lesson,'Ideas para llevar','Frases cortas que la persona debe recordar. Aparecen después de los casos.','Escribe una idea')}</fieldset>
  <fieldset class="sec"><legend>3 · Por qué importa</legend><label>Lo que dice Poli sobre por qué importa<textarea data-p="why" maxlength="600">${esc(d.why)}</textarea></label>${listEd('impacts',d.impacts,'Lo que está en juego','Consecuencias reales para el trabajo en Plastitec.','Escribe una consecuencia')}</fieldset>
  <fieldset class="sec"><legend>4 · Preguntas</legend><p class="meta">Un «caso para decidir» se puede reintentar y nunca califica. Una «pregunta de repaso» da una sola oportunidad.</p>${d.qs.map((q,i)=>qBlock(q,i,d.qs.length)).join('')||'<p class="meta">Todavía no hay preguntas. Agrega al menos tres.</p>'}<div class="actions"><button type="button" data-act="q-add" data-kind="taller">＋ Agregar caso</button><button type="button" data-act="q-add" data-kind="prueba">＋ Agregar pregunta de repaso</button></div></fieldset>
@@ -735,13 +855,13 @@ function routeList(){
  const n=S.routes.length;
  return `<div class="head"><h2>Rutas de aprendizaje</h2><button class="primary" data-act="new-routes">＋ Nueva ruta</button></div><p class="meta">Una ruta es un recorrido completo: por qué importa, casos para decidir, ideas para llevar, repaso y compromiso. Al crearla armas todo eso en un solo lugar, con vista previa. El orden de esta lista es el orden en el portal.</p>${S.routes.map((r,i)=>{const c=r.qs.filter(q=>q.kind==='taller').length;return `<div class="row"><div><span class="badge ${r.pub?'pub':'draft'}">${r.pub?'Publicada':'Borrador'}</span><span class="badge">${c} casos · ${r.qs.length-c} de repaso</span>${routeOk(r)?'':'<span class="badge draft">Incompleta</span>'}<br><b>${esc(r.k)}</b></div><div class="acts">${rowBtns('routes',r.id,r.pub,{mv:1,dup:1,first:i===0,last:i===n-1})}</div></div>`}).join('')||'<p class="meta">Aún no hay rutas.</p>'}`}
 function areaEditor(d){
- return `<div class="edgrid"><form class="ed" data-form="areas" data-draft><h2>${edit.id===null?'Nueva área':'Editar área'}</h2><label>Nombre del área<input data-p="k" maxlength="50" value="${esc(d.k)}"></label><label>Qué se hace aquí<textarea data-p="what" maxlength="260">${esc(d.what)}</textarea></label><label>Qué podría salir mal (lo dice Poli)<textarea data-p="risk" maxlength="320">${esc(d.risk)}</textarea></label><label>Lo que sí puedes hacer (lo dice Poli)<textarea data-p="habit" maxlength="320">${esc(d.habit)}</textarea></label>${guideSelect('guide',d.guide)}<div class="actions"><button class="primary" type="submit" value="pub">Publicar</button><button type="submit" value="draft">Guardar borrador</button><button type="button" data-act="cancel">Cancelar</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
+ return `<div class="edgrid"><form class="ed" data-form="areas" data-draft><h2>${edit.id===null?'Nueva área':'Editar área'}</h2><label>Nombre del área<input data-p="k" maxlength="50" value="${esc(d.k)}"></label><label>Qué se hace aquí<textarea data-p="what" maxlength="260">${esc(d.what)}</textarea></label><label>Qué podría salir mal (lo dice Poli)<textarea data-p="risk" maxlength="320">${esc(d.risk)}</textarea></label><label>Lo que sí puedes hacer (lo dice Poli)<textarea data-p="habit" maxlength="320">${esc(d.habit)}</textarea></label>${guideSelect('guide',d.guide)}${imgPicker(d.img,'img')}<div class="actions"><button class="primary" type="submit" value="pub">Publicar</button><button type="submit" value="draft">Guardar borrador</button><button type="button" data-act="cancel">Cancelar</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
 function areaList(){
  const n=S.areas.length;
  return `<div class="head"><h2>Áreas de la planta</h2><button class="primary" data-act="new-areas">＋ Nueva área</button></div><p class="meta">Es la sección «Tu área en la cadena de Plastitec» de Aprende con Poli. El orden de esta lista es el orden de los botones.</p>${S.areas.map((a,i)=>`<div class="row"><div><span class="badge ${a.pub?'pub':'draft'}">${a.pub?'Publicada':'Borrador'}</span><br><b>${esc(a.k)}</b></div><div class="acts">${rowBtns('areas',a.id,a.pub,{mv:1,first:i===0,last:i===n-1})}</div></div>`).join('')||'<p class="meta">Aún no hay áreas.</p>'}`}
 function poliEditor(d){
- return `<div class="edgrid"><form class="ed" data-form="poli" data-draft><h2>Burbuja de Poli</h2><p class="meta">Es el mensaje flotante de la esquina del portal. Invita a conocer a Poli y, de vez en cuando, muestra una frase de ciberseguridad.</p><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" data-p="bubble" style="width:22px;height:22px" ${d.bubble?'checked':''}>Mostrar la burbuja en el portal</label><label>Saludo (lo primero que se ve)<input data-p="greeting" maxlength="40" value="${esc(d.greeting)}"></label>${listEd('tips',d.tips,'Frases de ciberseguridad','Cada unos 14 segundos aparece una frase durante unos 7 segundos. Mejor cortas (máximo 110 caracteres).','Escribe una frase')}<div class="actions"><button class="primary" type="submit" value="pub">Guardar cambios</button><button type="button" data-act="cancel">Descartar cambios</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
-const pbHtml=(text,tip)=>`<div class="pbstage"><div class="pb"><span class="pb-msg"><b>${tip?'Consejo de Poli':'Poli'}</b><span>${esc(text)}</span></span><span class="pb-av"><img src="assets/poli-avatar.png" alt=""></span></div></div>`;
+ return `<div class="edgrid"><form class="ed" data-form="poli" data-draft><h2>Mensajes y frases</h2><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" data-p="bubble" style="width:22px;height:22px" ${d.bubble?'checked':''}>Mostrar la burbuja en el portal</label><label>Saludo (lo primero que se ve)<input data-p="greeting" maxlength="40" value="${esc(d.greeting)}"></label>${listEd('tips',d.tips,'Frases de ciberseguridad','Cada unos 14 segundos aparece una frase durante unos 7 segundos. Mejor cortas (máximo 110 caracteres).','Escribe una frase')}<div class="actions"><button class="primary" type="submit" value="pub">Guardar cambios</button><button type="button" data-act="cancel">Descartar cambios</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
+const pbHtml=(text,tip)=>`<div class="pbstage"><div class="pb"><span class="pb-msg"><b>${tip?'Consejo de Poli':'Poli'}</b><span>${esc(text)}</span></span><span class="pb-av"><img src="${iconSrc()}" alt=""></span></div></div>`;
 function poliPv(d){
  const tips=(d.tips||[]).map(fx).filter(Boolean),tabs=[['g','Saludo'],...tips.map((x,i)=>[String(i),'Frase '+(i+1)])];
  const sel=tabs.some(x=>x[0]===pvTab)?pvTab:'g';
@@ -761,7 +881,7 @@ function routePv(d){
  const L=a=>(a||[]).map(fx).filter(Boolean),tabs=[['card','Tarjeta'],['lesson','Lección'],['q','Pregunta'],['commit','Compromiso']];
  const tv=tabs.some(x=>x[0]===pvTab)?pvTab:'card';let c='';
  if(tv==='card')c=`<div class="grid" style="grid-template-columns:minmax(0,340px)">${topicCard(T,0)}</div><p class="meta">Así se verá en la lista de Aprende con Poli.</p>`;
- else if(tv==='lesson')c=`<div class="paper" style="margin:0;max-width:none"><span class="tag" style="color:var(--mid)">Ruta · ${esc(T.k)}</span><h1 style="font-size:28px;letter-spacing:-.03em">¿Por qué me importa?</h1>${poliSay('',esc(fx(d.why)||'Aquí aparecerá lo que dice Poli.'))}<div class="scene"><b>Lo que está en juego</b>${L(d.impacts).length?bullets(L(d.impacts)):'<p class="meta">Agrega lo que está en juego.</p>'}</div><h2 style="font-size:22px">Ideas para llevar</h2><div class="scene">${L(d.lesson).length?bullets(L(d.lesson)):'<p class="meta">Agrega al menos una idea.</p>'}</div></div>`;
+ else if(tv==='lesson')c=`<div class="paper" style="margin:0;max-width:none"><span class="tag" style="color:var(--mid)">Ruta · ${esc(T.k)}</span><h1 style="font-size:28px;letter-spacing:-.03em">¿Por qué me importa?</h1>${figHtml(d.img,true)}${poliSay('',esc(fx(d.why)||'Aquí aparecerá lo que dice Poli.'))}<div class="scene"><b>Lo que está en juego</b>${L(d.impacts).length?bullets(L(d.impacts)):'<p class="meta">Agrega lo que está en juego.</p>'}</div><h2 style="font-size:22px">Ideas para llevar</h2><div class="scene">${L(d.lesson).length?bullets(L(d.lesson)):'<p class="meta">Agrega al menos una idea.</p>'}</div></div>`;
  else if(tv==='q'){if(!d.qs.length)c='<p class="meta" style="padding:12px">Agrega una pregunta para verla aquí.</p>';else{const i=Math.min(pvQ,d.qs.length-1);c=`<div class="chips" role="group" aria-label="Pregunta a ver">${d.qs.map((q,k)=>`<button type="button" data-act="pv-q" data-i="${k}" aria-pressed="${k===i}" aria-label="Pregunta ${k+1}">${k+1}</button>`).join('')}</div>${questionPv(d.qs[i],T.k)}`}}
  else c=`<div class="paper" style="margin:0;max-width:none"><span class="tag" style="color:var(--mid)">Ruta · ${esc(T.k)}</span><h1 style="font-size:28px;letter-spacing:-.03em">Mi compromiso</h1>${poliSay('','Saber algo es el primer paso; hacerlo es el importante. Elige las frases con las que te comprometes (al menos una).')}<div class="options">${L(d.commits).map(x=>`<span class="pvopt">☐ ${esc(x)}</span>`).join('')||'<p class="meta">Agrega al menos un compromiso.</p>'}</div><p class="meta">En el portal este paso solo se abre después de acertar todo el repaso.</p></div>`;
  return `<div class="pvtabs" role="group" aria-label="Qué parte ver">${tabs.map(([k,l])=>`<button type="button" data-act="pv-tab" data-v="${k}" aria-pressed="${tv===k}">${l}</button>`).join('')}</div><div>${c}</div>`}
@@ -777,26 +897,99 @@ function renderPv(){
  else if(kind==='areas')box.innerHTML=note('Así lo verá el equipo. Nadie más lo ve hasta que publiques.')+areaPv(edit.d);
  else if(kind==='poli')box.innerHTML=note('Así se verá la burbuja. Los cambios se aplican al guardar.')+poliPv(edit.d)}
 const rowBtns=(kind,id,pub,o={})=>delId===kind+id?`<span class="err">¿Eliminar?</span><button class="danger" data-act="del-ok" data-k="${kind}" data-id="${id}">Sí, eliminar</button><button data-act="del-no">Cancelar</button>`:`<button data-act="edit-${kind}" data-id="${id}">Editar</button>${o.mv?`<button data-act="mv-up" data-k="${kind}" data-id="${id}" aria-label="Subir" ${o.first?'disabled':''}>↑</button><button data-act="mv-dn" data-k="${kind}" data-id="${id}" aria-label="Bajar" ${o.last?'disabled':''}>↓</button>`:''}${o.dup?`<button data-act="dup-${kind}" data-id="${id}">Duplicar</button>`:''}<button data-act="pub-${kind}" data-id="${id}">${pub?'Pasar a borrador':'Publicar'}</button><button class="danger" data-act="del" data-k="${kind}" data-id="${id}">Eliminar</button>`;
+/* ---------- admin shell ---------- */
+let admQ='',admSt='all',INBOX={state:'idle',items:[],errors:[],fetchedAt:'',src:'Todas',why:''};
+const isG=n=>n.cat==='Guía'||n.cat==='Consejo';
+const cnt=a=>({t:a.length,d:a.filter(x=>!x.pub).length});
+const thumb=id=>imgSrc(id)?`<img class="rthumb" src="${esc(imgSrc(id))}" alt="" loading="lazy" decoding="async">`:'';
+const clipS=(s,n)=>{s=String(s||'');return s.length<=n?s:s.slice(0,n-1).replace(/\s+\S*$/,'')+'…'};
+const hid=s=>{let h=0;for(const c of String(s)){h=(h*31+c.charCodeAt(0))|0}return (h>>>0).toString(36)};
+function admCounts(){return{news:cnt(S.news),guides:cnt(S.news.filter(isG)),routes:cnt(S.routes),areas:cnt(S.areas)}}
+function admSide(){
+ const c=admCounts(),it=(k,l,x)=>`<button type="button" data-act="tab" data-v="${k}" ${tab===k?'aria-current="page"':''}><span>${l}</span>${x?`<span class="cnt" aria-label="${x.t} en total${x.d?', '+x.d+' en borrador':''}">${x.t}${x.d?` · ${x.d} borr.`:''}</span>`:''}</button>`;
+ return `<aside class="adm-side"><p class="adm-brand"><span class="tag">Panel · Demo</span></p><nav aria-label="Secciones de administración">${it('home','Inicio')}<span class="grp">Contenido</span>${it('news','Noticias',c.news)}${it('guides','Guías',c.guides)}${it('routes','Rutas de aprendizaje',c.routes)}${it('areas','Áreas',c.areas)}<span class="grp">Portal</span>${it('poli','Burbuja de Poli')}${it('images','Imágenes')}${it('look','Apariencia')}<span class="grp">Entrada</span>${it('inbox','Bandeja semanal')}</nav><div class="adm-foot"><a href="#inicio">Ver el portal ›</a><button type="button" data-act="logout">Cerrar sesión</button></div></aside>`}
+function admHead(crumb,title,desc,btn){return `<div class="adm-head"><div><p class="crumb"><button type="button" class="linkbtn" data-act="tab" data-v="home">Panel</button> › <span aria-current="page">${crumb}</span></p><h1>${title}</h1>${desc?`<p class="meta">${desc}</p>`:''}</div>${btn||''}</div>`}
+function crumbBar(label,cur){return `<p class="crumb crumbbar"><button type="button" class="linkbtn" data-act="tab" data-v="home">Panel</button> › <button type="button" class="linkbtn" data-act="cancel">${label}</button> › <span aria-current="page">${cur}</span> <button type="button" class="back" data-act="cancel">‹ Volver a ${label}</button></p>`}
+function admHome(){
+ const c=admCounts(),cur=curSeason(),auto=!SEASONS.some(x=>x.k===S.season);
+ const card=(k,l,x)=>`<button type="button" class="ovcard" data-act="tab" data-v="${k}"><span class="ovn">${x.t}</span><b>${l}</b><span class="meta">${x.t-x.d} publicadas · ${x.d} en borrador</span></button>`;
+ return admHead('Inicio','Gestiona el portal','Aquí creas y editas todo lo que ve el equipo. Cada pieza tiene vista previa antes de publicar.')
+ +`<h2 class="adm-h2">Crear algo nuevo</h2><div class="quick"><button type="button" class="primary big" data-act="new-news">＋ Nueva noticia</button><button type="button" class="primary big" data-act="new-news" data-cat="Guía">＋ Nueva guía</button><button type="button" class="primary big" data-act="new-routes">＋ Nueva ruta de aprendizaje</button><button type="button" class="big" data-act="new-areas">＋ Nueva área</button></div>`
+ +`<h2 class="adm-h2">Resumen</h2><div class="ovgrid">${card('news','Noticias',c.news)}${card('guides','Guías',c.guides)}${card('routes','Rutas',c.routes)}${card('areas','Áreas',c.areas)}</div>`
+ +`<h2 class="adm-h2">El portal hoy</h2><div class="ovgrid"><button type="button" class="ovcard" data-act="tab" data-v="look"><b>Temporada: ${esc(cur.label)}</b><span class="meta">${auto?'Automática según la fecha':'Elegida a mano'}</span></button><button type="button" class="ovcard" data-act="tab" data-v="poli"><b>Burbuja de Poli</b><span class="meta">${S.poli.bubble!==false?'Activada · '+(S.poli.tips||[]).length+' frases':'Desactivada'}</span></button><button type="button" class="ovcard" data-act="tab" data-v="inbox"><b>Bandeja semanal</b><span class="meta">Noticias reales de fuentes de confianza</span></button><button type="button" class="ovcard" data-act="tab" data-v="images"><b>Imágenes</b><span class="meta">${S.images.length} en la biblioteca</span></button></div>`}
+function newsEditor(n){
+ const gd=n.id?isG(n):n.cat==='Guía',lab=tab==='guides'?'Guías':'Noticias';
+ const hint=edit.pre&&!n.id?`<div class="sim"><b>Viene de la bandeja semanal</b><span>Solo traemos el titular y un resumen corto, con el enlace a la fuente. Escribe el contenido con tus propias palabras y deja la fuente citada.</span></div>`:'';
+ return `${crumbBar(lab,n.id?'Editar':(gd?'Nueva guía':'Nueva noticia'))}<div class="edgrid"><form class="ed" data-form="news"><h2>${n.id?(isG(n)?'Editar guía':'Editar noticia'):(gd?'Nueva guía':'Nueva noticia')}</h2>${hint}<label>Título<input name="title" required maxlength="80" value="${esc(n.title)}"></label><label>Tema<select name="cat">${CATS.map(c=>`<option ${n.cat===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Resumen (aparece en el carrusel y las tarjetas)<input name="summary" required maxlength="160" value="${esc(n.summary)}"></label><label>Contenido<textarea name="body" required maxlength="3500">${esc(n.body)}</textarea><span class="meta" style="font-weight:400">Una línea en blanco separa los párrafos. Lo que ves a la derecha es cómo lo verá el equipo.</span></label>${imgPicker(n.img)}<label>Fuente (opcional, para noticias reales)<input name="source" maxlength="120" value="${esc(n.source)}"></label><label>Enlace de la fuente (opcional)<input name="url" type="url" maxlength="400" placeholder="https://" value="${esc(n.url)}"></label><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" name="featured" style="width:22px;height:22px" ${n.featured?'checked':''}>Mostrar en el carrusel de portada</label><div class="actions"><button class="primary" type="submit" value="pub">Publicar</button><button type="submit" value="draft">Guardar borrador</button><button type="button" data-act="cancel">Cancelar</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
+const LISTDEF={
+ news:{t:'Noticias',d:'Lo que se ve en la portada y en el carrusel. Incluye también las guías y los consejos.',b:'<button type="button" class="primary big" data-act="new-news">＋ Nueva noticia</button>'},
+ guides:{t:'Guías',d:'Consulta rápida para el puesto de trabajo. Las rutas y las áreas pueden enlazarlas como «guía relacionada».',b:'<button type="button" class="primary big" data-act="new-news" data-cat="Guía">＋ Nueva guía</button>'},
+ routes:{t:'Rutas de aprendizaje',d:'Cada ruta es un recorrido completo: por qué importa, casos para decidir, ideas para llevar, repaso y compromiso. El orden de la lista es el del portal.',b:'<button type="button" class="primary big" data-act="new-routes">＋ Nueva ruta</button>'},
+ areas:{t:'Áreas de la planta',d:'Es la sección «Tu área en la cadena de Plastitec» de Aprende con Poli. El orden de la lista es el de los botones.',b:'<button type="button" class="primary big" data-act="new-areas">＋ Nueva área</button>'}};
+function rowsFor(tk){
+ const q=admQ.trim().toLowerCase(),ok=(t,p)=>(!q||String(t).toLowerCase().includes(q))&&(admSt==='all'||(admSt==='pub')===!!p);
+ let rows=[];
+ if(tk==='news'||tk==='guides')rows=[...S.news].filter(n=>tk==='news'||isG(n)).filter(n=>ok(n.title,n.pub)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(n=>`<div class="row"><div class="rmain">${thumb(n.img)}<div><span class="badge ${n.pub?'pub':'draft'}">${n.pub?'Publicado':'Borrador'}</span><span class="badge">${esc(n.cat)}</span>${n.featured?'<span class="badge">Carrusel</span>':''}<br><b>${esc(n.title)}</b></div></div><div class="acts">${rowBtns('news',n.id,n.pub,{dup:1})}</div></div>`);
+ else if(tk==='routes'){const n=S.routes.length;rows=S.routes.map((r,i)=>({r,i})).filter(({r})=>ok(r.k,r.pub)).map(({r,i})=>{const c=r.qs.filter(x=>x.kind==='taller').length;return `<div class="row"><div class="rmain">${thumb(r.img)}<div><span class="badge ${r.pub?'pub':'draft'}">${r.pub?'Publicada':'Borrador'}</span><span class="badge">${c} casos · ${r.qs.length-c} de repaso</span>${routeOk(r)?'':'<span class="badge draft">Incompleta</span>'}<br><b>${esc(r.k)}</b></div></div><div class="acts">${rowBtns('routes',r.id,r.pub,{mv:1,dup:1,first:i===0,last:i===n-1})}</div></div>`})}
+ else{const n=S.areas.length;rows=S.areas.map((a,i)=>({a,i})).filter(({a})=>ok(a.k,a.pub)).map(({a,i})=>`<div class="row"><div class="rmain">${thumb(a.img)}<div><span class="badge ${a.pub?'pub':'draft'}">${a.pub?'Publicada':'Borrador'}</span><br><b>${esc(a.k)}</b></div></div><div class="acts">${rowBtns('areas',a.id,a.pub,{mv:1,dup:1,first:i===0,last:i===n-1})}</div></div>`)}
+ return rows.join('')||'<p class="meta" style="padding:14px 0">No hay nada con ese filtro. Prueba otra búsqueda o crea uno nuevo.</p>'}
+function listPage(tk){
+ const d=LISTDEF[tk];
+ return admHead(d.t,d.t,d.d,d.b)+`<div class="toolbar"><label class="srch"><span class="sr">Buscar por título</span><input id="admq" type="search" placeholder="Buscar por título…" value="${esc(admQ)}" autocomplete="off"></label><div class="chips" role="group" aria-label="Estado">${[['all','Todas'],['pub','Publicadas'],['draft','Borradores']].map(([k,l])=>`<button type="button" data-act="adm-st" data-v="${k}" aria-pressed="${admSt===k}">${l}</button>`).join('')}</div></div><div id="admlist">${rowsFor(tk)}</div>`}
+function imagesPage(){
+ const used=id=>S.news.filter(n=>n.img===id).length+S.routes.filter(r=>r.img===id).length+S.areas.filter(a=>a.img===id).length;
+ const G=[['pose','Poli en acción'],['season','Temporadas'],['icon','Poli solo e íconos']],known=new Set(DEF_IMGS.map(d=>d.id));
+ return admHead('Imágenes','Imágenes de Poli','Estas imágenes se pueden usar en noticias, guías, rutas y áreas. Eliges la imagen dentro de cada editor.')
+ +G.map(([g,l])=>{const L=S.images.filter(i=>i.group===g);return L.length?`<h2 class="adm-h2">${l}</h2><div class="imggrid">${L.map(i=>`<div class="imgcard"><img class="${g==='icon'?'ic':''}" src="assets/${esc(i.file)}" alt="" loading="lazy" decoding="async"><label>Nombre<input data-img-label="${esc(i.id)}" maxlength="60" value="${esc(i.label)}"></label><span class="meta">${used(i.id)} ${used(i.id)===1?'contenido la usa':'contenidos la usan'}${known.has(i.id)?'':' · agregada por ti'}</span>${known.has(i.id)?'':`<button type="button" class="danger" data-act="img-rm" data-img="${esc(i.id)}">Quitar de la biblioteca</button>`}</div>`).join('')}</div>`:''}).join('')
+ +`<h2 class="adm-h2">Agregar otra imagen</h2><form class="ed imgadd" data-form="imgadd"><p class="meta">Copia el archivo a la carpeta <b>assets</b> del portal y escribe aquí su nombre. Mejor en PNG o WebP, de unos 900 píxeles de ancho.</p><label>Nombre del archivo<input name="file" required maxlength="80" placeholder="poli-semana-santa.png"></label><label>Nombre para mostrar<input name="label" required maxlength="60"></label><label>Tipo<select name="group"><option value="pose">Poli en acción</option><option value="season">Temporada</option><option value="icon">Poli solo o ícono</option></select></label><div class="actions"><button class="primary" type="submit">Agregar a la biblioteca</button></div></form>`}
+function lookPage(){
+ const cur=curSeason(),auto=!SEASONS.some(x=>x.k===S.season),td=SEASONS.find(x=>x.k===seasonAuto());
+ const prev=s=>`<span class="sprev"><img class="a${s.art?'':' ic'}" src="${esc(s.art?imgSrc(s.art):imgSrc('transparente'))}" alt="">${s.art?`<img class="i" src="${esc(imgSrc(s.icon))}" alt="">`:''}</span>`;
+ const opt=(k,label,when,s,pressed,extra)=>`<button type="button" class="seasoncard" data-act="season" data-v="${k}" aria-pressed="${pressed}">${prev(s)}<b>${label}</b><span class="meta">${when}</span>${extra||''}</button>`;
+ return admHead('Apariencia','Apariencia','Los colores del portal y la temporada de Poli. Los cambios se ven al instante en el portal.')
+ +`<h2 class="adm-h2">Paleta de colores</h2><div class="swatch" role="group" aria-label="Paleta">${Object.entries(PAL).map(([k,v])=>`<button type="button" data-act="pal" data-v="${k}" aria-pressed="${S.palette===k}" class="${S.palette===k?'primary':''}">${v}</button>`).join('')}</div>`
+ +`<h2 class="adm-h2">Temporada de Poli</h2><p>Ahora el portal muestra: <b>${esc(cur.label)}</b> (${auto?'automática según la fecha':'elegida a mano'}). Cambia la imagen grande de la portada y el ícono pequeño de Poli en todo el portal.</p><div class="seasons" role="group" aria-label="Temporada">${opt('auto','Automática según la fecha','Hoy corresponde: '+esc(td.label),td,auto,'')}${SEASONS.map(s=>opt(s.k,esc(s.label),esc(s.when),s,!auto&&S.season===s.k,s.k===td.k?'<span class="badge pub">Corresponde a hoy</span>':'')).join('')}</div>`
+ +`<hr style="border:0;border-top:1px solid var(--tint);margin:28px 0 20px"><p class="meta">¿Quieres empezar de cero con los contenidos de ejemplo?</p><button type="button" class="danger" data-act="reset">Restablecer datos de demostración</button>`}
+/* ---------- weekly inbox ---------- */
+const demoItems=()=>SUGGESTIONS.map(s=>({hid:'demo-'+s.id,source:s.source,title:s.title,summary:s.summary,link:'',date:today(),cat:s.cat,body:s.body,demo:true}));
+async function loadInbox(force){
+ if(INBOX.state==='loading')return;
+ INBOX.state='loading';if(tab==='inbox')rerender();
+ try{
+  const r=await fetch('api/inbox',{headers:{accept:'application/json'}});
+  if(!r.ok||!(r.headers.get('content-type')||'').includes('json'))throw new Error('HTTP '+r.status);
+  const j=await r.json();if(!j||!Array.isArray(j.items))throw new Error('formato inesperado');
+  INBOX={state:'ok',items:j.items.filter(x=>x&&x.title&&/^https?:\/\//.test(x.link||'')).map(x=>({...x,hid:hid(x.link),date:String(x.date||'').slice(0,10)||today()})),errors:j.errors||[],fetchedAt:j.fetchedAt||'',src:'Todas',why:''};
+ }catch(e){INBOX={state:'fallback',items:demoItems(),errors:[],fetchedAt:'',src:'Todas',why:String(e&&e.message||e)}}
+ if(tab==='inbox'&&!edit&&isAdmin()&&location.hash==='#admin')rerender();
+}
+function inboxPage(){
+ if(INBOX.state==='idle')setTimeout(()=>loadInbox(),0);
+ const busy=INBOX.state==='loading'||INBOX.state==='idle';
+ const head=admHead('Bandeja semanal','Bandeja semanal','Titulares reales de fuentes de confianza sobre ciberseguridad. Elige los que le sirvan al equipo, conviértelos en noticia y escríbelos con tus palabras. Nada se publica solo.',`<button type="button" class="primary big" data-act="inbox-refresh" ${busy?'disabled':''}>↻ Actualizar</button>`);
+ if(busy)return head+'<p role="status" class="meta">Buscando noticias en las fuentes…</p>';
+ const all=INBOX.items,left=all.filter(x=>!S.inboxSkip.includes(x.hid)),srcs=[...new Set(left.map(x=>x.source))];
+ const shown=left.filter(x=>INBOX.src==='Todas'||x.source===INBOX.src);
+ let when='';try{when=INBOX.fetchedAt?new Date(INBOX.fetchedAt).toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'}):''}catch{}
+ const note=INBOX.state==='fallback'
+  ?`<div class="sim"><b>No se pudo conectar con las fuentes.</b><span>Esta pantalla necesita el servicio del portal (<code>/api/inbox</code>), que no está disponible aquí (por ejemplo, en una prueba local o en un servidor sin el servicio). Mientras tanto ves ejemplos de demostración que no vienen de internet.</span></div>`
+  :`<p class="meta">Actualizado ${esc(when||'ahora')} · ${all.length} titulares de los últimos 30 días${INBOX.errors.length?` · no respondieron: ${esc(INBOX.errors.map(e=>e.source).join(', '))}`:''}.</p>`;
+ const chips=srcs.length>1?`<div class="chips" role="group" aria-label="Filtrar por fuente">${['Todas',...srcs].map(s=>`<button type="button" data-act="inbox-src" data-v="${esc(s)}" aria-pressed="${INBOX.src===s}">${esc(s)}</button>`).join('')}</div>`:'';
+ const cards=shown.map(x=>`<article class="inb${x.demo?' sim':''}"><span class="tag" style="color:var(--mid);justify-self:start">${x.demo?'Ejemplo de demostración · ':''}${esc(x.source)}${x.demo?'':' · '+fmt(x.date)}</span><b>${esc(x.title)}</b>${x.summary?`<span>${esc(x.summary)}</span>`:''}<div class="actions"><button type="button" class="primary" data-act="inbox-add" data-h="${esc(x.hid)}">Convertir en noticia</button>${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">Ver la fuente ↗</a>`:''}<button type="button" data-act="inbox-skip" data-h="${esc(x.hid)}">Descartar</button></div></article>`).join('');
+ const skipped=all.length-left.length;
+ return head+note+chips+(cards||'<p class="meta" style="padding:14px 0">No quedan titulares por revisar.</p>')+(skipped?`<div class="actions" style="margin-top:14px"><button type="button" data-act="inbox-reset">Mostrar los ${skipped} descartados</button></div>`:'')}
 function vAdmin(){
- const tabs=[['news','Noticias'],['guides','Guías'],['routes','Rutas de aprendizaje'],['areas','Áreas'],['poli','Poli'],['inbox','Bandeja semanal'],['look','Apariencia']];
+ const editing=!!(edit&&edit.k!=='poli');
  let body='';
- if(tab==='news'||tab==='guides'){
-  if(edit&&edit.k==='news'){const n=S.news.find(x=>x.id===edit.id)||{cat:edit.cat};body=`<div class="edgrid"><form class="ed" data-form="news"><h2>${n.id?(n.cat==='Guía'||n.cat==='Consejo'?'Editar guía':'Editar noticia'):(edit.cat==='Guía'?'Nueva guía':'Nueva noticia')}</h2><label>Título<input name="title" required maxlength="80" value="${esc(n.title)}"></label><label>Tema<select name="cat">${CATS.map(c=>`<option ${n.cat===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Resumen (aparece en el carrusel y las tarjetas)<input name="summary" required maxlength="160" value="${esc(n.summary)}"></label><label>Contenido<textarea name="body" required maxlength="3500">${esc(n.body)}</textarea><span class="meta" style="font-weight:400">Una línea en blanco separa los párrafos. Lo que ves a la derecha es cómo lo verá el equipo.</span></label><label>Fuente (opcional, para noticias reales)<input name="source" maxlength="120" value="${esc(n.source)}"></label><label>Enlace de la fuente (opcional)<input name="url" type="url" maxlength="400" placeholder="https://" value="${esc(n.url)}"></label><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" name="featured" style="width:22px;height:22px" ${n.featured?'checked':''}>Mostrar en el carrusel de portada</label><div class="actions"><button class="primary" type="submit" value="pub">Publicar</button><button type="submit" value="draft">Guardar borrador</button><button type="button" data-act="cancel">Cancelar</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
-  else{const gd=tab==='guides';body=`<div class="head"><h2>${gd?'Guías y consejos':'Noticias'}</h2><button class="primary" data-act="new-news" ${gd?'data-cat="Guía"':''}>＋ ${gd?'Nueva guía':'Nueva noticia'}</button></div>${gd?'<p class="meta">Estas guías aparecen en la página Guías, y las rutas y las áreas pueden enlazarlas como «guía relacionada». Al crear una, el tema ya viene en «Guía» y ves la vista previa mientras escribes.</p>':''}${[...S.news].filter(n=>!gd||n.cat==='Guía'||n.cat==='Consejo').sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(n=>`<div class="row"><div><span class="badge ${n.pub?'pub':'draft'}">${n.pub?'Publicado':'Borrador'}</span><span class="badge">${esc(n.cat)}</span>${n.featured?'<span class="badge">Carrusel</span>':''}<br><b>${esc(n.title)}</b></div><div class="acts">${rowBtns('news',n.id,n.pub)}</div></div>`).join('')}`;}
- }else if(tab==='routes'){
-  body=edit&&edit.k==='routes'?routeEditor(edit.d):routeList();
- }else if(tab==='areas'){
-  body=edit&&edit.k==='areas'?areaEditor(edit.d):areaList();
- }else if(tab==='poli'){
-  if(!edit||edit.k!=='poli')edit={k:'poli',id:null,d:clone(S.poli)};
-  body=poliEditor(edit.d);
- }else if(tab==='inbox'){
-  const left=SUGGESTIONS.filter(s=>!S.sugDone.includes(s.id));
-  body=`<div class="head"><h2>Bandeja semanal</h2></div><p>Cada semana el portal puede revisar fuentes confiables (por ejemplo INCIBE-CERT y ColCERT) y preparar borradores. Nada se publica sin tu aprobación.</p><p class="meta"><b>Esto es una simulación:</b> todavía no hay fuentes conectadas.</p><div class="actions" style="margin:12px 0"><button class="primary" data-act="scan">Buscar sugerencias (simulación)</button></div>${S.sugShown?(left.length?left.map(s=>`<div class="sim"><span class="tag" style="color:var(--mid);justify-self:start">${esc(s.cat)} · ${esc(s.source)}</span><b>${esc(s.title)}</b><span>${esc(s.summary)}</span><div class="actions"><button class="primary" data-act="sug-add" data-id="${s.id}">Crear borrador</button><button data-act="sug-skip" data-id="${s.id}">Descartar</button></div></div>`).join(''):'<p class="meta">No quedan sugerencias por revisar.</p>'):''}`;
- }else{
-  body=`<div class="head"><h2>Apariencia</h2></div><p>Elige la paleta del portal. El cambio se ve al instante.</p><div class="swatch" role="group" aria-label="Paleta">${Object.entries(PAL).map(([k,v])=>`<button data-act="pal" data-v="${k}" aria-pressed="${S.palette===k}" class="${S.palette===k?'primary':''}">${v}</button>`).join('')}</div><hr style="border:0;border-top:1px solid var(--tint);margin:24px 0"><p class="meta">¿Quieres empezar de cero con los contenidos de ejemplo?</p><button class="danger" data-act="reset">Restablecer datos de demostración</button>`;
- }
- return `<div class="head" style="margin-top:28px"><div><span class="tag" style="color:var(--mid)">Panel de administración · Demo</span><h1 style="font-size:34px;letter-spacing:-.04em">Gestiona el portal</h1></div><button data-act="logout">Cerrar sesión</button></div><div class="tabs" role="group" aria-label="Secciones">${tabs.map(([k,v])=>`<button data-act="tab" data-v="${k}" aria-pressed="${tab===k}">${v}</button>`).join('')}</div><div class="panel">${body}</div>`}
+ if(tab==='home')body=admHome();
+ else if(tab==='news'||tab==='guides')body=edit&&edit.k==='news'?newsEditor({...(S.news.find(x=>x.id===edit.id)||{cat:edit.cat,...(edit.pre||{})})}):listPage(tab);
+ else if(tab==='routes')body=edit&&edit.k==='routes'?crumbBar('Rutas de aprendizaje',edit.id===null?'Nueva ruta':'Editar ruta')+routeEditor(edit.d):listPage('routes');
+ else if(tab==='areas')body=edit&&edit.k==='areas'?crumbBar('Áreas',edit.id===null?'Nueva área':'Editar área')+areaEditor(edit.d):listPage('areas');
+ else if(tab==='poli'){if(!edit||edit.k!=='poli')edit={k:'poli',id:null,d:clone(S.poli)};body=admHead('Burbuja de Poli','Burbuja de Poli','El mensaje flotante de la esquina del portal: invita a conocer a Poli y, de vez en cuando, muestra una frase de ciberseguridad.')+poliEditor(edit.d)}
+ else if(tab==='images')body=imagesPage();
+ else if(tab==='look')body=lookPage();
+ else body=inboxPage();
+ return `<div class="adm${editing?' editing':''}">${admSide()}<section class="adm-main" aria-label="Contenido del panel">${body}</section></div>`}
 /* ---------- router ---------- */
 const NAV=[['poli','Conoce a Poli'],['inicio','Noticias'],['aprende','Aprende con Poli'],['guias','Guías']];
 function route(){
@@ -813,9 +1006,10 @@ function route(){
  else if(name==='poli')html=vPoli();
  else if(name==='inicio')html=vHome();
  else html=vMissing();
- $('#nav').innerHTML=(isAdmin()?[...NAV,['admin','Panel']]:NAV).map(([k,v])=>`<a href="#${k}" ${k==='poli'?'class="navpoli" ':''}${cur===k?'aria-current="page"':''}>${k==='poli'?'<img src="assets/poli-avatar.png" alt="">':''}${v}</a>`).join('');
+ $('#nav').innerHTML=(isAdmin()?[...NAV,['admin','Panel']]:NAV).map(([k,v])=>`<a href="#${k}" ${k==='poli'?'class="navpoli" ':''}${cur===k?'aria-current="page"':''}>${k==='poli'?'<img src="'+iconSrc()+'" alt="">':''}${v}</a>`).join('');
  $('#adminlink').textContent=isAdmin()?'Panel de administración':'Acceso del equipo de TI';
  $('#app').innerHTML=html;
+ document.querySelectorAll('[data-poli-icon]').forEach(i=>{i.src=iconSrc()});
  pbSync(name);
  if(name==='admin'&&isAdmin()&&edit)renderPv();
  if(name==='inicio')startAuto();
@@ -865,16 +1059,25 @@ $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if
  if(a==='pv-answer'){pvAnswer=+b.dataset.i;renderPv();document.querySelector('#pv [data-act=pv-answer][aria-pressed=true]')?.focus();return}
  if(a==='area'){areaSel=+b.dataset.i;return rerender(true)}
  /* admin */
- if(a==='tab'){tab=v;edit=null;delId=null;pvTab=v==='poli'?'g':'article';return rerender(true)}
+ if(a==='tab'){tab=v;edit=null;delId=null;admQ='';admSt='all';pvTab=v==='poli'?'g':'article';rerender(true);window.scrollTo(0,0);return}
+ if(a==='adm-st'){admSt=v;return rerender(true)}
+ if(a==='pick-img'){const box=b.closest('.imgpick'),inp=box&&box.querySelector('input[type=hidden]');if(!inp)return;inp.value=b.dataset.id||'';box.querySelectorAll('[data-act=pick-img]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(inp.dataset.p&&edit&&edit.d)setPath(edit.d,inp.dataset.p,inp.value);renderPv();return}
+ if(a==='season'){S.season=v;save();return rerender(true)}
+ if(a==='img-rm'){S.images=S.images.filter(i=>i.id!==b.dataset.img);save();toast('Imagen quitada de la biblioteca.');return rerender()}
+ if(a==='inbox-refresh'){INBOX.state='idle';loadInbox(true);return}
+ if(a==='inbox-src'){INBOX.src=v;return rerender(true)}
+ if(a==='inbox-skip'){S.inboxSkip=[...S.inboxSkip,b.dataset.h].slice(-400);save();return rerender()}
+ if(a==='inbox-reset'){S.inboxSkip=[];save();return rerender()}
+ if(a==='inbox-add'){const x=INBOX.items.find(i=>i.hid===b.dataset.h);if(!x)return;edit={k:'news',id:0,cat:x.cat||'Actualidad',pre:{title:clipS(x.title,80),summary:clipS(x.summary||'',160),source:String(x.source||'').replace(/ \(simulación\)$/,''),url:x.link||'',body:x.body||''}};tab='news';pvTab='article';return rerender()}
  if(a==='logout'){try{sessionStorage.removeItem('ps-admin')}catch{}return rerender()}
- if(a==='new-news'){edit={k:'news',id:0,cat:b.dataset.cat||null};pvTab='article';pvAnswer=null;return rerender()}
- if(a==='new-routes'||a==='new-areas'){const k=a.slice(4);edit={k,id:null,d:k==='routes'?blankRoute():blankArea()};pvTab='card';pvQ=0;pvAnswer=null;return rerender()}
+ if(a==='new-news'){tab=b.dataset.cat==='Guía'?'guides':'news';edit={k:'news',id:0,cat:b.dataset.cat||null};pvTab='article';pvAnswer=null;return rerender()}
+ if(a==='new-routes'||a==='new-areas'){const k=a.slice(4);tab=k;edit={k,id:null,d:k==='routes'?blankRoute():blankArea()};pvTab='card';pvQ=0;pvAnswer=null;return rerender()}
  if(a==='edit-news'){edit={k:'news',id:id};pvAnswer=null;pvTab=S.news.find(x=>x.id===id)?.featured?'slide':'article';return rerender()}
  if(a==='edit-routes'||a==='edit-areas'){const k=a.slice(5);edit={k,id:id,d:clone(S[k].find(x=>x.id===id))};pvTab='card';pvQ=0;pvAnswer=null;return rerender()}
  if(a==='cancel'){edit=null;delId=null;return rerender()}
  if(a==='pub-news'||a==='pub-routes'||a==='pub-areas'){const k=a.slice(4),it=S[k].find(x=>x.id===id);if(!it.pub&&k==='routes'){const bad=routeChecks(it).find(x=>!x.ok);if(bad){toast('Antes de publicar: '+bad.t+'.');return}}if(!it.pub&&k==='areas'&&!(fx(it.what)&&fx(it.risk)&&fx(it.habit))){toast('Antes de publicar: completa qué se hace, el riesgo y el hábito.');return}it.pub=!it.pub;save();toast(it.pub?'Publicado en el portal.':'Pasó a borrador: ya no se ve en el portal.');return rerender(true)}
  if(a==='mv-up'||a==='mv-dn'){const arr=S[b.dataset.k],i=arr.findIndex(x=>x.id===id),j=a==='mv-up'?i-1:i+1;if(i<0||j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];save();return rerender(true)}
- if(a==='dup-routes'){const r=S.routes.find(x=>x.id===id),c=clone(r);c.id=nid();c.k+=' (copia)';c.pub=false;c.qs.forEach(q=>{q.id=nid()});S.routes.splice(S.routes.indexOf(r)+1,0,c);save();toast('Duplicada como borrador.');return rerender()}
+ if(a==='dup-routes'||a==='dup-news'||a==='dup-areas'){const k=a.slice(4),arr=S[k],r=arr.find(x=>x.id===id);if(!r)return;const c=clone(r);c.id=nid();c.pub=false;if(k==='routes'){c.k+=' (copia)';c.qs.forEach(q=>{q.id=nid()})}else if(k==='news'){c.title+=' (copia)';c.date=today();c.featured=false}else c.k+=' (copia)';arr.splice(arr.indexOf(r)+1,0,c);save();toast('Duplicado como borrador.');return rerender()}
  if(a==='del'){delId=b.dataset.k+id;return rerender(true)}
  if(a==='del-no'){delId=null;return rerender()}
  if(a==='del-ok'){const k=b.dataset.k;S[k]=S[k].filter(x=>x.id!==id);delId=null;save();toast('Eliminado.');return rerender()}
@@ -887,21 +1090,20 @@ $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if
  if(a==='q-rm-ok'){const qs=edit.d.qs;qs.splice(+b.dataset.q,1);delId=null;pvQ=Math.max(0,Math.min(pvQ,qs.length-1));pvAnswer=null;rerender();renderChk();return}
  if(a==='o-add'){const q=edit.d.qs[+b.dataset.q];if(q.options.length>=4)return;q.options.push(['','']);rerender();$('#app').querySelector(`[data-p="qs.${b.dataset.q}.options.${q.options.length-1}.0"]`)?.focus();renderChk();return}
  if(a==='o-rm'){const q=edit.d.qs[+b.dataset.q],j=+b.dataset.o;if(q.options.length<=2)return;q.options.splice(j,1);if(q.right===j)q.right=-1;else if(q.right>j)q.right--;pvAnswer=null;rerender();renderChk();return}
- if(a==='scan'){S.sugShown=true;save();toast('Simulación: se encontraron 2 sugerencias.');return rerender(true)}
- if(a==='sug-skip'){S.sugDone.push(b.dataset.id);save();return rerender()}
- if(a==='sug-add'){const s=SUGGESTIONS.find(x=>x.id===b.dataset.id);S.news.unshift({id:nid(),title:s.title,cat:s.cat,summary:s.summary,body:s.body,source:s.source,featured:false,pub:false,date:today()});S.sugDone.push(s.id);save();toast('Borrador creado en Noticias. Revísalo antes de publicar.');return rerender()}
  if(a==='pal'){S.palette=v;save();return rerender(true)}
  if(a==='reset'){S=seed();save();edit=null;toast('Datos de demostración restablecidos.');return rerender()}
 });
 $('#app').addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.form,d=new FormData(f),pub=e.submitter?.value==='pub';
- if(k==='login'){if(d.get('u')==='admin'&&d.get('p')==='admin'){try{sessionStorage.setItem('ps-admin','1')}catch{}loginErr='';tab='news';return route()}loginErr='Usuario o contraseña incorrectos.';return route()}
- if(k==='news'){const t=String(d.get('title')).trim(),s=String(d.get('summary')).trim(),bd=String(d.get('body')).trim();if(!t||!s||!bd)return toast('Completa título, resumen y contenido.');const rec={title:t,cat:CATS.includes(d.get('cat'))?d.get('cat'):'Consejo',summary:s,body:bd,featured:d.get('featured')==='on',source:String(d.get('source')).trim(),url:/^https?:\/\//.test(String(d.get('url')).trim())?String(d.get('url')).trim():'',pub};const ex=S.news.find(x=>x.id===edit.id);if(ex)Object.assign(ex,rec);else S.news.unshift({id:nid(),date:today(),...rec});}
+ if(k==='login'){if(d.get('u')==='admin'&&d.get('p')==='admin'){try{sessionStorage.setItem('ps-admin','1')}catch{}loginErr='';tab='home';return route()}loginErr='Usuario o contraseña incorrectos.';return route()}
+ if(k==='imgadd'){const file=String(d.get('file')||'').trim(),label=String(d.get('label')||'').trim(),group=['pose','season','icon'].includes(d.get('group'))?d.get('group'):'pose';if(!/^[A-Za-z0-9][\w.-]*\.(png|jpe?g|webp|gif)$/i.test(file))return toast('Escribe solo el nombre del archivo, por ejemplo poli-semana-santa.png');if(S.images.some(i=>i.file===file))return toast('Esa imagen ya está en la biblioteca.');const im=new Image();im.onload=()=>{S.images.push({id:'img'+nid(),file,label:label||file,group});save();toast('Imagen agregada a la biblioteca.');rerender()};im.onerror=()=>toast('No encontré ese archivo en la carpeta assets.');im.src='assets/'+file;return}
+ if(k==='news'){const t=String(d.get('title')).trim(),s=String(d.get('summary')).trim(),bd=String(d.get('body')).trim();if(!t||!s||!bd)return toast('Completa título, resumen y contenido.');const rec={title:t,cat:CATS.includes(d.get('cat'))?d.get('cat'):'Consejo',summary:s,body:bd,featured:d.get('featured')==='on',source:String(d.get('source')).trim(),url:/^https?:\/\//.test(String(d.get('url')).trim())?String(d.get('url')).trim():'',img:imgById(String(d.get('img')||''))?String(d.get('img')):'',pub};const ex=S.news.find(x=>x.id===edit.id);if(ex)Object.assign(ex,rec);else S.news.unshift({id:nid(),date:today(),...rec});}
  if(k==='routes'){const r=cleanRoute(edit.d);if(!r.k)return toast('Ponle un nombre a la ruta.');if(pub&&!routeOk(r))return toast('Completa la lista de verificación para publicar.');r.pub=pub;const i=S.routes.findIndex(x=>x.id===edit.id);if(i>=0)S.routes[i]=r;else{r.id=nid();S.routes.push(r)}}
  if(k==='areas'){const a={...edit.d};['k','what','risk','habit'].forEach(x=>{a[x]=fx(a[x])});if(!a.k)return toast('Ponle un nombre al área.');if(pub&&!(a.what&&a.risk&&a.habit))return toast('Completa qué se hace, qué podría salir mal y lo que sí se puede hacer.');a.pub=pub;const i=S.areas.findIndex(x=>x.id===edit.id);if(i>=0)S.areas[i]=a;else{a.id=nid();S.areas.push(a)}}
  if(k==='poli'){const d=edit.d;S.poli={bubble:!!d.bubble,greeting:fx(d.greeting)||GREET,tips:(d.tips||[]).map(fx).filter(Boolean)};save();edit=null;toast('Cambios guardados. Ya se ven en el portal.');return route()}
  save();edit=null;toast(pub?'Publicado en el portal.':'Borrador guardado. No se ve en el portal.');route();
 });
-$('#app').addEventListener('input',e=>{const t=e.target,f=t.closest&&t.closest('form.ed');if(!f)return;const p=t.dataset&&t.dataset.p;if(p&&edit&&edit.d){let v=t.type==='checkbox'?t.checked:t.value;if(t.dataset.num)v=v===''?null:+v;setPath(edit.d,p,v)}renderPv();if(f.dataset.form==='routes')renderChk()});
+$('#app').addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.imgLabel){const i=imgById(t.dataset.imgLabel);if(i){i.label=t.value.trim()||i.label;t.value=i.label;save();toast('Nombre guardado.')}}});
+$('#app').addEventListener('input',e=>{const t=e.target;if(t.id==='admq'){admQ=t.value;const l=document.getElementById('admlist');if(l)l.innerHTML=rowsFor(tab);return}const f=t.closest&&t.closest('form.ed');if(!f)return;const p=t.dataset&&t.dataset.p;if(p&&edit&&edit.d){let v=t.type==='checkbox'?t.checked:t.value;if(t.dataset.num)v=v===''?null:+v;setPath(edit.d,p,v)}renderPv();if(f.dataset.form==='routes')renderChk()});
 $('#app').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.closest('form.ed[data-draft]'))e.preventDefault()});
 route();first=false;
 })();
