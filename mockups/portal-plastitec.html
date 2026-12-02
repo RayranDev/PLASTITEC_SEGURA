@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Plastitec Segura · Portal de ciberseguridad para empleados</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:light-dark(#212330,#f1eff7);background:light-dark(#eae9e5,#17181d);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:1090px;margin:0 auto;padding:clamp(14px,3vw,40px)}
+header{display:flex;justify-content:space-between;gap:14px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
+.project-brand{display:flex;align-items:center;gap:clamp(10px,2vw,18px);max-width:100%}
+.project-brand img{width:clamp(64px,10vw,108px);height:auto;flex:none}
+p,h1{margin:0}p{font:650 11px/1.5 Consolas,monospace;letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(25px,3.6vw,40px);letter-spacing:-.055em;line-height:1.1}
+nav{display:flex;flex-wrap:wrap;gap:5px}
+button{border:1px solid light-dark(#bbb9b1,#53535e);border-radius:999px;padding:7px 13px;background:transparent;color:inherit;font:inherit;cursor:pointer;min-height:42px}
+button[aria-pressed=true]{background:light-dark(#242735,#eae9de);color:light-dark(#fff,#1b1d27);font-weight:650}
+button:focus-visible{outline:3px solid #eb8b24;outline-offset:2px}
+iframe{width:100%;height:720px;border:none;display:block}
+</style>
+</head>
+<body>
+<main>
+<header><div class="project-brand"><img src="assets/poli-armadillo.png" width="1536" height="1024" alt="Poli, el armadillo del proyecto de ciberseguridad"><div><p>Portal de ciberseguridad para empleados</p><h1>Plastitec Segura</h1></div></div></header>
+<iframe id="preview" title="Plastitec Segura: prevención y aprendizaje" src="propuestas-plastitec.html?local"></iframe>
+</main>
+<script>
+(()=>{
+ const page=document.getElementById('preview');
+ window.addEventListener('message',e=>{if(e.source===page.contentWindow&&e.data?.kind==='plastitec-preview-height'&&Number.isFinite(e.data.height)&&e.data.height>0&&e.data.height<8000)page.style.height=Math.ceil(e.data.height+3)+'px'});
+})();
+</script>
+</body>
+</html>

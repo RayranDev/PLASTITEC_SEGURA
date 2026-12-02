@@ -1,0 +1,221 @@
+<div id="plastitec-studio">
+<style>
+#plastitec-studio{container-type:inline-size}
+#plastitec-studio .pt{--paper:#11162a;--ink:#f4f7ff;--sub:#bdc8e0;--line:#364056;--panel:#1a2139;--accent:#9ff2df;--on:#0b302b;--curve:14px;--gap:clamp(16px,3.8cqw,42px);min-width:0;min-height:680px;display:flex;flex-direction:column;color:var(--ink);background:var(--paper);font:400 16px/1.45 "Segoe UI",Arial,sans-serif;text-align:left;overflow:hidden;border:1px solid var(--line);border-radius:14px}
+#plastitec-studio .pt *{box-sizing:border-box}
+#plastitec-studio .pt :is(h2,h3,p,figure){margin:0}
+#plastitec-studio .pt :is(button,input,textarea,select){font:inherit}
+#plastitec-studio .pt :is(button,a,input,textarea,select):focus-visible{outline:3px solid #ff9500;outline-offset:3px}
+#plastitec-studio .pt button{cursor:pointer;color:var(--ink);border:1px solid var(--line);background:var(--panel);min-height:42px;border-radius:7px;padding:8px 13px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#plastitec-studio .pt button:hover{filter:brightness(1.08);text-decoration:underline;text-underline-offset:3px}
+#plastitec-studio .pt :is(button.primary,button[aria-pressed=true]){color:var(--on);background:var(--accent);border-color:var(--accent);font-weight:650}
+#plastitec-studio .pt .top,#plastitec-studio .pt .tail,#plastitec-studio .pt .sectionhead,#plastitec-studio .pt .actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#plastitec-studio .pt .top{padding:14px var(--gap);border-bottom:1px solid var(--line)}
+#plastitec-studio .pt .brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:750;letter-spacing:-.045em;line-height:1.05}
+#plastitec-studio .pt .mark{width:30px;height:32px;display:inline-block;background:var(--accent);clip-path:polygon(0 17%,53% 0,100% 16%,100% 49%,51% 68%,51% 44%,75% 35%,75% 26%,25% 43%,25% 88%,0 100%)}
+#plastitec-studio .pt .brand small{display:block;margin-top:5px;font:550 11px/1.15 "Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+#plastitec-studio .pt .top button{font-size:14px}
+#plastitec-studio .pt .stage{padding:var(--gap);flex:1}
+#plastitec-studio .pt .tail{border-top:1px solid var(--line);padding:12px var(--gap);color:var(--sub);font-size:13px}
+#plastitec-studio .pt .tail button{font-size:14px}
+#plastitec-studio .pt .kicker,#plastitec-studio .pt .sup{display:block;font:650 11px/1.35 Consolas,monospace;letter-spacing:.13em;text-transform:uppercase}
+#plastitec-studio .pt .meta{font-size:13px;color:var(--sub);display:block}
+#plastitec-studio .pt .sectionhead{margin:0 0 13px}
+#plastitec-studio .pt h2{font-size:clamp(31px,5.4cqw,59px);line-height:1.03;letter-spacing:-.05em;font-weight:660;overflow-wrap:anywhere}
+#plastitec-studio .pt h3{font-size:clamp(20px,2.6cqw,27px);line-height:1.13;letter-spacing:-.035em}
+#plastitec-studio .pt .stage b{overflow-wrap:anywhere}
+#plastitec-studio .pt .list,#plastitec-studio .pt .editor,#plastitec-studio .pt .reading{display:grid;gap:10px}
+#plastitec-studio .pt .record{justify-content:flex-start;text-align:left;gap:14px;padding:12px 15px}
+#plastitec-studio .pt .record .symbol{color:var(--accent);width:24px;flex:none;text-align:center}
+#plastitec-studio .pt .editor,#plastitec-studio .pt .reading{max-width:710px;margin:auto;gap:17px}
+#plastitec-studio .pt .editor label{display:grid;gap:5px;font-weight:600}
+#plastitec-studio .pt :is(input,select,textarea){border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);padding:10px;width:100%;min-width:0}
+#plastitec-studio .pt textarea{min-height:96px;resize:vertical}
+#plastitec-studio .pt .actions{justify-content:flex-start}
+#plastitec-studio .pt .reading p{white-space:pre-line;overflow-wrap:anywhere}
+#plastitec-studio .pt .status:not(:empty){padding:10px var(--gap);background:var(--panel)}
+#plastitec-studio .pulse .signal{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);border:1px solid #434b72;border-radius:var(--curve);background:radial-gradient(ellipse at 75% 48%,#273566 0%,#161e3b 45%,#161932 78%);color:#f3f6ff}
+#plastitec-studio .signal:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.37;background-image:linear-gradient(#758bc322 1px,transparent 1px),linear-gradient(90deg,#758bc322 1px,transparent 1px);background-size:28px 28px}
+#plastitec-studio .signal-copy{align-self:center;padding:clamp(19px,3.4cqw,38px);display:grid;gap:14px;justify-items:start}
+#plastitec-studio .signal-copy .kicker{color:#acefdc;border:1px solid #5b847d;border-radius:99px;padding:5px 10px}
+#plastitec-studio .signal-copy h2{font-size:clamp(40px,6.5cqw,72px);font-weight:720;line-height:.94;letter-spacing:-.068em}
+#plastitec-studio .signal-copy h2 em{display:block;color:#99f5de;font-style:normal}
+#plastitec-studio .signal-copy p{color:#c8d3e8;max-width:34ch}
+#plastitec-studio .pulse .instrument{min-height:270px;position:relative;display:grid;place-items:center;color:#9ee7e5;overflow:hidden;background:radial-gradient(closest-side,#48598366,transparent)}
+#plastitec-studio .instrument .dial{position:relative;width:min(84%,254px);aspect-ratio:1;border-radius:50%;border:1px solid #7a9eb5;box-shadow:0 0 0 6px #112139,0 0 0 7px #6e8299,0 0 0 15px #46607822,0 0 40px #5689ef44;background:radial-gradient(circle at 50% 50%,#c0ffed 0 2px,transparent 3px),repeating-radial-gradient(circle,#b1fff933 0 1px,transparent 1.5px 15%),conic-gradient(from 38deg,transparent 0 268deg,#5affd519 303deg,#79ffe058 353deg,#c5ffed 359deg,transparent 360deg),linear-gradient(90deg,transparent 49.7%,#7bb3bd88 50%,transparent 50.4%),linear-gradient(0deg,transparent 49.7%,#7bb3bd88 50%,transparent 50.4%),radial-gradient(circle,#233c4b,#17283d 68%,#586484)}
+#plastitec-studio .dial:before{content:"";position:absolute;inset:3.5%;border-radius:50%;background:repeating-conic-gradient(#a9c2d2 0deg .75deg,transparent .75deg 6deg);mask:radial-gradient(transparent 68%,#000 69%)}
+#plastitec-studio .dial:after{content:"";position:absolute;inset:18%;border:1px dashed #8de5cf77;border-radius:50%}
+#plastitec-studio .dial i{position:absolute;width:7px;height:7px;border-radius:50%;background:#c2fff0;box-shadow:0 0 0 5px #78ffd328,0 0 14px 3px #8bffe1;left:63%;top:28%}
+#plastitec-studio .dial i:nth-child(2){left:28%;top:60%;width:5px;height:5px}#plastitec-studio .dial i:last-child{left:69%;top:71%;width:4px;height:4px}
+#plastitec-studio .instrument .plate{position:absolute;right:10px;bottom:8px;font:10px/1.2 Consolas,monospace;color:#b4d5da;letter-spacing:.12em}
+#plastitec-studio .shelf{margin-top:23px}
+#plastitec-studio .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#plastitec-studio .pt .sigtile{padding:14px;display:grid;align-content:start;justify-content:stretch;text-align:left;gap:8px;background:linear-gradient(140deg,#242e4c,#192139);border-radius:var(--curve)}
+#plastitec-studio .sigtile .mini{height:22px;display:flex;align-items:center;gap:7px;color:#99efda;font:600 11px Consolas,monospace;letter-spacing:.1em}
+#plastitec-studio .sigtile .mini:before{content:"";width:23px;height:14px;display:inline-block;background:repeating-linear-gradient(115deg,#aee4fc 0 2px,transparent 2px 5px)}
+#plastitec-studio .sigtile b{line-height:1.2;font-size:16px}
+#plastitec-studio .bench{--deep:#123851;--middle:#08778a;--light:#a5e6e3;--wash:#eaf6f9;--tint:#c4e6f2;--bright:#91d9d7;--panel:light-dark(#fff,#1b2e36);--paper:light-dark(var(--wash),#17232b);--ink:light-dark(var(--deep),#f7fbfa);--sub:light-dark(#40565e,#bdcfd5);--line:light-dark(#99b0b6,#58717b);--accent:light-dark(var(--deep),var(--light));--on:light-dark(white,var(--deep))}
+#plastitec-studio .bench[data-palette=plant]{--deep:#173d32;--middle:#3c725b;--light:#c1ecc5;--wash:#ecf5ea;--tint:#d3e6ba;--bright:#a3d6ae;--panel:light-dark(#fcfffa,#22332a);--paper:light-dark(var(--wash),#19251e);--sub:light-dark(#455d4a,#c4d7c6);--line:light-dark(#a1b398,#596f60)}
+#plastitec-studio .bench[data-palette=amber]{--deep:#303038;--middle:#865521;--light:#ffd079;--wash:#f8f2e7;--tint:#f1d9ad;--bright:#ffc65e;--panel:light-dark(#fffdf9,#37322f);--paper:light-dark(var(--wash),#292621);--sub:light-dark(#62574b,#d8cdbf);--line:light-dark(#b6aa95,#756b5d)}
+#plastitec-studio .bench .choices{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+#plastitec-studio .bench .choices strong{display:block;font-weight:650}#plastitec-studio .bench .swatches{display:flex;flex-wrap:wrap;gap:6px}
+#plastitec-studio .bench .swatches button{font-size:14px;padding:7px 10px;border-radius:99px}
+#plastitec-studio .bench .chip{width:22px;height:14px;border-radius:7px;display:inline-block;border:1px solid currentColor;flex:none}
+#plastitec-studio .bench .chip.clinic{background:linear-gradient(100deg,#123851 36%,#08778a 36% 66%,#a5e6e3 66%)}
+#plastitec-studio .bench .chip.plant{background:linear-gradient(100deg,#173d32 36%,#3c725b 36% 66%,#c1ecc5 66%)}
+#plastitec-studio .bench .chip.amber{background:linear-gradient(100deg,#303038 36%,#865521 36% 66%,#ffc65e 66%)}
+#plastitec-studio .pt .weekly{background:var(--panel);padding:14px 17px;margin-bottom:16px;border-left:4px solid var(--accent);display:grid;gap:7px;justify-items:start}
+#plastitec-studio .bench .poster .primary{margin-top:16px;background:var(--deep);color:white;border-color:var(--deep)}
+#plastitec-studio .bench .board{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.32fr);gap:clamp(18px,3.2cqw,36px)}
+#plastitec-studio .bench .poster{background:var(--tint);padding:clamp(18px,2.9cqw,28px);overflow:hidden;border:1.5px solid var(--deep);border-radius:var(--curve);color:var(--deep);position:relative;isolation:isolate;background-image:radial-gradient(color-mix(in srgb,var(--deep) 16%,transparent) .8px,transparent .9px);background-size:5px 5px}
+#plastitec-studio .bench .poster h2{font-family:Georgia,serif;font-weight:700;font-size:clamp(35px,4.9cqw,52px);line-height:.99;margin:12px 0}
+#plastitec-studio .bench .poster p{max-width:32ch}
+#plastitec-studio .toolbox{position:relative;width:220px;height:155px;margin:16px auto 0;max-width:100%}
+#plastitec-studio .toolbox:after{content:"";position:absolute;bottom:5px;left:10%;width:85%;height:13px;background:var(--deep);opacity:.32;filter:blur(4px);border-radius:50%;z-index:-1}
+#plastitec-studio .toolbox .handle{position:absolute;width:92px;height:82px;bottom:60px;left:30%;border:13px solid var(--deep);border-radius:24px 24px 0 0;transform:rotate(4deg);box-shadow:inset 3px 2px var(--middle),2px -1px var(--deep)}
+#plastitec-studio .toolbox .sheet{position:absolute;width:69px;height:84px;bottom:51px;left:12%;border:2px solid var(--deep);background:repeating-linear-gradient(0deg,transparent 0 11px,var(--tint) 12px 13px) #fff;transform:rotate(-15deg);border-radius:4px}
+#plastitec-studio .toolbox .sheet:after{content:"FICHA";position:absolute;top:8px;left:6px;background:var(--deep);color:white;letter-spacing:.08em;padding:2px 4px;font:700 9px Consolas,monospace}
+#plastitec-studio .toolbox .tool{position:absolute;width:18px;height:98px;bottom:43px;right:25%;transform:rotate(20deg);border:2px solid var(--deep);background:repeating-linear-gradient(0deg,var(--bright) 0 12px,var(--deep) 13px 15px);border-radius:5px}
+#plastitec-studio .toolbox .box{position:absolute;left:4%;right:5%;bottom:11px;height:70px;background:linear-gradient(95deg,var(--deep) 0 17%,var(--middle) 17% 100%);border:2px solid var(--deep);border-radius:4px 5px 12px 11px;transform:rotate(3deg);box-shadow:inset 0 8px var(--bright),inset 0 -7px var(--deep)}
+#plastitec-studio .box:after{content:"KIT DIGITAL";position:absolute;inset:24px auto auto 35%;background:var(--wash);color:var(--deep);transform:rotate(-3deg);border:1px solid var(--deep);padding:3px 8px;font:700 10px Consolas,monospace;letter-spacing:.09em}
+#plastitec-studio .bench .lessons{display:grid;align-content:start;gap:10px}
+#plastitec-studio .bench .lesson{padding:0;display:grid;grid-template-columns:58px minmax(0,1fr) 15px;justify-content:stretch;gap:12px;text-align:left;background:var(--panel);border:1px solid var(--ink);border-radius:var(--curve);overflow:hidden;box-shadow:2px 3px 0 var(--line)}
+#plastitec-studio .bench .lesson .num{align-self:stretch;display:grid;place-items:center;min-height:58px;color:var(--deep);background:var(--bright);font:italic 28px Georgia,serif;border-right:1px solid var(--deep)}
+#plastitec-studio .bench .lesson:nth-of-type(3n+2) .num{background:var(--light)}
+#plastitec-studio .bench .lesson:nth-of-type(3n) .num{background:var(--tint)}
+#plastitec-studio .bench .lesson b{line-height:1.16;display:block}
+#plastitec-studio .bench .lesson .arrow{margin-left:-6px}
+#plastitec-studio .edition{--paper:light-dark(#f1f1eb,#211f24);--panel:light-dark(#f8f8f3,#2c2931);--ink:light-dark(#1d1d24,#faf5e8);--sub:light-dark(#575561,#c8c7c3);--line:light-dark(#aaa8a3,#68646e);--accent:light-dark(#372fb4,#c0b7ff);--on:light-dark(#fff,#241d65)}
+#plastitec-studio .edition .mast{border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:13px 0 16px;text-align:center}
+#plastitec-studio .edition .mast h2{font:italic 600 clamp(40px,7.9cqw,84px)/1 Georgia,serif;letter-spacing:-.08em}
+#plastitec-studio .edition .mast .kicker{margin-top:6px}
+#plastitec-studio .edition .spread{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:clamp(18px,3cqw,32px);margin-top:18px}
+#plastitec-studio .edition .print{position:relative;isolation:isolate;overflow:hidden;border:1px solid #26223d;color:#fff8e6;background:#342c96}
+#plastitec-studio .edition .coverprint{position:relative;height:142px;isolation:isolate;overflow:hidden;background:repeating-linear-gradient(127deg,transparent 0 7px,#938bf93d 8px 9px),radial-gradient(circle at 40% 20%,#6e61ce,#2e277a)}
+#plastitec-studio .coverprint .disc{position:absolute;aspect-ratio:1;height:78%;background:#ff8b61;border-radius:50%;top:12%;right:11%}
+#plastitec-studio .coverprint .wave{position:absolute;inset:-4% 4% -75% -11%;transform:rotate(-17deg);background:repeating-radial-gradient(ellipse at 27% 95%,transparent 0 7px,#f3e9c8 8px 10px,transparent 11px 14px);clip-path:ellipse(56% 47% at 47% 54%)}
+#plastitec-studio .coverprint .fold{position:absolute;right:0;bottom:0;border:15px solid transparent;border-bottom-color:#b4aaee;border-right-color:#b4aaee}
+#plastitec-studio .edition .feature{padding:14px 17px 17px;background:#28215c}
+#plastitec-studio .edition .feature .kicker{color:#ffbf9d}
+#plastitec-studio .edition .feature h3{font:500 clamp(23px,3.1cqw,34px)/1.08 Georgia,serif;margin:5px 0 10px}
+#plastitec-studio .edition .feature button{color:#fff8e6;background:transparent;border:0;border-bottom:1px solid #e7cfa5;border-radius:0;padding:4px 0;min-height:32px}
+#plastitec-studio .edition .filters{display:flex;flex-wrap:wrap;gap:4px;margin:9px 0}
+#plastitec-studio .edition .filters button{padding:4px 9px;min-height:31px;font-size:13px}
+#plastitec-studio .edition .entry{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;display:grid;width:100%;grid-template-columns:28px minmax(0,1fr);text-align:left;justify-items:start;align-items:start;padding:8px 0;color:var(--ink)}
+#plastitec-studio .edition .entry em{color:var(--accent);font:italic 19px Georgia,serif}
+#plastitec-studio .edition .entry b{font:600 17px/1.17 Georgia,serif}
+@container(max-width:625px){#plastitec-studio .pulse .signal{grid-template-columns:1.1fr .8fr}#plastitec-studio .pulse .instrument{min-height:180px}#plastitec-studio .instrument .dial{width:78%}#plastitec-studio .bench .board,#plastitec-studio .edition .spread{grid-template-columns:1fr}#plastitec-studio .bench .poster{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:10px;align-items:center}#plastitec-studio .bench .toolbox{zoom:.76}#plastitec-studio .tiles{grid-template-columns:1fr}#plastitec-studio .pt .sigtile{grid-template-columns:80px minmax(0,1fr);align-items:center}}
+@container(max-width:440px){#plastitec-studio .pulse .signal{grid-template-columns:1fr}#plastitec-studio .pulse .instrument{min-height:145px}#plastitec-studio .instrument .dial{width:117px}#plastitec-studio .signal-copy{padding-bottom:8px}#plastitec-studio .bench .poster{display:block}#plastitec-studio .bench .toolbox{zoom:.8}#plastitec-studio .pt{--gap:14px}#plastitec-studio .pt .top{gap:5px}#plastitec-studio .pt .brand{font-size:16px}}
+@media(pointer:coarse){#plastitec-studio .pt button{min-height:44px}}
+#plastitec-studio .learning{display:grid;gap:18px;max-width:720px;margin:auto}
+#plastitec-studio .learning h2{font-size:clamp(28px,4.2cqw,44px)}
+#plastitec-studio .learning .scene{border-left:4px solid var(--accent);margin:0;padding:14px 18px;background:var(--panel);display:grid;gap:7px}
+#plastitec-studio .learning .options{display:grid;gap:8px}
+#plastitec-studio .learning .options button{justify-content:flex-start;text-align:left}
+#plastitec-studio .learning .feedback{display:grid;gap:5px;padding:14px 18px;border:1px solid var(--line);background:var(--panel);border-radius:var(--curve)}
+#plastitec-studio .pt details{padding:12px 0}
+#plastitec-studio .pt summary{cursor:pointer}
+#plastitec-studio .pt .look button{margin:6px 5px 0 0}
+</style>
+<div aria-label="Plastitec Segura">
+<section id="taller" data-variant="Taller" aria-label="Prevención y aprendizaje"><div class="pt bench" aria-label="Portal de ciberseguridad para empleados"></div></section>
+<section id="pulso" data-variant="Pulso" aria-label="Pulso: actualidad y señales" hidden><div class="pt pulse" aria-label="Pulso digital"></div></section>
+<section id="bitacora" data-variant="Bitácora" aria-label="Bitácora: revista e índice temático" hidden><div class="pt edition" aria-label="Bitácora de cultura digital"></div></section>
+</div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('plastitec-studio');
+const designs=['Pulso','Taller','Bitácora'];
+const palettes={clinic:'Azul clínico',plant:'Verde de planta',amber:'Grafito y ámbar'};
+let palette='clinic';
+const standalone=new URLSearchParams(location.search).has('local');
+const seeds=[
+{title:'Verifica el remitente antes de abrir una ficha técnica',type:'Guía',body:'Riesgo · Suplantación de proveedores\nLlega a Compras o a Calidad un correo con la supuesta ficha técnica de un material plástico. El nombre del proveedor coincide, pero la dirección es distinta de la habitual.\n\nControl · Confirmar por otro canal\nNo abras el adjunto. Usa el contacto del proveedor que ya tengas registrado para confirmar el envío, no el número incluido en el mensaje.\n\nReporte · Avisar a TI\nSi el origen sigue siendo dudoso, usa el canal interno de TI. Indica la hora y el asunto; no reenvíes el archivo ni compartas contraseñas.'},
+{title:'Una contraseña para cada cuenta',type:'Guía',body:'Usa una contraseña distinta para cada servicio. Guárdala en el gestor autorizado por tu organización y activa la verificación en dos pasos cuando esté disponible.'},
+{title:'Al salir de tu puesto',type:'Lista',body:'Antes de alejarte:\n\n□ Bloquea la pantalla, incluso si solo te ausentas un momento.\n□ Guarda los documentos que contengan información interna.\n□ Retira las impresiones de la bandeja compartida.'},
+{title:'Qué hacer si abriste un enlace dudoso',type:'Guía',body:'Si no estás seguro de un enlace, no ingreses más datos. Avisa al equipo de TI por el canal interno habitual. Indica la hora, qué viste y si escribiste una contraseña. No envíes la contraseña ni reenvíes archivos sospechosos.'}
+].map((x,i)=>({...x,id:i+1,pub:true}));
+let items=seeds.map(x=>({...x})),chosen='',next=5;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=n=>standalone?'<span aria-hidden="true">'+({plus:'＋',pencil:'✎',check:'✓','settings-2':'☷','layout-grid':'▦'}[n]||'')+'</span>':'<i data-lucide="'+n+'" aria-hidden="true"></i>';
+const icons=['mail-check','key-round','monitor-check','life-buoy'];
+const apps=Array.from(root.querySelectorAll('.pt')).map(el=>({el,i:designs.indexOf(el.parentElement.dataset.variant),view:'home',filter:'Todos',id:0,msg:''}));
+function save(){const snap={modelContent:{disenoElegido:chosen||null,paletaTaller:palettes[palette]},privateContent:{items:items.filter(x=>x.modified)}};if(standalone){try{localStorage.setItem('plastitec-propuestas-v2',JSON.stringify(snap))}catch{};return}window.openai?.setWidgetState?.(snap)?.catch(()=>{})}
+function restore(st){if(!st)return;palette=Object.keys(palettes).find(k=>palettes[k]===st.modelContent?.paletaTaller)||'clinic';chosen=designs.includes(st.modelContent?.disenoElegido)?st.modelContent.disenoElegido:'';items=seeds.map(x=>({...x}));for(const x of (Array.isArray(st.privateContent?.items)?st.privateContent.items:[])){if(!Number.isSafeInteger(x.id)||x.id<1||typeof x.title!=='string'||typeof x.body!=='string'||!['Guía','Lista'].includes(x.type))continue;const n=items.findIndex(v=>v.id===x.id);const val={...x,pub:x.pub===true,modified:true};if(n<0)items.unshift(val);else items[n]=val}next=Math.max(...items.map(x=>x.id))+1}
+function btn(action,text,cls=''){return '<button type="button" class="'+cls+'" data-act="'+action+'">'+text+'</button>'}
+function readButton(x,label,cls){return x?'<button type="button" class="'+cls+'" data-act="read" data-id="'+x.id+'">'+label+'</button>':''}
+const weeklySample={title:'Entrega de turno: protege los registros de lote',body:'Ejemplo editorial para revisión. Al entregar el puesto, verifica que los registros de lote estén en la ubicación interna autorizada. Cierra tu sesión y no compartas tu contraseña con el siguiente turno. Consulta a Calidad si tienes dudas sobre el procedimiento vigente.',type:'Lista'};
+function weeklyPreview(){const current=items.find(x=>x.weeklySample===true);return '<aside class="weekly"><span class="sup">Bandeja semanal · Simulación sin conexión</span><b>'+esc(weeklySample.title)+'</b><p class="meta">Ejemplo sin fuente externa. El administrador revisa y decide si se publica.</p>'+(current?'<button type="button" data-act="edit" data-id="'+current.id+'">Revisar recurso de ejemplo</button>':btn('sample','Preparar borrador de ejemplo'))+'</aside>'}
+const rehearsal={
+ title:'Una etiqueta corregida a última hora',
+ scene:'Al cierre del turno recibes este mensaje: «Hay un cambio en la etiqueta del lote. Usa el archivo adjunto para imprimir la nueva versión». El cambio no figura en el registro que normalmente consultas.',
+ prompt:'¿Qué dato te indica que hace falta verificar el cambio?',
+ options:[
+ ['Que el asunto incluye el número del lote.','El número ayuda a identificar el trabajo, pero por sí solo no demuestra que el cambio sea válido. Busca qué falta antes de usar la etiqueta.'],
+ ['Que no hay una versión aprobada en el registro habitual.','Esa es la pista. Antes de utilizar la etiqueta, consulta la versión autorizada y confirma con Calidad mediante el canal habitual.'],
+ ['Que el mensaje llegó al final del turno.','La hora puede explicar la urgencia, pero no confirma ni descarta la solicitud. Lo importante es comprobar su aprobación.']
+ ],right:1
+};
+const quiz=[
+ {title:'Un proveedor te pide cambiar la cuenta de pago',scene:'El correo conserva el logotipo habitual y pide pagar hoy. Incluye un nuevo teléfono para resolver dudas.',prompt:'¿Cómo verificas la solicitud?',right:1,options:[
+ ['Llamo al teléfono nuevo que figura en el mensaje.','Ese teléfono procede del mensaje que quieres verificar. Utiliza un contacto que ya estuviera registrado.'],
+ ['Confirmo por el contacto registrado antes de modificar el pago.','Exacto: un canal independiente ayuda a comprobar quién solicita el cambio. Sigue el proceso interno de aprobación.']]},
+ {title:'Una aprobación inesperada',scene:'Tu teléfono te pide aprobar un inicio de sesión. No estabas intentando entrar a ninguna aplicación.',prompt:'¿Qué haces?',right:0,options:[
+ ['Rechazo la solicitud y aviso a TI por el canal interno habitual.','Así evitas autorizar un acceso ajeno y permites que TI revise lo ocurrido.'],
+ ['La apruebo para cerrar la notificación y reviso luego.','Aprobar la solicitud puede permitir un acceso que tú no iniciaste. Recházala y avisa a TI.']]},
+ {title:'Relevo en un puesto compartido',scene:'Termina tu turno y la siguiente persona necesita consultar los registros desde la misma estación.',prompt:'¿Cómo entregas el puesto?',right:1,options:[
+ ['Dejo mi sesión abierta para que continúe sin esperar.','Las siguientes acciones quedarían asociadas a tu cuenta. Cada persona debe trabajar con su propio acceso.'],
+ ['Guardo el trabajo y cierro mi sesión para que ingrese con la suya.','Así proteges el trabajo pendiente y mantienes la trazabilidad de quién consultó o modificó la información.']]}
+];
+function learning(a){
+ const wrap=(content)=>'<section class="learning" aria-label="Actividades con Poli">'+content+'</section>';
+ if(a.view==='complete')return wrap('<span class="sup">Prueba de práctica · Finalizada</span><h2>Lo que te llevas al puesto</h2><p>Confirma los cambios por un canal conocido, rechaza los accesos que no iniciaste y entrega el puesto con tu sesión cerrada.</p><p class="meta">No se guardó una calificación individual.</p><div class="actions">'+btn('home','Volver al portal','primary')+btn('quiz','Repetir la prueba')+'</div>');
+ const q=a.view==='workshop'?rehearsal:quiz[a.step], workshop=a.view==='workshop',answered=Number.isInteger(a.answer),correct=answered&&q.right===a.answer;
+ const options=q.options.map(([label],i)=>'<button type="button" data-act="answer" data-index="'+i+'" aria-pressed="'+(a.answer===i)+'">'+esc(label)+'</button>').join('');
+ const feedback=answered?'<div class="feedback" role="status"><b>'+ (correct?'Poli: buena decisión.':'Poli: revisemos esa decisión.')+'</b><p>'+esc(q.options[a.answer][1])+'</p></div>':'';
+ const action=correct?(workshop?btn('quiz','Empezar la prueba','primary'):btn('advance',a.step===quiz.length-1?'Ver cierre':'Siguiente situación','primary')):answered?btn('retry','Intentar de nuevo','primary'):'';
+ return wrap('<span class="sup">'+(workshop?'Taller guiado · Observa la pista':'Prueba de práctica · Situación '+(a.step+1)+' de '+quiz.length)+'</span><h2>'+q.title+'</h2><div class="scene"><span class="sup">Caso ficticio</span><p>'+q.scene+'</p></div><h3>'+q.prompt+'</h3><div class="options">'+options+'</div>'+feedback+'<div class="actions">'+action+btn('home','Volver al portal')+'</div>');
+}
+function appearance(a){return '<details class="look"><summary>Apariencia del portal</summary><div role="group" aria-label="Estilo del portal">'+designs.map((d,i)=>'<button type="button" data-act="style" data-index="'+i+'" aria-pressed="'+(i===a.i)+'">'+(i===1?'Fichas ilustradas':d)+'</button>').join('')+'</div>'+(a.i===1?'<div class="swatches" role="group" aria-label="Colores">'+Object.entries(palettes).map(([k,name])=>'<button type="button" data-act="palette" data-value="'+k+'" aria-pressed="'+(k===palette)+'"><span aria-hidden="true" class="chip '+k+'"></span>'+name+'</button>').join('')+'</div>':'')+'</details>'}
+function activate(id){apps.forEach(app=>app.el.parentElement.hidden=app.i!==id)}
+function home(a){
+ const live=items.filter(x=>x.pub), first=live[0], isCover=first?.id===1&&!first.modified;
+ if(a.i===0)return '<section class="signal"><div class="signal-copy"><span class="kicker">Pulso / En foco</span><h2>'+(isCover?'Detecta la <em>señal.</em>':esc(first?.title||'Pulso digital'))+'</h2><p>'+(isCover?'Un correo urgente. Un remitente conocido. Aprende a distinguir lo auténtico de lo sospechoso.':'Guías de seguridad para el correo, las cuentas y el puesto de trabajo.')+'</p>'+readButton(first,'Leer la guía','primary')+'</div><div class="instrument" aria-hidden="true"><div class="dial"><i></i><i></i><i></i></div><span class="plate">PULSO · RX</span></div></section><section class="shelf"><div class="sectionhead"><h3>En tu radar</h3><span class="meta">Lecturas prácticas</span></div><div class="tiles">'+live.slice(1).map((x,k)=>readButton(x,'<span class="mini">'+esc(x.type)+'</span><b>'+esc(x.title)+'</b>','sigtile')).join('')+'</div></section>';
+ if(a.i===1){
+ const featured=live.find(x=>x.id===1), cards=live.filter(x=>x!==featured);
+ return '<div class="choices"><div><strong>Colores de Taller</strong><span class="meta">Selecciona una paleta para compararla.</span></div><div class="swatches" role="group" aria-label="Paleta de Taller">'+Object.entries(palettes).map(([k,name])=>'<button type="button" data-act="palette" data-value="'+k+'" aria-pressed="'+(k===palette)+'"><span aria-hidden="true" class="chip '+k+'"></span>'+name+'</button>').join('')+'</div></div><div class="board"><section class="poster"><div><span class="kicker">Taller / Campaña de ejemplo</span><h2>'+(featured&&!featured.modified?'Fichas técnicas<br>sin sorpresas.':esc(featured?.title||'Taller de hábitos seguros.'))+'</h2><p>'+(featured&&!featured.modified?'¿Llegó una nueva ficha de un proveedor? Comprueba el origen antes de llevar ese documento a planta.':'Prácticas de seguridad para planta, compras y calidad.')+'</p>'+readButton(featured,'Abrir la campaña','primary')+'</div><div class="toolbox" aria-hidden="true"><i class="handle"></i><i class="sheet"></i><i class="tool"></i><i class="box"></i></div></section><section><div class="sectionhead"><h3>Mesa de trabajo</h3><span class="meta">'+cards.length+' fichas</span></div><div class="lessons">'+cards.map((x,k)=>readButton(x,'<span class="num">'+String(k+1).padStart(2,'0')+'</span><span><span class="meta">Ficha · '+esc(x.type)+'</span><b>'+esc(x.title)+'</b></span><span aria-hidden="true" class="arrow">›</span>','lesson')).join('')+'</div></section></div>';
+ }
+ const filtered=live.filter(x=>a.filter==='Todos'||a.filter===x.type);
+ return '<header class="mast"><h2>La Bitácora</h2><span class="kicker">Cuaderno de cultura digital · Plastitec S.A.</span></header><div class="spread"><div class="print"><div class="coverprint" aria-hidden="true"><i class="disc"></i><i class="wave"></i><i class="fold"></i></div><div class="feature"><span class="kicker">Artículo de portada</span><h3>'+esc(isCover?'La letra pequeña de un correo urgente':first?.title||'Próxima edición')+'</h3>'+readButton(first,'Leer el artículo','')+'</div></div><section><h3>Índice de consulta</h3><div class="filters" role="group" aria-label="Tipo de recurso">'+['Todos','Guía','Lista'].map(f=>'<button type="button" data-act="filter" data-value="'+f+'" aria-pressed="'+(a.filter===f)+'">'+({Todos:'Todos',Guía:'Guías',Lista:'Listas'})[f]+'</button>').join('')+'</div>'+filtered.map((x,k)=>readButton(x,'<em>'+String(k+1).padStart(2,'0')+'</em><b>'+esc(x.title)+'</b>','entry')).join('')+'</section></div>';
+}
+function render(a){const admin=['admin','edit'].includes(a.view),x=items.find(v=>v.id===a.id);let main='';
+if(a.i===1)a.el.dataset.palette=palette;
+if(a.view==='home')main=home(a);
+else if(a.view==='admin')main='<div class="sectionhead"><div><span class="sup">Panel de administración · Demo</span><h2>Contenidos</h2></div>'+btn('new',icon('plus')+'Nuevo contenido','primary')+'</div>'+weeklyPreview()+'<div class="list">'+items.map(t=>'<button class="record" data-act="edit" data-id="'+t.id+'"><span class="symbol">'+icon('pencil')+'</span><span><b>'+esc(t.title)+'</b><span class="meta">'+t.type+' · '+(t.pub?'Publicado en la demo':'Borrador')+'</span></span></button>').join('')+'</div>';
+else if(a.view==='edit')main='<form class="editor"><span class="sup">Editor de contenidos · Demo</span><h2>'+(x?'Editar recurso':'Nuevo recurso')+'</h2><label>Título<input required maxlength="65" name="title" value="'+esc(x?.title||'')+'"></label><label>Formato<select name="type"><option>Guía</option><option '+(x?.type==='Lista'?'selected':'')+'>Lista</option></select></label><label>Contenido<textarea name="body" required maxlength="700">'+esc(x?.body||'')+'</textarea></label><p class="meta">Usa texto de ejemplo. Los cambios solo afectan esta demostración.</p><div class="actions"><button class="primary" type="submit" value="pub">Publicar en demo</button><button type="submit" value="draft">Guardar borrador</button>'+btn('admin','Cancelar')+'</div></form>';
+else if(x)main='<div class="reading"><span class="sup">'+designs[a.i]+' / '+esc(x.type)+'</span><h2>'+esc(x.title)+'</h2><p>'+esc(x.body)+'</p><div class="actions">'+btn('home','Volver al portal')+'</div></div>';
+a.el.innerHTML='<header class="top"><div class="brand"><span class="mark" aria-hidden="true"></span><div>Plastitec S.A.<small>Ciberseguridad</small></div></div>'+btn(admin?'home':'admin',icon(admin?'layout-grid':'settings-2')+(admin?'Ver portal':'Administrar'))+'</header><div class="stage">'+main+'</div><div role="status" class="status">'+esc(a.msg)+'</div><footer class="tail"><span>Propuesta de diseño · '+designs[a.i]+'</span><button data-act="choose" aria-pressed="'+(chosen===designs[a.i])+'">'+(chosen===designs[a.i]?icon('check')+'Diseño elegido':'Elegir '+designs[a.i])+'</button></footer>';
+window.lucide?.createIcons({attrs:{width:17,height:17}})}
+if(standalone){try{restore(JSON.parse(localStorage.getItem('plastitec-propuestas-v2')))}catch{}}else restore(window.openai?.widgetState);
+apps.forEach(a=>{render(a);const opts={radius:12};if(globalThis.Tweak){new Tweak({container:a.el,onChange:()=>a.el.style.setProperty('--curve',opts.radius+'px')}).addSlider(opts,'radius',{label:'Redondeo de paneles',min:0,max:24,unit:'px'})}
+a.el.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const act=b.dataset.act;a.msg='';
+if(act==='choose'){chosen=designs[a.i];save();apps.forEach(v=>{const picked=designs[v.i]===chosen,c=v.el.querySelector('[data-act="choose"]');c.setAttribute('aria-pressed',String(picked));c.textContent=picked?'✓ Diseño elegido':'Elegir '+designs[v.i]});return}
+if(act==='palette'&&Object.hasOwn(palettes,b.dataset.value)){palette=b.dataset.value;save();render(a);a.el.querySelector('[data-act="palette"][aria-pressed="true"]').focus();return}
+if(act==='sample'){if(items.length>=10){a.el.querySelector('.status').textContent='Se alcanzó el límite de la demo. Puedes editar un contenido existente.';return}const sample={...weeklySample,id:next++,pub:false,modified:true,weeklySample:true};items.unshift(sample);a.id=sample.id;a.view='edit';a.msg='Borrador de ejemplo preparado. Todavía no aparece en el portal.';save()}
+else if(act==='read'||act==='edit'){a.id=Number(b.dataset.id);a.view=act}
+else if(act==='new'){a.id=0;a.view='edit'}else if(act==='filter'){a.filter=b.dataset.value}else a.view=act;
+render(a);const target=act==='filter'?a.el.querySelector('[aria-pressed="true"][data-act="filter"]'):a.el.querySelector('input, .stage button');target?.focus()});
+a.el.addEventListener('submit',e=>{e.preventDefault();const form=e.target,title=form.elements.title.value.trim(),body=form.elements.body.value.trim();if(!title||!body){const f=!title?form.elements.title:form.elements.body;f.setCustomValidity('Escribe un texto para continuar.');f.reportValidity();f.oninput=()=>f.setCustomValidity('');return}
+const existing=items.find(x=>x.id===a.id);if(!existing&&items.length>=10){a.el.querySelector('.status').textContent='La demo admite seis recursos nuevos. Puedes editar uno existente.';return}
+const doc={id:existing?.id||next++,title,body,type:form.elements.type.value,pub:e.submitter?.value==='pub',modified:true};if(existing)Object.assign(existing,doc);else items.unshift(doc);a.view='admin';a.msg=doc.pub?'Recurso publicado. Selecciona «Ver portal» para leerlo.':'Borrador guardado. No aparece en el portal.';save();apps.forEach(v=>{if(v===a||v.view==='home'||v.view==='admin')render(v)})})});
+if(standalone){
+ const update=()=>{const key=location.hash.slice(1);const active=['pulso','taller','bitacora'].includes(key)?key:'taller';apps.forEach(a=>a.el.parentElement.hidden=a.el.parentElement.id!==active);};
+ update();window.addEventListener('hashchange',update);
+ window.addEventListener('message',e=>{if(e.source===window.parent&&e.data?.kind==='plastitec-preview-select'&&['pulso','taller','bitacora'].includes(e.data.id)){apps.forEach(a=>a.el.parentElement.hidden=a.el.parentElement.id!==e.data.id)}});
+ document.documentElement.lang='es';document.body.style.margin='0';document.title='Plastitec S.A. · Propuestas';
+ if(window.parent!==window) new ResizeObserver(()=>window.parent.postMessage({kind:'plastitec-preview-height',height:Math.ceil(root.getBoundingClientRect().height)},'*')).observe(root);
+}
+window.addEventListener('openai:set_globals',e=>{const st=e.detail?.globals?.widgetState;if(st&&!standalone){restore(st);apps.forEach(a=>{if(a.view!=='edit')render(a)})}});
+})();
+</script>

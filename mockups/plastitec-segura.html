@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plastitec Segura · Noticias y aprendizaje de ciberseguridad</title>
+<style>
+:root{--deep:#123851;--mid:#08778a;--light:#a5e6e3;--wash:#eaf6f9;--tint:#c4e6f2;--bright:#91d9d7;--panel:#fff;--ink:#123851;--sub:#40565e;--line:#99b0b6;--hero1:#0b2437;--hero2:#14506a;--warn:#b4531a}
+[data-palette=plant]{--deep:#173d32;--mid:#3c725b;--light:#c1ecc5;--wash:#ecf5ea;--tint:#d3e6ba;--bright:#a3d6ae;--panel:#fcfffa;--sub:#455d4a;--line:#a1b398;--hero1:#0d241c;--hero2:#25584a}
+[data-palette=amber]{--deep:#303038;--mid:#865521;--light:#ffd079;--wash:#f8f2e7;--tint:#f1d9ad;--bright:#ffc65e;--panel:#fffdf9;--sub:#62574b;--line:#b6aa95;--hero1:#202026;--hero2:#4a3a22}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover{border-color:var(--deep)}
+button.primary,a.primary{background:var(--deep);color:#fff;border-color:var(--deep);font-weight:650}
+button.danger{border-color:var(--warn);color:var(--warn)}
+button.ghost{background:transparent}
+:is(button,a,input,select,textarea):focus-visible{outline:3px solid #ff9500;outline-offset:2px}
+a.primary{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:10px;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:#fff;padding:8px;z-index:9}
+/* header */
+.top{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo{width:56px;height:56px;border-radius:14px;background:#00020a;overflow:hidden;flex:none;border:2px solid var(--bright);display:block}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand b{display:block;font-size:20px;letter-spacing:-.03em;line-height:1.1}
+.brand small{font:650 11px Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:10px 14px;border-radius:99px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--tint)}
+nav a[aria-current=page]{background:var(--deep);color:#fff}
+/* carousel */
+.carousel{position:relative;margin-top:22px;border-radius:20px;overflow:hidden;background:linear-gradient(120deg,var(--hero1),var(--hero2));color:#fff;min-height:380px;isolation:isolate}
+.carousel:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background:linear-gradient(#a5e6e31f 1px,transparent 1px),linear-gradient(90deg,#a5e6e31f 1px,transparent 1px);background-size:30px 30px}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:10px;padding:clamp(20px,4vw,48px) clamp(20px,4vw,48px) 84px;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .5s,transform .5s,visibility .5s}
+.slide.on{opacity:1;visibility:visible;transform:none;position:relative;min-height:380px}
+.slide .copy{display:grid;gap:14px;justify-items:start;--acc:var(--light)}
+.slide[data-cat=Alerta] .copy{--acc:#ffc27a}.slide[data-cat=Guía] .copy{--acc:#a9d4ff}.slide[data-cat=Consejo] .copy{--acc:#c2f1ae}
+.tag{font:650 11px Consolas,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--acc,var(--mid));border:1px solid currentColor;border-radius:99px;padding:4px 11px;display:inline-block}
+.slide h2{font-size:clamp(28px,4.6vw,52px);line-height:1.02;letter-spacing:-.05em;overflow-wrap:anywhere}
+.slide p{color:#d5e6ee;max-width:46ch}
+.slide .primary{background:var(--acc);color:#0b2437;border-color:var(--acc)}
+.slide .art{display:grid;place-items:center;position:relative;align-self:center}
+.slide .art:before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffffff22,transparent 70%);border:1px solid #ffffff22}
+.slide .art img{width:100%;max-width:400px;mix-blend-mode:screen;position:relative;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.ctrl{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:8px;padding:0 clamp(16px,3vw,40px);background:#04101a66}
+.ctrl button{background:#ffffff18;border-color:#ffffff40;color:#fff;min-width:44px;padding:6px 12px}
+.ctrl button:hover{background:#ffffff30}
+.dots{display:flex;gap:2px;margin:0 auto 0 8px}
+.dots button{min-width:44px;padding:0;background:transparent;border:0;position:relative}
+.dots button:after{content:"";width:26px;height:6px;border-radius:9px;background:#ffffff55;display:block}
+.dots button[aria-current=true]:after{background:var(--light);width:40px}
+/* sections */
+section.block{margin-top:44px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head h2{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.04em;line-height:1.1}
+.meta{font-size:14px;color:var(--sub)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border-radius:99px;min-height:40px;padding:5px 14px}
+.chips button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1.5px solid var(--deep);border-radius:16px;padding:0;overflow:hidden;display:grid;grid-template-rows:auto 1fr;text-align:left;box-shadow:3px 4px 0 var(--line);text-decoration:none;color:inherit;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card .band{height:10px;background:var(--mid)}
+.card[data-cat=Alerta] .band{background:#e08a2c}.card[data-cat=Guía] .band{background:#3b82c4}.card[data-cat=Consejo] .band{background:#4aa86b}.card[data-cat=Actualidad] .band{background:#7a5bd0}
+.slide[data-cat=Actualidad] .copy{--acc:#d3c2ff}
+.card .in{padding:16px;display:grid;gap:8px;align-content:start}
+.card h3{font-size:19px;line-height:1.2;letter-spacing:-.02em}
+.card .tag{justify-self:start;color:var(--mid)}
+.card.act{background:linear-gradient(160deg,var(--panel),var(--tint))}
+.pill{font-size:12px;font-weight:700;background:var(--deep);color:#fff;border-radius:99px;padding:2px 10px;justify-self:start}
+.tip{display:grid;grid-template-columns:90px 1fr;gap:18px;align-items:center;background:var(--deep);color:#fff;border-radius:16px;padding:18px 24px}
+.tip .logo{width:84px;height:84px}
+.tip p{color:#d5e6ee}.tip b{color:var(--light)}
+/* reading + learning */
+.paper{max-width:760px;margin:30px auto;display:grid;gap:18px}
+.paper>.tag{justify-self:start}
+.paper h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.05em}
+.paper .body{white-space:pre-line;overflow-wrap:anywhere;font-size:18px}
+.scene{border-left:5px solid var(--mid);background:var(--panel);padding:14px 18px;border-radius:0 12px 12px 0;display:grid;gap:6px}
+.options{display:grid;gap:10px}
+.options button{justify-content:flex-start;text-align:left;padding:12px 16px;line-height:1.3}
+.options button[aria-pressed=true]{background:var(--tint);border-color:var(--deep);font-weight:650}
+.say{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:end}
+.say .logo{align-self:end}
+.bubble{position:relative;background:var(--panel);border:1.5px solid var(--deep);border-radius:18px 18px 18px 4px;padding:12px 18px 14px;display:grid;gap:4px;animation:pop .35s ease-out}
+.bubble:before{content:"";position:absolute;left:-9px;bottom:12px;width:15px;height:15px;background:inherit;border-left:1.5px solid;border-bottom:1.5px solid;border-color:inherit;transform:rotate(45deg)}
+.bubble .who{font:700 11px Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.say.ok .bubble{border-color:#2f8f5b;background:#effaf2}.say.ok .who{color:#1d6b40}
+.say.no .bubble{border-color:var(--warn);background:#fff6ee}.say.no .who{color:var(--warn)}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.stepper li{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--sub);background:var(--tint);border-radius:99px;padding:4px 12px 4px 4px}
+.stepper li span{width:22px;height:22px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:12px;color:var(--ink)}
+.stepper li[aria-current=step]{background:var(--deep);color:#fff}
+.stepper li.done{background:#d5f0df;color:#1d6b40}
+.pledge{background:var(--panel);border:2px solid var(--deep);border-radius:18px;padding:22px;display:grid;gap:12px;box-shadow:4px 5px 0 var(--line);font-size:18px}
+.pledge ul{margin:0;padding-left:22px;display:grid;gap:8px}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media print{.top,footer,.actions,.skip,.say,.stepper,.paper>a,.toast{display:none!important}body{background:#fff}}
+.edgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.edgrid form.ed{max-width:none}
+.pvwrap{position:sticky;top:84px}
+.pv{container-type:inline-size;border:2px dashed var(--mid);border-radius:16px;padding:12px;background:var(--wash);max-height:calc(100vh - 110px);overflow:auto;display:grid;gap:10px;align-content:start}
+.pvnote{background:var(--tint);border-radius:10px;padding:8px 12px;font-size:14px}
+.pvtabs{display:flex;gap:6px;flex-wrap:wrap}
+.pvtabs button{min-height:38px;padding:4px 14px;border-radius:99px}
+.pvtabs button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.pv a{pointer-events:none}
+.pv .carousel{margin-top:0}.pv .paper{margin:0}
+@container(max-width:600px){.slide{grid-template-columns:1fr}.slide .art{display:none}}
+@media(max-width:900px){.edgrid{grid-template-columns:1fr}.pvwrap{position:static}.pv{max-height:none}}
+.areabox{display:grid;gap:14px;margin-top:16px;max-width:760px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.poli-hero{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(18px,4vw,40px);align-items:center;background:linear-gradient(120deg,var(--hero1),var(--hero2));color:#fff;border-radius:20px;padding:clamp(20px,4vw,40px);margin-top:22px}
+.poli-hero .logo{width:220px;height:220px;border-radius:24px;border-width:3px}
+.poli-hero h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.05em;line-height:1}
+.poli-hero p{color:#d5e6ee;font-size:18px;margin-top:10px;max-width:46ch}
+.poli-hero .motto{display:inline-block;margin-top:14px;font:700 14px Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:#0b2437;background:var(--light);border-radius:99px;padding:6px 14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:3px}
+.fact span{font:700 11px Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.story{max-width:720px;display:grid;gap:16px;font-size:18px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.rule{background:var(--panel);border:1.5px solid var(--deep);border-radius:16px;padding:18px;box-shadow:3px 4px 0 var(--line);display:grid;gap:6px}
+.rule b{font-size:26px;letter-spacing:-.03em}
+.rule i{font:700 12px Consolas,monospace;color:var(--mid);font-style:normal;letter-spacing:.12em}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar{height:8px;background:var(--tint);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mid)}
+.score{font-size:56px;font-weight:750;letter-spacing:-.06em;line-height:1}
+/* admin */
+.login{max-width:420px;margin:56px auto;background:var(--panel);border:1.5px solid var(--deep);border-radius:18px;padding:28px;display:grid;gap:14px;box-shadow:4px 5px 0 var(--line)}
+label{display:grid;gap:5px;font-weight:600}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;width:100%;min-width:0}
+textarea{min-height:120px;resize:vertical}
+.err{color:var(--warn);font-weight:650}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.5vw,26px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--tint)}
+.row:first-child{border-top:0}
+.row .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.row button{min-height:38px;padding:4px 12px;font-size:14px}
+.badge{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--tint);margin-right:6px}
+.badge.pub{background:#d5f0df;color:#1d6b40}.badge.draft{background:#ffe9d2;color:#8a4310}
+form.ed{display:grid;gap:14px;max-width:720px}
+.opt{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--wash)}
+.opt input[type=radio]{width:22px;height:22px;margin-top:10px}
+.opt textarea{min-height:52px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 20px;border-radius:12px;z-index:9;max-width:92vw}
+.swatch{display:flex;gap:10px;flex-wrap:wrap}.swatch button{padding:10px 16px}
+.sim{border:2px dashed var(--mid);background:var(--wash);border-radius:12px;padding:14px 18px;display:grid;gap:6px;margin-top:12px}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--sub);font-size:14px}
+@media(max-width:720px){.poli-hero{grid-template-columns:1fr}.poli-hero .logo{width:150px;height:150px}.say{grid-template-columns:44px minmax(0,1fr);gap:14px}.say .logo{width:44px;height:44px}.slide{grid-template-columns:1fr;padding-bottom:14px}.slide .art{display:none}.slide,.slide.on{min-height:340px}.carousel{min-height:340px}.tip{grid-template-columns:1fr}.row{grid-template-columns:1fr}.row .acts{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Saltar al contenido</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#inicio"><span class="logo"><img src="assets/poli-avatar.png" alt=""></span><span><b>Plastitec Segura</b><small>Ciberseguridad para el equipo</small></span></a>
+ <nav id="nav" aria-label="Principal"></nav>
+</div></header>
+<div class="wrap"><main id="app" tabindex="-1"></main>
+<footer>Plastitec S.A. · Portal de ciberseguridad · Versión de demostración: los datos se guardan solo en este navegador.</footer></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+(()=>{
+'use strict';
+const KEY='plastitec-segura-v3',CATS=['Actualidad','Campaña','Alerta','Guía','Consejo'];
+const PAL={clinic:'Azul clínico',plant:'Verde de planta',amber:'Grafito y ámbar'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'short',year:'numeric'})}catch{return d}};
+const today=()=>new Date().toISOString().slice(0,10);
+/* ---------- data ---------- */
+const TOPICS=[
+{k:'Phishing',guide:5,intro:'Aprende a reconocer correos, mensajes y enlaces falsos antes de hacer clic.',lesson:['Revisa la dirección completa del remitente, no solo el nombre.','Pasa el cursor por el enlace (sin hacer clic) y lee a dónde lleva.','Urgencia + enlace + petición de datos es la combinación típica del engaño.','Ante la duda, verifica por otro canal y reporta a TI.']},
+{k:'Ingeniería social',guide:7,intro:'Los atacantes manipulan a las personas. Practica cómo responder con amabilidad y firmeza.',lesson:['Verifica la identidad de quien pide algo por un canal independiente.','La presión y el secreto son señales de alerta, no de importancia.','Nadie legítimo necesita tu contraseña ni tu tarjeta de acceso.','Decir «déjame confirmarlo» es profesional, no descortés.']},
+{k:'Contraseñas y accesos',guide:9,intro:'Contraseñas largas, únicas y protegidas por un segundo paso.',lesson:['Una frase larga vale más que una palabra con un número.','Una contraseña distinta para cada cuenta, guardada en el gestor autorizado.','Nunca compartas tu usuario, tu contraseña ni los códigos de verificación.','Si te llega una aprobación que no iniciaste, recházala y avisa a TI.']},
+{k:'Fraudes y pagos',guide:8,intro:'Los pagos y los cambios de datos bancarios son el objetivo favorito del fraude empresarial.',lesson:['Todo cambio de cuenta se confirma por el contacto que ya estaba registrado.','La urgencia no justifica saltarse el proceso de aprobación.','Una voz o un video también se puede falsificar: verifica por otro canal.','Desconfía de ofertas, reembolsos y premios que no esperabas.']},
+{k:'Dispositivos y datos',guide:12,intro:'Memorias, redes, programas y archivos: cómo cuidarlos dentro y fuera de la oficina.',lesson:['No conectes dispositivos desconocidos ni instales programas por tu cuenta.','Fuera de la oficina usa la VPN o los datos del celular, no redes abiertas.','Los archivos de trabajo se guardan y se comparten solo por medios autorizados.','Actualiza cuando TI lo indique: cada parche cierra fallas conocidas.']},
+{k:'Planta y puestos de trabajo',guide:19,intro:'La seguridad también se juega en la planta, la impresora y el relevo de turno.',lesson:['Bloquea la pantalla cada vez que te alejas (Windows + L).','Cada persona entra con su propio usuario, también en equipos compartidos.','Los equipos de producción no se conectan a memorias ni a dispositivos sin autorización.','El acceso remoto de proveedores se aprueba y se supervisa.']},
+{k:'Qué hacer ante un incidente',guide:15,intro:'Reaccionar a tiempo reduce el daño. Aquí se ensaya qué hacer y a quién avisar.',lesson:['Detente, no sigas escribiendo datos y avisa a TI de inmediato.','Si sospechas ransomware: desconecta de la red, no apagues y no pagues.','Reportar rápido es la mejor decisión; nadie será juzgado por avisar.','Ayuda a tus compañeros a reportar en vez de reprocharles.']}
+];
+const EXTRA={
+'Phishing':{why:'Casi todo ataque empieza con un mensaje que parece normal. En Plastitec llegan a diario correos de proveedores, clientes y transportadoras, justo lo que imitan los delincuentes. Tú no tienes que ser experto: basta con frenar un segundo.',impacts:['Un clic puede dar a un extraño acceso a tu correo y al de tus compañeros.','Si se instala un programa malicioso, pueden detenerse los sistemas de gestión y los registros.','Se pone en riesgo la confianza de quienes dependen de nuestra información.'],commits:['Antes de hacer clic en un enlace, miraré a dónde lleva.','Revisaré la dirección completa del remitente en los correos con adjuntos.','Reportaré a TI cualquier correo sospechoso en vez de ignorarlo.']},
+'Ingeniería social':{why:'Para un atacante es más fácil convencer a una persona que romper un sistema. Se aprovechan de algo muy bueno de nosotros: las ganas de ayudar y de ser amables. Aprender a decir «déjame confirmarlo» no es desconfiar: es cuidar al equipo.',impacts:['Entregar un acceso o un dato por amabilidad puede abrir la puerta a toda la planta.','Una persona sin autorización dentro de una zona restringida puede ver información de lotes y de clientes.','Quien confirma antes de ayudar protege a todos, incluso a quien pide el favor.'],commits:['Verificaré por otro canal a quien me pida algo inusual, aunque tenga prisa.','No prestaré mi usuario, mi contraseña ni mi tarjeta de acceso.','Si no reconozco a una persona en una zona restringida, avisaré a recepción o a su responsable.']},
+'Contraseñas y accesos':{why:'Tu contraseña es la llave de tu trabajo y lo que se haga con ella queda a tu nombre. Una sola clave repetida en muchos sitios puede abrir muchas puertas. Cuidarla es cuidarte.',impacts:['Con tu clave, alguien puede leer correos, modificar registros o aprobar cosas como si fueras tú.','Una clave débil o repetida se prueba en segundos con listas de claves ya filtradas.','Sin accesos individuales, nadie puede saber quién hizo un cambio en un registro importante.'],commits:['Usaré una frase larga y distinta para cada cuenta importante.','Activaré la verificación en dos pasos donde esté disponible.','No compartiré mi usuario ni los códigos que lleguen a mi celular.']},
+'Fraudes y pagos':{why:'Los pagos y los datos bancarios mueven dinero real, y una vez enviado casi nunca regresa. Los delincuentes estudian cómo trabajamos para parecer una solicitud normal. El proceso de aprobación está para protegernos justo en los días de más prisa.',impacts:['Una transferencia a una cuenta falsa puede ser una pérdida grande y muy difícil de recuperar.','El fraude también afecta a proveedores legítimos que no reciben su pago a tiempo.','Saltarse el proceso «por esta vez» es exactamente lo que busca el defraudador.'],commits:['Confirmaré todo cambio de cuenta de pago por el contacto que ya estaba registrado.','No me saltaré el proceso de aprobación, ni siquiera por urgencia.','Desconfiaré de pedidos secretos o de «favores» urgentes de dinero.']},
+'Dispositivos y datos':{why:'Cada memoria, programa y archivo es una puerta. Un descuido pequeño, como conectar una USB que encontraste, puede afectar a toda la red. La buena noticia: unos pocos hábitos cierran la mayoría de esas puertas.',impacts:['Un dispositivo infectado puede propagarse desde un computador hasta sistemas de la planta.','Un archivo enviado a una cuenta personal sale para siempre del control de la empresa.','Las copias de seguridad son lo que permite volver a trabajar tras un incidente.'],commits:['No conectaré dispositivos desconocidos y los entregaré a TI.','Usaré solo los medios y programas autorizados por la empresa.','Guardaré mi trabajo donde tenga copia de seguridad.']},
+'Planta y puestos de trabajo':{why:'En Plastitec, desde el compuesto hasta el ensamble en cuarto limpio, cada lote lleva su número y su trazabilidad, y la empresa está certificada en ISO 13485 para dispositivos médicos. Esa confianza también se cuida en lo digital: una mala decisión en un puesto puede detener una línea o dejar sin respaldo un registro importante.',impacts:['Un equipo de producción afectado puede detener la línea y retrasar entregas.','Si no sabemos quién hizo qué en un registro, se pierde la trazabilidad.','Hábitos simples, como bloquear la pantalla, evitan la mayoría de los incidentes de puesto.'],commits:['Bloquearé mi pantalla cada vez que me aleje del puesto.','Cerraré mi sesión al entregar el turno para que cada persona use su propio usuario.','No conectaré memorias personales a equipos de producción.']},
+'Qué hacer ante un incidente':{why:'Nadie está libre de equivocarse, y está bien. Lo que marca la diferencia es avisar a tiempo: un reporte en minutos puede evitar horas o días de daño. En Plastitec reportar no es una falta: es ayudar.',impacts:['Callar un error da ventaja a quien ataca, que actúa mientras nadie lo sabe.','Un aviso rápido permite aislar el problema antes de que llegue a otros equipos.','Una cultura donde reportar es seguro protege a todas las personas por igual.'],commits:['Avisaré a TI de inmediato si dudo o si hice clic donde no debía.','Si veo archivos cifrados o un mensaje de rescate, desconectaré el equipo y llamaré a TI.','Apoyaré a quien se equivoque a reportar, sin reproches.']}
+};
+TOPICS.forEach(t=>Object.assign(t,EXTRA[t.k]));
+function ACTS(){
+ const out=[];let id=200;
+ const T=(topic,title,scene,prompt,right,options)=>out.push({id:id++,kind:'taller',topic,title,scene,prompt,right,options,pub:true});
+ const P=(topic,title,scene,prompt,right,options)=>out.push({id:id++,kind:'prueba',topic,title,scene,prompt,right,options,pub:true});
+ /* ---- Phishing ---- */
+ T('Phishing','Mira antes de hacer clic','Recibes un correo titulado «Tu factura de diciembre» con un botón grande que dice «Ver factura».','¿Cómo compruebas a dónde lleva el botón sin abrirlo?',1,[['Hago clic rápido y, si la página se ve rara, la cierro.','Con un clic la página ya pudo cargar un programa malicioso. Comprueba antes, no después.'],['Paso el cursor por encima y leo la dirección real que aparece abajo.','Exacto. La dirección real puede ser distinta del texto del botón. Si no coincide con la empresa, no entres.'],['Confío si el texto del botón muestra el sitio de un proveedor conocido.','El texto del botón se puede escribir libremente y no prueba nada. Mira la dirección real.']]);
+ T('Phishing','El remitente que casi coincide','Te llega un correo de compras@plastltec.com (con una «l» en vez de la «i») que pide revisar una orden de compra.','¿Qué te alerta?',2,[['Que habla de una orden de compra.','Las órdenes de compra son normales. Lo sospechoso es de dónde viene.'],['Que el mensaje está bien redactado.','Hoy el phishing suele estar bien escrito. Un buen texto no lo hace legítimo.'],['Que el dominio cambia una letra respecto al oficial.','Eso es. Los delincuentes registran dominios casi idénticos. Compara siempre letra por letra y reporta.']]);
+ T('Phishing','El documento que pide habilitar contenido','Abres «Orden_de_compra.docm» y aparece un aviso amarillo: «Habilita el contenido para ver el documento».','¿Qué haces?',0,[['No habilito nada, confirmo con el remitente por otro canal y aviso a TI.','Correcto. Habilitar macros es la forma en que muchos documentos infectan el equipo.'],['Habilito el contenido, total el antivirus me protege.','Ningún antivirus es infalible. Habilitar macros de origen dudoso es un riesgo evitable.'],['Reenvío el archivo a un compañero para que lo abra él.','Pasas el riesgo a otra persona. Lo correcto es reportarlo a TI sin reenviarlo.']]);
+ P('Phishing','Un SMS de tu «banco»','Te llega un mensaje: «Movimiento sospechoso en tu cuenta. Ingresa aquí para evitar el bloqueo». Trae un enlace acortado.','¿Qué haces?',0,[['No toco el enlace y llamo al número oficial que figura en mi tarjeta.','Correcto. Un canal que ya conocías es la forma segura de comprobar si la alerta es real.'],['Entro rápido para ver si es cierto.','El enlace puede llevar a una página falsa que roba tus datos. Verifica por el canal oficial.'],['Respondo al SMS preguntando si es el banco.','Responder confirma que tu número está activo y puede dar más información al delincuente.']]);
+ P('Phishing','Soporte TI te pide la clave','Un correo de «Soporte TI» dice: «Para actualizar tu cuenta responde con tu usuario y contraseña».','¿Qué haces?',2,[['Respondo, porque dice que es para actualizar mi cuenta.','TI nunca necesita tu contraseña. Nadie legítimo la pide por correo.'],['Respondo solo con mi usuario.','Aun así das información útil al atacante. No respondas.'],['No respondo, no hago clic y reporto el correo a TI.','Correcto. Quien pide tu contraseña no es de TI.']]);
+ P('Phishing','Ganaste un televisor','Un mensaje en tu correo dice que ganaste un televisor y debes completar tus datos y los de tu tarjeta para el envío.','¿Qué señal es la más clara?',1,[['Que el premio es un televisor.','El objeto no es la señal. Lo es lo que te piden.'],['Que es un premio que no esperabas y te pide datos de tarjeta.','Exacto. Los premios inesperados que piden datos personales o bancarios son una trampa clásica.'],['Que viene con imágenes.','Las imágenes no prueban ni descartan nada.']]);
+ P('Phishing','«Tu buzón está lleno»','Un correo dice que tu buzón se desactivará hoy y trae un botón para «ampliar espacio» que pide tu usuario y contraseña. El remitente es soporte-ti@plastitec-mail.com.','¿Qué señal te indica con más claridad que es phishing?',2,[['Que habla del buzón de correo.','El tema por sí solo no demuestra nada. Fíjate en cómo llega y qué pide.'],['Que lo firma «Soporte TI».','Cualquiera puede firmar así. La firma no prueba quién envía el mensaje.'],['Que combina urgencia, un enlace que pide tu contraseña y un dominio que no es el oficial.','Exacto. No hagas clic y repórtalo a TI.']]);
+ P('Phishing','El enlace de un compañero','Un compañero te escribe por WhatsApp: «Mira esta foto tuya» y un enlace extraño. Es raro que escriba así.','¿Qué haces?',1,[['Abro el enlace: viene de alguien que conozco.','Su cuenta pudo haber sido robada. Un contacto conocido no garantiza que el mensaje sea suyo.'],['No lo abro y le pregunto por otro medio si realmente lo envió.','Correcto. Verificar por otro canal frena la cadena de engaño.'],['Lo reenvío al grupo para ver si alguien sabe qué es.','Propagas el riesgo. Mejor avisa a quien corresponda.']]);
+ /* ---- Ingeniería social ---- */
+ T('Ingeniería social','La llamada del falso técnico','Te llama alguien: «Soy de soporte técnico. Detectamos un virus en tu computador. Dame tu contraseña y lo limpio ahora mismo».','¿Qué haces?',1,[['Se la doy: dice que es urgente y suena seguro.','La seguridad en la voz no prueba identidad. TI nunca pide tu contraseña.'],['Cuelgo y llamo yo a TI por el canal interno que ya conocía.','Exacto. Tú inicias el contacto por un canal confiable, no el que te llama.'],['Le pido su nombre y se lo creo si me lo da.','Un nombre se puede inventar. Verifica de forma independiente.']]);
+ T('Ingeniería social','El visitante con prisa','Una persona con carné de proveedor te pide conectar su portátil a la red de la planta «solo un minuto, para imprimir una orden».','¿Qué haces?',2,[['Lo conecto: el carné parece válido.','Un carné no autoriza conectarse a la red. Su equipo podría traer malware.'],['Le doy la contraseña del Wi-Fi interno.','Entregarías acceso a la red de la empresa sin autorización.'],['Amablemente lo dirijo a recepción o a quien lo atiende para que le indiquen el procedimiento.','Correcto. Amabilidad sí, acceso sin autorización no.']]);
+ T('Ingeniería social','La encuesta amable','Te llaman de «una universidad» para una encuesta: qué antivirus usan, qué sistema de gestión, cuántos turnos tienen y a qué hora cambia el personal.','¿Cómo respondes?',0,[['No doy información interna, pregunto quién llama y lo remito al área responsable.','Correcto. Los atacantes reúnen datos pequeños para armar un engaño mayor.'],['Respondo lo básico: parecen inofensivas.','Cada dato suma: el sistema, los turnos y los horarios ayudan a planear un ataque creíble.'],['Doy solo los turnos, que no son secretos.','Los horarios de relevo son útiles para un intruso. No los compartas.']]);
+ P('Ingeniería social','Alguien entra detrás de ti','Abres con tu tarjeta la puerta de una zona restringida. Una persona con chaleco te dice: «Voy con el proveedor, se me quedó la tarjeta, ¿me dejas pasar?».','¿Qué haces?',0,[['Cortésmente le pido que se identifique en recepción o llamo al responsable para que lo reciba.','Correcto. Ser amable no es dejar pasar. Cada persona entra con su propia autorización.'],['Lo dejo pasar: parece de la empresa.','El chaleco no prueba nada. Es el «tailgating», una forma habitual de ingeniería social.'],['Le presto mi tarjeta un momento.','Tu tarjeta es personal. Prestarla te hace responsable de lo que ocurra.']]);
+ P('Ingeniería social','El «gerente» pide tarjetas de regalo','Por WhatsApp, un número desconocido que usa la foto de tu gerente dice: «Estoy en reunión, compra cuatro tarjetas de regalo hoy y envíame los códigos. Es confidencial».','¿Cómo respondes?',1,[['Las compro: es mi jefe y es urgente.','La foto se copia fácilmente. Urgencia y secreto son señales típicas del fraude.'],['No compro nada y confirmo con mi gerente llamando a su número registrado.','Exacto. Verificar por otro canal es lo correcto. Avisa también a TI del intento.'],['Le pido que me explique más por el mismo chat.','Seguirías hablando con el posible delincuente. Cambia de canal.']]);
+ P('Ingeniería social','El supuesto auditor','Llega una persona que dice ser auditor externo y pide ver registros de calidad «ahora mismo, antes de que lleguen los jefes».','¿Qué haces?',2,[['Le muestro los registros: no quiero retrasar la auditoría.','Sin autorización previa no se entrega información, aunque se presente como auditor.'],['Le dejo mi computador desbloqueado para que consulte.','Tu sesión queda a su disposición y todo quedará a tu nombre.'],['Le pido que espere y confirmo con mi jefe y con Calidad si hay una auditoría programada.','Correcto. Las auditorías reales se programan y la persona está acreditada.']]);
+ P('Ingeniería social','Un «reclutador» curioso','Un perfil desconocido de reclutamiento te escribe en redes y, entre preguntas sobre tu cargo, quiere saber qué sistemas y qué máquinas usan en la planta.','¿Qué haces?',1,[['Respondo con generalidades para no ser descortés.','Cada detalle sirve para armar un engaño creíble. Mejor no responder.'],['No doy información de la empresa y, si insiste, lo reporto a TI.','Correcto. Los datos internos no se comparten con desconocidos, aunque parezcan inofensivos.'],['Le paso el contacto de un compañero que sí sabe.','Trasladas el riesgo a otra persona. Reporta en vez de derivar.']]);
+ P('Ingeniería social','Alguien pide acceso «porque su jefe lo necesita»','Te llama una persona que dice ser de otra área: «Mi jefe necesita ya una carpeta compartida de Calidad. ¿Me das acceso? Es urgente y se enojará si no lo tiene».','¿Qué haces?',2,[['Le doy el acceso: no quiero que se enoje conmigo.','La presión social es una herramienta del engaño. Los accesos no se dan por llamada.'],['Le pido su nombre y se lo concedo si me lo da.','El nombre no demuestra su identidad ni su autorización.'],['Le indico que el acceso se solicita por el canal formal y que lo apruebe el responsable de la carpeta.','Correcto. Los accesos siguen un proceso de solicitud y aprobación.']]);
+ /* ---- Contraseñas y accesos ---- */
+ T('Contraseñas y accesos','Elige una contraseña','Debes crear una contraseña nueva para el sistema de la empresa.','¿Cuál es la mejor opción?',2,[['Plastitec2026!','Parece fuerte, pero incluye el nombre de la empresa y un patrón fácil de adivinar.'],['12345678','Es de las primeras que prueba un atacante.'],['mi-perro-corre-bajo-la-lluvia-azul','Exacto. Una frase larga y sin relación con tus datos es fácil de recordar y muy difícil de adivinar.']]);
+ T('Contraseñas y accesos','La notificación que tú no pediste','Tu celular te pide aprobar un inicio de sesión. No estabas intentando entrar a ninguna aplicación.','¿Qué haces?',0,[['Rechazo la solicitud y aviso a TI por el canal interno habitual.','Correcto. Alguien probablemente tiene tu contraseña. Cámbiala también.'],['La apruebo para cerrar la notificación y reviso luego.','Aprobarla puede darle acceso a un atacante. Nunca apruebes lo que no iniciaste.'],['La ignoro: si insiste, la apruebo.','Los atacantes insisten a propósito hasta que alguien cede. Recházala y avisa.']]);
+ T('Contraseñas y accesos','La misma clave en todo','Te enteras de que una tienda online donde usas la misma contraseña que en el trabajo sufrió una filtración de datos.','¿Qué haces primero?',1,[['Nada: es una tienda, no el trabajo.','Los atacantes prueban las claves filtradas en otros servicios, incluido el correo del trabajo.'],['Cambio esa contraseña en todas las cuentas donde la usé, empezando por el correo y el trabajo, y uso claves distintas.','Exacto. Una clave única por cuenta evita que una filtración arrastre a las demás.'],['Cambio solo la de la tienda.','Las otras cuentas siguen expuestas con la misma clave.']]);
+ P('Contraseñas y accesos','Un compañero olvidó su clave','Un compañero del turno te pide: «Préstame tu usuario un rato, olvidé mi clave y tengo que registrar un lote».','¿Qué haces?',1,[['Se lo presto: es solo un momento.','Todo lo que haga quedará a tu nombre. Cada persona usa su propio acceso.'],['No se lo presto y le sugiero pedir a TI el restablecimiento de su clave.','Correcto. Así se mantiene la trazabilidad de quién hizo qué.'],['Le doy mi clave por mensaje para que entre solo.','Es peor: queda tu clave escrita y compartida. Nunca la compartas.']]);
+ P('Contraseñas y accesos','Dónde guardar las claves','Tienes más de veinte cuentas con contraseñas distintas y largas.','¿Cuál es la mejor forma de guardarlas?',2,[['En un papel pegado al monitor.','Cualquiera que pase puede verlas o fotografiarlas.'],['En un archivo de texto llamado «claves» en el escritorio.','Si alguien accede al equipo, tiene todas tus claves.'],['En el gestor de contraseñas autorizado por la empresa.','Correcto. Un gestor las guarda cifradas y genera claves fuertes.']]);
+ P('Contraseñas y accesos','El código que no pediste','Te llega por SMS un código de verificación que no solicitaste, y luego te llaman: «Disculpa, me equivoqué de número, ¿me lo puedes leer?».','¿Qué haces?',0,[['No lo comparto con nadie y cambio mi contraseña, porque alguien intenta entrar a mi cuenta.','Correcto. Los códigos son personales y nunca se comparten.'],['Se lo leo: no tiene nada de malo.','Con ese código pueden entrar a tu cuenta. Nunca lo compartas.'],['Se lo leo si me da su nombre.','El nombre no verifica nada. El código no se da a nadie.']]);
+ P('Contraseñas y accesos','¿Cuál es más fuerte?','Debes elegir entre cuatro contraseñas para una cuenta importante.','¿Cuál es la más segura?',3,[['Plastitec#1','Corta y con el nombre de la empresa: fácil de adivinar.'],['Luis1985!','Contiene datos personales y es corta.'],['Qwerty123!','Es de las contraseñas más comunes.'],['cafe-montaña-ladrillo-reloj-nube','Correcto. Larga, aleatoria y sin relación contigo. La longitud es lo que más pesa.']]);
+ P('Contraseñas y accesos','¿Para qué sirve el segundo paso?','Un compañero dice: «Tengo una contraseña larguísima, no necesito la verificación en dos pasos, es una molestia».','¿Qué le respondes?',1,[['Tiene razón: una contraseña larga es suficiente.','Aunque sea larga, puede robarse por phishing o filtrarse. El segundo paso es la red de seguridad.'],['Que, si le roban la contraseña, sin el segundo paso el atacante no podrá entrar.','Correcto. La verificación en dos pasos protege incluso cuando la contraseña ya fue robada.'],['Que solo la necesitan los jefes.','Todas las personas son objetivo, no solo los cargos altos.']]);
+ /* ---- Fraudes y pagos ---- */
+ T('Fraudes y pagos','El cambio de cuenta','Un proveedor habitual te escribe: «Cambiamos de banco. Desde hoy, paga a esta nueva cuenta». El correo tiene su logotipo y un teléfono nuevo para dudas.','¿Cómo verificas la solicitud?',1,[['Llamo al teléfono nuevo que figura en el mensaje.','Ese teléfono viene del mensaje que quieres verificar. Usa un contacto que ya tuvieras registrado.'],['Confirmo por el contacto ya registrado antes de modificar cualquier dato de pago.','Exacto. Un canal independiente comprueba quién pide el cambio. Sigue luego el proceso interno de aprobación.'],['Hago el cambio y pago una cuenta pequeña como prueba.','Aun así podrías enviar dinero a un delincuente. Verifica antes de pagar.']]);
+ T('Fraudes y pagos','El pedido secreto del gerente','Recibes un correo del «gerente»: «Necesito una transferencia urgente, es confidencial, no lo comentes con nadie». Parece su estilo.','¿Qué haces?',2,[['Hago la transferencia: es el gerente.','La dirección puede estar suplantada. Es el fraude clásico del «CEO».'],['Respondo al mismo correo pidiendo confirmar.','El delincuente respondería convencido. Cambia de canal.'],['Verifico llamando a su número registrado y sigo el proceso de aprobación, sin excepciones por urgencia.','Correcto. Ni la urgencia ni la confidencialidad eliminan la aprobación.']]);
+ T('Fraudes y pagos','La factura que no esperabas','Llega una factura con adjunto .zip de un proveedor con el que hace meses no trabajas, con asunto «Factura vencida – último aviso».','¿Qué haces?',0,[['No abro el adjunto, confirmo con Compras o con el proveedor y reporto a TI.','Correcto. Presión + adjunto comprimido + remitente poco habitual: tres señales de alerta.'],['Abro el .zip con cuidado.','Abrirlo puede ser suficiente para infectar el equipo.'],['Pago la factura para evitar mora.','Podrías pagar un fraude. Verifica siempre antes de pagar.']]);
+ P('Fraudes y pagos','Un proveedor te pide cambiar la cuenta de pago','El correo conserva el logotipo habitual y pide pagar hoy. Incluye un nuevo teléfono para resolver dudas.','¿Cómo verificas la solicitud?',1,[['Llamo al teléfono nuevo que figura en el mensaje.','Ese teléfono procede del mensaje que quieres verificar.'],['Confirmo por el contacto registrado antes de modificar el pago.','Exacto: un canal independiente ayuda a comprobar quién solicita el cambio.'],['Pago y verifico después.','Un pago a una cuenta falsa casi nunca se recupera.']]);
+ P('Fraudes y pagos','Videollamada del directivo','En una videollamada breve, alguien que parece tu director te pide autorizar de inmediato un pago a un tercero. La imagen se corta un poco.','¿Qué haces?',2,[['Autorizo: lo estoy viendo y oyendo.','Hoy se pueden falsificar voz y video. Verlo no prueba nada.'],['Pido que me envíe la orden por correo y la autorizo ahí.','El correo también puede ser falso. Verifica por otro canal.'],['Digo que lo confirmaré, cuelgo y lo llamo a su número registrado; el pago sigue el proceso formal.','Correcto. Verificar por otro canal es la defensa contra los deepfakes.']]);
+ P('Fraudes y pagos','Proveedor nuevo con un precio increíble','Un proveedor desconocido insiste en venderte materia prima a un precio muy inferior al del mercado y pide un anticipo de inmediato.','¿Qué haces?',1,[['Pago el anticipo para asegurar el precio.','Un precio demasiado bueno y un anticipo urgente son señales de estafa.'],['No pago, y lo canalizo por el proceso de homologación de proveedores.','Correcto. Los proveedores nuevos se validan antes de cualquier pago.'],['Pago la mitad para reducir el riesgo.','Perderías igualmente ese dinero. Primero se valida el proveedor.']]);
+ P('Fraudes y pagos','Un reembolso inesperado','Te llega un correo que dice que te devolverán un dinero y pide tu cuenta y tu clave bancaria para «procesar el reembolso».','¿Qué señal es decisiva?',0,[['Que pide tu clave bancaria: ninguna entidad legítima lo hace.','Correcto. Las entidades reales nunca piden tu clave.'],['Que habla de dinero.','El tema no define el engaño.'],['Que llega en horario de oficina.','La hora no prueba nada.']]);
+ P('Fraudes y pagos','Pago urgente fuera de horario','Son las 6:50 p. m. Te piden por correo un pago «que no puede esperar a mañana» a un beneficiario nuevo.','¿Qué haces?',2,[['Lo hago: la urgencia lo justifica.','La urgencia es justo lo que usan los defraudadores.'],['Lo hago si el monto es bajo.','Un monto bajo repetido muchas veces también es fraude.'],['Lo dejo para el proceso normal de verificación y aprobación.','Correcto. Un pago legítimo sobrevive a una verificación.']]);
+ /* ---- Dispositivos y datos ---- */
+ T('Dispositivos y datos','La memoria encontrada','Encuentras una memoria USB con la etiqueta «Nóminas 2026» junto a la entrada.','¿Qué haces?',1,[['La conecto a mi computador para ver de quién es.','Es una técnica común (baiting) para infectar equipos. Nunca conectes dispositivos desconocidos.'],['No la conecto y la entrego a TI.','Bien hecho. TI puede revisarla en un entorno seguro.'],['La conecto a un computador viejo, que no importa.','Aun así podría propagarse a la red. Entrégala a TI.']]);
+ T('Dispositivos y datos','El Wi-Fi del café','Trabajas fuera de la oficina y solo hay Wi-Fi abierto llamado «Cafe_Gratis».','¿Qué haces?',2,[['Me conecto y trabajo con normalidad.','En una red abierta otras personas podrían espiar tu tráfico o suplantar la red.'],['Me conecto, pero no abro correos.','El riesgo está en la conexión, no solo en el correo.'],['Uso la VPN de la empresa o los datos de mi celular.','Correcto. Una conexión protegida evita que otros vean tu información.']]);
+ T('Dispositivos y datos','El archivo en tu correo personal','Quieres terminar un informe en casa y piensas reenviártelo a tu correo personal.','¿Qué haces?',0,[['No lo reenvío y uso los medios autorizados o pido autorización a mi jefe y a TI.','Correcto. La información de la empresa debe permanecer en canales autorizados.'],['Lo envío: es solo uno y es para trabajar.','Fuera de la empresa se pierde el control del archivo.'],['Lo subo a un servicio gratuito de archivos.','Los servicios no autorizados no cumplen las políticas de la empresa.']]);
+ P('Dispositivos y datos','Una memoria USB en el parqueadero','Encuentras una memoria USB sin etiqueta junto a tu carro.','¿Qué haces?',1,[['La conecto para ver quién es su dueño.','Es justo lo que el atacante espera. No lo hagas.'],['No la conecto y la entrego a TI.','Correcto.'],['La conecto en mi computador personal.','También puede infectarlo y luego llegar a la empresa.']]);
+ P('Dispositivos y datos','Aviso de actualización pendiente','Llevas tres semanas ignorando el mensaje «Reiniciar para actualizar».','¿Qué debes hacer?',0,[['Reiniciar en un momento oportuno: las actualizaciones cierran fallas conocidas.','Correcto. Posponer demasiado deja abiertas puertas que los atacantes ya conocen.'],['Seguir ignorándolo: funciona bien.','Que funcione no significa que sea seguro.'],['Desactivar las actualizaciones.','Sería dejar el equipo sin protección.']]);
+ P('Dispositivos y datos','Un programa «gratis» de internet','Necesitas un editor de PDF y encuentras una versión «completa gratis» en un sitio desconocido.','¿Qué haces?',2,[['La descargo: es gratis y rápida.','Las versiones «crackeadas» suelen traer malware.'],['La descargo y la analizo con el antivirus.','Aun así puede traer amenazas no detectadas.'],['Pido a TI el programa autorizado.','Correcto. El software se instala solo desde fuentes autorizadas.']]);
+ P('Dispositivos y datos','El informe solo en tu escritorio','Trabajaste una semana en un informe que solo está en el escritorio de tu computador. Hoy el equipo no enciende.','¿Qué habría evitado el problema?',1,[['Nada: es mala suerte.','Se puede prevenir con buenas prácticas.'],['Guardar el trabajo en el servidor o nube autorizada, con copias de seguridad.','Correcto. La regla 3-2-1 protege tu trabajo.'],['Imprimir el informe cada día.','Es incómodo y no protege los datos digitales.']]);
+ P('Dispositivos y datos','Cargar el celular en el computador','Tu celular se queda sin batería y piensas cargarlo en el puerto USB del computador de trabajo.','¿Qué haces?',0,[['Uso un cargador de pared y evito conectar dispositivos personales al computador.','Correcto. Los puertos USB pueden transferir datos y programas.'],['Lo cargo en el computador: es solo energía.','El puerto también permite intercambio de datos.'],['Lo cargo en el computador de planta.','Es todavía más delicado: no conectes dispositivos a equipos de producción.']]);
+ /* ---- Planta y puestos ---- */
+ T('Planta y puestos de trabajo','Relevo de turno','Termina tu turno y la siguiente persona necesita consultar los registros desde la misma estación.','¿Cómo entregas el puesto?',1,[['Dejo mi sesión abierta para que continúe sin esperar.','Las siguientes acciones quedarían asociadas a tu cuenta.'],['Guardo el trabajo y cierro mi sesión para que ingrese con la suya.','Correcto. Mantienes la trazabilidad de quién consultó o modificó la información.'],['Le dejo mi contraseña anotada.','Es compartir tu clave. Nunca lo hagas.']]);
+ T('Planta y puestos de trabajo','El proveedor y el acceso remoto','Un proveedor de una máquina te pide acceso remoto «para revisar una falla» y te envía un programa para instalar.','¿Qué haces?',2,[['Lo instalo para resolver rápido la falla.','Instalar un programa remoto sin autorización abre una puerta a la red.'],['Le doy mi usuario para que entre.','Tu cuenta no se comparte con terceros.'],['Lo canalizo a TI y a Mantenimiento para que autoricen un acceso temporal y supervisado.','Correcto. El acceso remoto de terceros se aprueba y se supervisa.']]);
+ T('Planta y puestos de trabajo','La etiqueta corregida a última hora','Al cierre del turno recibes: «Hay un cambio en la etiqueta del lote. Usa el archivo adjunto para imprimir la nueva versión». El cambio no figura en el registro habitual.','¿Qué dato te indica que hace falta verificar el cambio?',1,[['Que el asunto incluye el número del lote.','El número no demuestra que el cambio sea válido.'],['Que no hay una versión aprobada en el registro habitual.','Esa es la pista. Consulta la versión autorizada y confirma con Calidad por el canal habitual.'],['Que el mensaje llegó al final del turno.','La hora explica la urgencia, no la valida.']]);
+ P('Planta y puestos de trabajo','Pantalla desbloqueada','Vas a la bodega por dos minutos y dejas el computador con los registros abiertos.','¿Qué debiste hacer?',0,[['Bloquear la pantalla (Windows + L) antes de alejarme.','Correcto. Dos minutos son suficientes para que alguien vea o modifique información.'],['Nada: son solo dos minutos.','En dos minutos alguien puede copiar o alterar datos.'],['Bajar el brillo de la pantalla.','No impide el acceso.']]);
+ P('Planta y puestos de trabajo','Documentos olvidados en la impresora','Imprimiste un reporte con datos de lotes y clientes y lo dejaste en la bandeja compartida.','¿Qué debes hacer?',2,[['Dejarlo hasta que alguien lo recoja.','Cualquiera puede leerlo o llevárselo.'],['Pedirle a un compañero que lo recoja cuando pueda.','Sigue expuesto. Hazlo tú de inmediato.'],['Recogerlo de inmediato y, si ya no se necesita, destruirlo de forma segura.','Correcto. La información impresa también se protege.']]);
+ P('Planta y puestos de trabajo','Programa en un USB personal','Un operario quiere cargar un programa en una máquina de producción desde su memoria USB personal «porque es más rápido».','¿Qué debe hacer?',1,[['Cargarlo: ya lo usó antes en casa.','Su memoria puede tener malware y detener la producción.'],['No conectarla y solicitar a TI o Mantenimiento la carga autorizada.','Correcto. Los equipos de producción solo reciben medios autorizados.'],['Cargarlo en su portátil y de ahí a la máquina.','Es una ruta aún más riesgosa.']]);
+ P('Planta y puestos de trabajo','Foto de la pantalla de producción','Quieres enviar por WhatsApp una foto de la pantalla de producción a un contacto externo para pedir ayuda con una falla.','¿Qué haces?',2,[['La envío: es solo una foto.','Puede mostrar datos de lotes, clientes o configuraciones.'],['La envío, pero sin la cara de nadie.','El problema es la información de la pantalla.'],['No la envío y uso los canales de soporte autorizados.','Correcto. La información interna sale solo por los canales autorizados.']]);
+ P('Planta y puestos de trabajo','Un usuario compartido en la máquina','En un puesto todos los turnos usan el mismo usuario y contraseña, que están anotados junto al equipo.','¿Qué debería hacerse?',0,[['Pedir a TI usuarios individuales y retirar la contraseña anotada.','Correcto. Cada persona con su acceso permite saber quién hizo qué.'],['Dejarlo así: es práctico.','Sin trazabilidad no se puede investigar un error o un incidente.'],['Cambiar la contraseña cada mes y seguir compartiéndola.','Compartir la clave sigue siendo el problema.']]);
+ /* ---- Incidentes ---- */
+ T('Qué hacer ante un incidente','Hiciste clic y no pasó nada','Abriste un adjunto de un correo dudoso. No ocurrió nada visible y quieres olvidarlo.','¿Qué haces?',2,[['Nada: si no pasó nada, no hay problema.','Muchos programas maliciosos actúan sin que se note.'],['Espero a ver si ocurre algo raro en los próximos días.','Se pierde tiempo valioso para contener un posible daño.'],['Aviso de todos modos a TI con la hora y el asunto del correo.','Correcto. Un reporte a tiempo permite revisar el equipo y proteger a los demás.']]);
+ T('Qué hacer ante un incidente','Archivos que no abren','De pronto varios archivos no abren y aparece un mensaje que pide dinero para recuperarlos.','¿Qué haces?',1,[['Apago el computador a la fuerza y lo vuelvo a encender.','Apagar y encender puede perder información útil y no frena la propagación.'],['Desconecto el cable de red o el Wi-Fi, no apago ni borro nada y llamo a TI de inmediato.','Correcto. Aislar el equipo frena que el ataque se propague.'],['Intento pagar para recuperar mis archivos.','No se debe pagar ni negociar por cuenta propia.']]);
+ T('Qué hacer ante un incidente','Perdiste el portátil o el celular','Te das cuenta de que perdiste el celular que usas para el correo de la empresa.','¿Qué haces primero?',0,[['Aviso de inmediato a TI y a mi jefe para bloquearlo y cambiar mis claves.','Correcto. Cada hora cuenta para evitar que alguien acceda a tu información.'],['Espero uno o dos días por si aparece.','Ese tiempo basta para que alguien acceda a tu información.'],['Solo cambio la contraseña de mi correo personal.','Lo importante es la información de la empresa.']]);
+ P('Qué hacer ante un incidente','Tu clave en una página dudosa','Hiciste clic en un enlace extraño y escribiste tu usuario y contraseña. Ahora ves que la página no era la real.','¿Qué es lo mejor que puedes hacer?',1,[['No decir nada para evitar problemas.','Callar da tiempo al atacante. Reportar no se sanciona.'],['Avisar a TI de inmediato y cambiar mi contraseña desde un equipo seguro.','Exacto. Cada minuto cuenta. Activa también la verificación en dos pasos.'],['Cambiar la contraseña por otra parecida.','Un cambio mínimo se adivina fácilmente. Además hay que avisar.']]);
+ P('Qué hacer ante un incidente','Mensaje de rescate en pantalla','Aparece una pantalla roja: «Tus archivos fueron cifrados. Paga en 48 horas o los perderás».','¿Qué haces?',2,[['Pago rápido para no perder nada.','Pagar no garantiza recuperar los archivos y financia al delincuente.'],['Intento borrar el programa por mi cuenta.','Puedes destruir evidencia y no frenas la propagación.'],['Desconecto el equipo de la red, no lo apago y aviso de inmediato a TI.','Correcto. TI sabrá cómo contener y recuperar desde las copias.']]);
+ P('Qué hacer ante un incidente','¿Reportar o callar?','Te das cuenta de que respondiste a un correo sospechoso y te da vergüenza avisar.','¿Qué haces?',0,[['Aviso a TI cuanto antes: reportar es la mejor decisión.','Correcto. A quien avisa a tiempo se le agradece. Esconderlo agrava el daño.'],['Espero a ver qué pasa.','El tiempo juega a favor del atacante.'],['Se lo cuento solo a un compañero de confianza.','Un compañero no puede contener el incidente. Solo TI.']]);
+ P('Qué hacer ante un incidente','Un compañero cayó en phishing','Un compañero te cuenta, preocupado, que hizo clic en un enlace falso hace una hora y no ha dicho nada.','¿Qué haces?',1,[['Le digo que fue un descuido y que ya no hay remedio.','Eso no ayuda y puede aumentar el miedo a reportar.'],['Lo acompaño a avisar a TI ahora mismo y le recuerdo que reportar es lo correcto.','Correcto. Una cultura de apoyo hace que más personas reporten a tiempo.'],['No digo nada: no es mi asunto.','Ayudar a reportar protege a toda la empresa.']]);
+ P('Qué hacer ante un incidente','El mismo correo llega a todos','Varios compañeros reciben el mismo correo sospechoso con un adjunto.','¿Qué haces?',2,[['Lo reenvío al grupo para avisar.','Reenviarlo propaga el riesgo.'],['Lo borro y sigo con lo mío.','TI no podría detectar a quién más le llegó.'],['No lo abro, lo reporto a TI con la hora y el asunto, y aviso al equipo por el canal oficial.','Correcto. Un reporte colectivo ayuda a bloquear la campaña.']]);
+ return out;
+}
+const seed=()=>({palette:'clinic',nextId:1000,sugDone:[],sugShown:false,
+news:[
+{id:1,title:'Fichas técnicas sin sorpresas',cat:'Campaña',featured:true,pub:true,date:'2026-12-01',summary:'¿Llegó una nueva ficha de un proveedor? Comprueba el origen antes de llevar ese documento a planta.',body:`Riesgo · Suplantación de proveedores
+Llega a Compras o a Calidad un correo con la supuesta ficha técnica de un material plástico. El nombre del proveedor coincide, pero la dirección es distinta de la habitual.
+
+Control · Confirmar por otro canal
+No abras el adjunto. Usa el contacto del proveedor que ya tengas registrado para confirmar el envío, no el número incluido en el mensaje.
+
+Reporte · Avisar a TI
+Si el origen sigue siendo dudoso, usa el canal interno de TI. Indica la hora y el asunto; no reenvíes el archivo ni compartas contraseñas.`},
+{id:2,title:'Una etiqueta corregida a última hora',cat:'Campaña',featured:false,pub:true,date:'2026-11-28',summary:'Un mensaje pide imprimir una nueva etiqueta de lote. Antes de usarla, verifica que esa versión esté aprobada.',body:`La trazabilidad de un lote depende de que cada etiqueta sea la aprobada. Si recibes un cambio que no figura en el registro habitual, no lo uses.
+
+Consulta la versión autorizada y confirma con Calidad por el canal de siempre. Después, practica este caso en el taller guiado con Poli.`},
+{id:4,title:'¿Qué es el phishing?',cat:'Guía',featured:false,pub:true,date:'2026-11-30',summary:'El engaño más común: un mensaje falso que te empuja a hacer clic, abrir un archivo o dar una clave.',body:`El phishing es un mensaje que parece venir de alguien confiable (un banco, un proveedor, un jefe, TI) pero lo envía un delincuente. Su objetivo es que hagas algo: abrir un adjunto, entrar a una página falsa, escribir tu contraseña o hacer un pago.
+
+Por qué funciona
+No ataca a la tecnología, ataca a la prisa y a la confianza. Un mensaje bien hecho se ve idéntico al real.
+
+Qué buscan
+· Tus credenciales (usuario y contraseña) para entrar a los sistemas de la empresa.
+· Que instales un programa malicioso (por ejemplo, ransomware).
+· Que hagas un pago o cambies una cuenta bancaria.
+
+Qué hacer
+1. Frena: ningún mensaje legítimo se pierde por esperar cinco minutos.
+2. Verifica por un canal que ya conocías.
+3. Si dudas, reporta a TI.
+
+Variantes que debes conocer: spear phishing (dirigido a ti por tu cargo), smishing (por SMS o WhatsApp), vishing (por llamada) y pharming (páginas falsas que imitan a las reales).`},
+{id:5,title:'Siete señales de un correo sospechoso',cat:'Guía',featured:true,pub:true,date:'2026-11-29',summary:'Remitente, urgencia, enlaces, adjuntos: una lista rápida para revisar antes de hacer clic.',body:`1. Remitente raro. Mira la dirección completa, no solo el nombre. Cambios de una letra (plastitec vs plastltec) son comunes.
+2. Urgencia o amenaza. «Hoy mismo», «su cuenta será bloqueada», «último aviso».
+3. Petición inusual. Cambiar una cuenta de pago, enviar claves, comprar tarjetas de regalo.
+4. Enlaces que no coinciden. Pasa el cursor por encima (sin hacer clic): la dirección real aparece abajo.
+5. Adjuntos inesperados. Sobre todo .zip, .exe, .html o documentos que piden «habilitar contenido» o «habilitar macros».
+6. Saludo genérico o errores. «Estimado cliente», textos traducidos de forma extraña.
+7. Demasiado bueno o demasiado grave. Premios, reembolsos, multas, alertas de seguridad.
+
+Regla de oro: si no lo esperabas y te pide actuar rápido, verifica por otro canal antes de hacer nada.
+
+Y si ya hiciste clic: no escribas nada más, desconecta el equipo de la red si puedes y avisa a TI de inmediato. Reportar rápido ahorra daños.`},
+{id:6,title:'Smishing y vishing: el engaño por SMS, WhatsApp y llamada',cat:'Guía',featured:false,pub:true,date:'2026-11-27',summary:'Los delincuentes también escriben y llaman. Cómo reconocerlos y qué responder.',body:`Smishing: mensajes de texto o WhatsApp con enlaces. Ejemplos: «tu paquete no pudo entregarse», «movimiento sospechoso en tu cuenta», «tu jefe necesita un favor urgente».
+
+Vishing: llamadas de alguien que dice ser del banco, de TI o de un directivo, y te pide claves o códigos.
+
+Cómo protegerte
+· Nunca compartas códigos de verificación (los que llegan por SMS o aplicación): nadie legítimo te los pide.
+· No hagas clic en enlaces de mensajes inesperados; entra escribiendo la dirección tú mismo.
+· Si te llaman «de TI» o «del banco», cuelga y devuelve la llamada al número oficial.
+· Un jefe que pide tarjetas de regalo o transferencias por WhatsApp casi siempre es un fraude: confirma por otro canal.`},
+{id:7,title:'Ingeniería social: el engaño que ataca a las personas',cat:'Guía',featured:true,pub:true,date:'2026-11-26',summary:'No necesitan romper un sistema si logran que alguien les abra la puerta. Estas son sus técnicas.',body:`La ingeniería social es manipular a las personas para obtener acceso, información o dinero. Es la base de la mayoría de los ataques, porque es más fácil engañar a alguien que vulnerar un sistema.
+
+Los gatillos que usan
+· Autoridad: «habla el gerente / TI / la auditoría».
+· Urgencia: «hay que hacerlo ya».
+· Confianza: conocen tu nombre, tu cargo, tu jefe (lo sacan de redes sociales).
+· Ayuda: «necesito un favor rápido».
+· Miedo o premio: «tu cuenta se cierra» o «ganaste».
+
+Formas frecuentes
+· Pretexting: inventan una historia creíble (un auditor, un técnico del proveedor).
+· Tailgating: entran detrás de ti a una zona con control de acceso.
+· Baiting: dejan una memoria USB «perdida» para que la conectes.
+· Shoulder surfing: miran tu pantalla o teclado.
+
+Cómo defenderte
+1. Verifica la identidad por un canal independiente.
+2. No cedas por presión: decir «déjame confirmarlo» es profesional, no descortés.
+3. No abras la puerta ni prestes tu tarjeta de acceso.
+4. Reporta intentos, aunque no hayan funcionado: ayudan a proteger a otros.`},
+{id:8,title:'El fraude del cambio de cuenta de pago',cat:'Alerta',featured:false,pub:true,date:'2026-11-25',summary:'Un «proveedor» o un «gerente» pide pagar a una cuenta nueva. Es uno de los fraudes más costosos para las empresas.',body:`También se conoce como compromiso de correo empresarial (BEC) o «fraude del CEO».
+
+Cómo ocurre
+Un delincuente suplanta a un proveedor o a un directivo (a veces desde una cuenta real que logró vulnerar) y pide cambiar los datos bancarios o hacer un pago urgente y confidencial.
+
+Señales
+· Cambio de cuenta o de beneficiario por correo.
+· Presión: «hoy mismo», «no lo comentes con nadie».
+· Un teléfono o dirección nueva «para dudas».
+
+Control que sí funciona
+· Todo cambio de datos de pago se confirma llamando al contacto que ya estaba registrado, nunca al número del mensaje.
+· Los pagos siguen el proceso interno de aprobación, sin excepciones por urgencia.
+· Aplica doble aprobación para montos altos.`},
+{id:9,title:'Contraseñas fuertes: cómo crearlas y guardarlas',cat:'Consejo',featured:false,pub:true,date:'2026-11-24',summary:'Larga, única y guardada en un gestor autorizado. Esa es la fórmula.',body:`Lo que importa es la longitud y que no se repita.
+
+Buenas prácticas
+· Usa frases largas (cuatro o más palabras sin relación) en vez de una palabra con un número.
+· Una contraseña distinta para cada cuenta: si se filtra una, las demás no caen.
+· Guárdalas en el gestor de contraseñas autorizado por la empresa; no en un papel pegado al monitor ni en un archivo de texto.
+· No uses datos que otros pueden adivinar: nombre de tu hijo, fecha de nacimiento, «Plastitec2026».
+· Cámbiala de inmediato si sospechas que alguien la conoce.
+· Nunca la compartas, ni siquiera con TI: TI no te la pedirá.`},
+{id:10,title:'Verificación en dos pasos: el candado extra',cat:'Consejo',featured:false,pub:true,date:'2026-11-23',summary:'Aunque roben tu contraseña, no pueden entrar sin el segundo paso. Actívala donde puedas.',body:`La verificación en dos pasos (2FA o MFA) pide algo más que tu contraseña: un código, una aprobación en el teléfono o una llave física.
+
+Por qué ayuda
+Muchos ataques empiezan robando una contraseña por phishing. Con el segundo paso, ese dato solo ya no sirve.
+
+Cómo usarla bien
+· Actívala en el correo, en las aplicaciones de la empresa y en tus cuentas personales importantes.
+· Prefiere una aplicación de autenticación o llave física antes que el SMS.
+· Si te llega una aprobación que tú no iniciaste: recházala y avisa a TI. Alguien tiene tu contraseña.
+· Nunca des el código a nadie, ni a quien diga ser de TI.`},
+{id:11,title:'Ransomware: qué es y cómo evitarlo',cat:'Guía',featured:true,pub:true,date:'2026-11-22',summary:'Un programa que bloquea los archivos de la empresa y pide dinero. Casi siempre empieza con un correo.',body:`El ransomware cifra los archivos y sistemas de una organización y exige un pago para devolverlos. Hoy muchos grupos además roban la información antes de cifrarla y amenazan con publicarla (doble extorsión).
+
+Qué le pasa a una empresa de manufactura
+Si se afectan los sistemas de gestión, de calidad o de planta, se puede detener la producción y la trazabilidad, no solo el correo.
+
+Cómo suele entrar
+· Un correo con un adjunto o enlace malicioso.
+· Credenciales robadas.
+· Programas sin actualizar.
+
+Cómo prevenirlo
+1. No abras adjuntos ni enlaces inesperados.
+2. Mantén el equipo y los programas actualizados.
+3. Haz copias de seguridad que no estén conectadas a la red (regla 3-2-1).
+4. Si ves archivos que no abren o un mensaje de rescate: desconecta el cable de red o el Wi-Fi, no apagues ni borres nada, y llama a TI de inmediato.
+5. Nunca pagues ni negocies por tu cuenta.`},
+{id:12,title:'Memorias USB y dispositivos desconocidos',cat:'Consejo',featured:false,pub:true,date:'2026-11-21',summary:'Una memoria «encontrada» en el parqueadero puede ser una trampa. No la conectes.',body:`Los dispositivos externos pueden instalar programas maliciosos en segundos.
+
+· No conectes memorias USB encontradas, regaladas o de origen desconocido.
+· Si encuentras una, entrégala a TI; no intentes ver qué contiene.
+· Evita cargar el celular en los puertos USB de los computadores de trabajo, sobre todo en planta.
+· Para llevar archivos usa los medios y servicios autorizados por la empresa.
+· Los equipos de producción no se conectan a redes o dispositivos sin autorización de TI.`},
+{id:13,title:'Wi-Fi públicas y teletrabajo',cat:'Consejo',featured:false,pub:true,date:'2026-11-20',summary:'Fuera de la oficina, tu conexión y tu pantalla también hay que cuidarlas.',body:`· Evita redes Wi-Fi abiertas (cafés, aeropuertos, hoteles) para trabajar. Si debes usarlas, conéctate a la VPN de la empresa.
+· Desconfía de redes con nombres parecidos a los de un local («Cafe_Gratis», «Hotel_WiFi2»): pueden ser falsas.
+· En casa cambia la contraseña por defecto del router y usa una clave larga para el Wi-Fi.
+· Bloquea la pantalla cuando te alejes, también en la casa.
+· Trabaja solo en equipos autorizados y no mezcles archivos de la empresa con tus cuentas personales.
+· Cuida lo que se ve y se oye: en lugares públicos, mantén la pantalla fuera de la vista de otros.`},
+{id:14,title:'Al salir de tu puesto',cat:'Consejo',featured:false,pub:true,date:'2026-11-19',summary:'Tres gestos de diez segundos antes de levantarte.',body:`Antes de alejarte:
+
+□ Bloquea la pantalla, incluso si solo te ausentas un momento (Windows + L).
+□ Guarda los documentos que contengan información interna.
+□ Retira las impresiones de la bandeja compartida.
+□ No dejes contraseñas anotadas a la vista.
+□ Al final del turno, cierra tu sesión: la siguiente persona debe entrar con su propio usuario.`},
+{id:15,title:'Qué hacer si abriste un enlace dudoso',cat:'Guía',featured:false,pub:true,date:'2026-11-18',summary:'No ingreses más datos y avisa a TI cuanto antes.',body:`Si no estás seguro de un enlace o de un adjunto que abriste:
+
+1. Detente. No escribas contraseñas ni datos en la página.
+2. Desconecta el equipo de la red (cable o Wi-Fi) si notas algo extraño. No lo apagues.
+3. Avisa a TI por el canal interno habitual. Indica la hora, qué viste y si escribiste una contraseña.
+4. Si escribiste una contraseña, cámbiala desde otro equipo seguro cuanto antes.
+5. No reenvíes el correo ni el archivo sospechoso.
+
+Nadie será juzgado por reportar. Un aviso rápido evita un problema grande.`},
+{id:16,title:'Copias de seguridad: la regla 3-2-1',cat:'Guía',featured:false,pub:true,date:'2026-11-17',summary:'Tres copias, en dos tipos de medio, una fuera del lugar. Es lo que salva a una empresa tras un ataque.',body:`Una copia de seguridad que no se puede restaurar no sirve.
+
+Regla 3-2-1
+· 3 copias de la información importante.
+· 2 tipos distintos de almacenamiento (por ejemplo, servidor y disco externo o nube).
+· 1 copia fuera del sitio o desconectada de la red.
+
+Además
+· Prueba restaurar de vez en cuando.
+· No guardes información de trabajo solo en tu escritorio local.
+· Las copias desconectadas son la mejor defensa contra el ransomware.`},
+{id:17,title:'Actualizar a tiempo: el aviso que no conviene posponer',cat:'Consejo',featured:false,pub:true,date:'2026-11-16',summary:'Cada actualización cierra fallas que los atacantes ya conocen.',body:`Los atacantes aprovechan fallas conocidas en programas sin actualizar.
+
+· Acepta las actualizaciones del sistema y de las aplicaciones cuando TI te las indique.
+· No uses programas descargados de sitios no oficiales ni versiones «crackeadas»: suelen traer malware.
+· No instales software por tu cuenta en equipos de la empresa; pídelo a TI.
+· Reinicia el equipo cuando te lo pida: muchas actualizaciones no se aplican hasta entonces.`},
+{id:18,title:'Datos personales: lo que la ley te pide cuidar',cat:'Guía',featured:false,pub:true,date:'2026-11-15',summary:'Habeas data en la empresa: cómo tratar datos de clientes, proveedores y compañeros.',body:`En Colombia, el tratamiento de datos personales se rige por la Ley 1581 de 2012 y la vigila la Superintendencia de Industria y Comercio (SIC).
+
+Para tu trabajo diario
+· Accede solo a los datos que necesitas para tu labor.
+· No los envíes a correos o cuentas personales ni los subas a aplicaciones no autorizadas.
+· No dejes documentos con datos de personas a la vista.
+· Si un tercero pide información de un cliente, un proveedor o un compañero, verifica quién es y si está autorizado.
+· Si sospechas que se filtraron datos, avisa de inmediato a TI y a tu jefe.
+
+Consulta con el área responsable la política de tratamiento de datos de la empresa.`},
+{id:19,title:'Ciberseguridad en planta: equipos de producción',cat:'Guía',featured:false,pub:true,date:'2026-11-14',summary:'Los equipos que controlan la producción también se pueden atacar. Cuídalos igual que a los computadores.',body:`Las máquinas y controladores de planta ya están conectados a redes y a sistemas de gestión. Un ataque puede detener la producción.
+
+· No conectes memorias, celulares ni computadores personales a equipos de producción.
+· No cambies configuraciones ni instales programas sin autorización.
+· No compartas el usuario de la máquina entre turnos: cada persona entra con el suyo.
+· Reporta equipos que se comporten raro, mensajes inesperados en pantalla o personas ajenas manipulando máquinas.
+· El acceso remoto de proveedores solo se habilita con autorización y se supervisa.`},
+{id:20,title:'Voces y videos falsos: la inteligencia artificial al servicio del fraude',cat:'Alerta',featured:false,pub:true,date:'2026-11-13',summary:'Hoy es posible imitar una voz o un rostro. Un pedido urgente por llamada o video también se verifica.',body:`Con inteligencia artificial se puede clonar una voz o falsear un video con muy pocas muestras. Los delincuentes lo usan para hacerse pasar por directivos o familiares.
+
+Qué hacer
+· Ante una orden urgente de dinero o de datos, aunque suene o se vea como tu jefe: cuelga y vuelve a contactar por un número que ya tenías.
+· Acuerda con tu equipo una pregunta o palabra de verificación para casos urgentes.
+· Desconfía de la presión y del secreto: «no se lo digas a nadie».
+· Los pagos y cambios sensibles siguen siempre el proceso formal de aprobación.`},
+{id:21,title:'Qué compartir (y qué no) en redes sociales',cat:'Consejo',featured:false,pub:true,date:'2026-11-12',summary:'Lo que publicas ayuda a los atacantes a armar mensajes creíbles.',body:`Los delincuentes revisan redes sociales para preparar engaños personalizados.
+
+· No publiques fotos de tu carné, de tu puesto con pantallas visibles ni de documentos de la empresa.
+· Evita detalles de clientes, proveedores, proyectos o turnos.
+· Cuida lo que dices del cargo: «Jefe de compras en Plastitec» da pistas para suplantaciones.
+· Revisa la privacidad de tus perfiles.
+· Desconfía de solicitudes de contacto de perfiles desconocidos que dicen ser de la industria o de reclutamiento.`},
+{id:22,title:'Ransomware en Colombia: el correo malicioso sigue siendo la puerta',cat:'Actualidad',featured:true,pub:true,date:'2026-12-01',source:'Sophos · The State of Ransomware in Colombia 2026',url:'https://assets.sophos.com/X24WTUEQ/at/9hp6h6tf4vf9p4gpc4rkz28/sophos-state-of-ransomware-in-colombia-2026.pdf',summary:'Un informe de Sophos con organizaciones colombianas afectadas señala el correo malicioso como causa frecuente y recomienda filtrado de correo.',body:`Resumen de Plastitec Segura (no es un texto de la fuente).
+
+El informe «The State of Ransomware in Colombia 2026», de la empresa Sophos, se basa en una encuesta a organizaciones colombianas que sufrieron ransomware. Entre sus hallazgos, el correo malicioso aparece como una de las causas técnicas frecuentes del ataque.
+
+Entre sus recomendaciones: filtrado avanzado del correo y configuración de los protocolos de autenticación de correo SPF, DKIM y DMARC.
+
+Qué significa para nosotros
+Lo que hagas con un correo sospechoso importa. Verifica antes de hacer clic y reporta a TI.
+
+Lee el informe completo en la fuente indicada.`},
+{id:23,title:'Colombia en el mapa de los ciberataques: la manufactura, entre los sectores más afectados',cat:'Actualidad',featured:false,pub:true,date:'2026-12-01',source:'Noticias RCN · Colombia ocupa el segundo lugar en ciberataques en Latinoamérica',url:'https://www.noticiasrcn.com/economia/ciberataques-colombia-empresas-cifras-1058644',summary:'Una nota de prensa destaca que la manufactura figura entre los sectores más atacados y que el robo de contraseñas por phishing es una vía frecuente.',body:`Resumen de Plastitec Segura (no es un texto de la fuente).
+
+Noticias RCN reporta que Colombia figura entre los países de la región con más ciberataques, y que sectores como la manufactura, los servicios financieros y el comercio están entre los más atacados a nivel global.
+
+Según la nota, una vía frecuente es el robo de la contraseña de un empleado mediante un correo falso (phishing), además de la compra de credenciales en mercados ilegales.
+
+Qué significa para nosotros
+Nuestro sector está en la mira. La contraseña única, la verificación en dos pasos y la costumbre de verificar y reportar son nuestra primera línea de defensa.
+
+Consulta la nota completa en la fuente.`},
+{id:24,title:'ColCERT amplió su vigilancia en 2025',cat:'Actualidad',featured:false,pub:true,date:'2026-12-01',source:'MobileTime · Colombia reduce ciberataques',url:'https://mobiletime.la/noticias/07/04/2026/colombia-reduce-ciberataques/',summary:'El CSIRT nacional (ColCERT) reporta menos incidentes en 2025 y más entidades bajo vigilancia. Aun así, la prevención empieza en cada persona.',body:`Resumen de Plastitec Segura (no es un texto de la fuente).
+
+Según la información publicada por MobileTime, ColCERT (el equipo nacional de respuesta a incidentes) reportó en su balance de 2025 una reducción de los incidentes cibernéticos y amplió su vigilancia a muchas más entidades.
+
+Qué significa para nosotros
+Que las autoridades vigilen más no sustituye el cuidado diario. La mayoría de los ataques exitosos aún dependen de una acción humana: un clic, una contraseña, un pago. Por eso este portal existe.
+
+Consulta el detalle y las cifras en la fuente.`},
+{id:25,title:'Aviso INCIBE: correos con facturas falsas que descargan malware',cat:'Actualidad',featured:false,pub:true,date:'2026-12-01',source:'INCIBE · Aviso para empresas (enero de 2024)',url:'https://www.incibe.es/empresas/avisos/phishing-con-facturas-falsas-que-descargan-malware',summary:'El instituto de ciberseguridad de España alertó de una campaña con facturas falsas. La técnica sigue vigente.',body:`Resumen de Plastitec Segura (no es un texto de la fuente). El aviso original es de enero de 2024.
+
+INCIBE (Instituto Nacional de Ciberseguridad de España) alertó de una campaña de correos fraudulentos que suplantaban a una entidad para distribuir malware a través de supuestas facturas.
+
+Aunque el aviso es de otro país y de hace tiempo, la técnica es la misma que vemos hoy: un correo con una «factura» o «ficha» adjunta que no esperabas.
+
+Qué hacer
+Si recibes una factura inesperada, no abras el adjunto. Confirma con Compras o con el proveedor por un canal conocido y avisa a TI si algo no coincide.`},
+{id:26,title:'Aviso INCIBE: correos que intentan robar las credenciales del correo de la empresa',cat:'Actualidad',featured:false,pub:true,date:'2026-12-01',source:'INCIBE · Aviso para empresas',url:'https://www.incibe.es/empresas/avisos/campana-phishing-intenta-obtener-tus-credenciales-correo',summary:'Campañas de phishing que imitan el acceso al correo para quedarse con tu usuario y contraseña.',body:`Resumen de Plastitec Segura (no es un texto de la fuente).
+
+INCIBE ha advertido más de una vez de campañas de phishing cuyo objetivo es robar el usuario y la contraseña del correo corporativo. El mensaje suele decir que tu buzón está lleno, que caducó tu clave o que hay un mensaje pendiente, y te lleva a una página que imita el acceso real.
+
+Qué hacer
+· No inicies sesión desde enlaces de correos: entra escribiendo la dirección o desde tus favoritos.
+· Si ya escribiste tu clave en una página dudosa, cámbiala y avisa a TI.
+· Activa la verificación en dos pasos.`}
+],
+acts:ACTS()});
+const SUGGESTIONS=[
+{id:'s1',source:'INCIBE-CERT (simulación)',cat:'Alerta',title:'Facturas falsas con adjuntos comprimidos',summary:'Circulan correos con facturas en archivos .zip que instalan software malicioso.',body:'Si recibes una factura que no esperabas, no abras el archivo comprimido. Confirma con Compras o con el proveedor por un canal conocido y avisa a TI si algo no coincide.'},
+{id:'s2',source:'ColCERT (simulación)',cat:'Guía',title:'Cómo reconocer una videollamada falsa de un directivo',summary:'Los fraudes por voz o video imitan a jefes para pedir pagos urgentes.',body:'Ante una petición urgente de dinero o de datos, aunque parezca tu jefe, cuelga y vuelve a contactar por el número que ya tenías. Ninguna aprobación de pago debería saltarse el proceso interno.'}];
+let S;
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.news)&&Array.isArray(v.acts))return v}catch{}return seed()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+S=load();
+const isAdmin=()=>{try{return sessionStorage.getItem('ps-admin')==='1'}catch{return false}};
+const nid=()=>S.nextId++;
+let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)};
+/* ---------- state ---------- */
+let areaSel=0,pvTab='article',pvAnswer=null,showAll=false,filter='Todas',R=null,tab='news',edit=null,delId=null,slideI=0,timer=null,auto=true,loginErr='';
+const liveNews=()=>S.news.filter(n=>n.pub).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+/* ---------- views ---------- */
+function card(n){return `<a class="card" data-cat="${esc(n.cat)}" href="#noticia/${n.id}"><span class="band"></span><span class="in"><span class="tag">${esc(n.cat)}</span><h3>${esc(n.title)}</h3><span>${esc(n.summary)}</span><span class="meta">${fmt(n.date)}</span></span></a>`}
+function actCard(a){const t=a.kind==='taller';return `<a class="card act" data-cat="${t?'Campaña':'Guía'}" href="#${t?'taller/'+a.id:'prueba'}"><span class="band"></span><span class="in"><span class="pill">${t?'Taller guiado':'Prueba'}</span><h3>${esc(a.title)}</h3><span class="meta">${t?'Practica con Poli, sin calificación.':'Parte de la prueba de práctica.'}</span></span></a>`}
+function carousel(){
+ const f=liveNews().filter(n=>n.featured).slice(0,5);if(!f.length)return '';
+ if(slideI>=f.length)slideI=0;
+ return `<section class="carousel" aria-roledescription="carrusel" aria-label="Noticias destacadas" id="car">${f.map((n,i)=>`<article class="slide${i===slideI?' on':''}" data-cat="${esc(n.cat)}" role="group" aria-roledescription="diapositiva" aria-label="${i+1} de ${f.length}" ${i===slideI?'':'aria-hidden="true" inert'}><div class="copy"><span class="tag">${esc(n.cat)} · ${fmt(n.date)}</span><h2>${esc(n.title)}</h2><p>${esc(n.summary)}</p><a class="primary" href="#noticia/${n.id}">Leer ahora</a></div><div class="art" aria-hidden="true"><img src="assets/poli-armadillo.png" alt=""></div></article>`).join('')}<div class="ctrl"><button data-act="prev" aria-label="Noticia anterior">‹</button><button data-act="next" aria-label="Noticia siguiente">›</button><div class="dots">${f.map((n,i)=>`<button data-act="go" data-i="${i}" aria-label="Ir a la noticia ${i+1}" ${i===slideI?'aria-current="true"':''}></button>`).join('')}</div><button data-act="auto" aria-label="${auto?'Pausar carrusel':'Reanudar carrusel'}">${auto?'❚❚ Pausar':'▶ Reanudar'}</button></div></section>`}
+function vHome(){
+ const l=liveNews(),list=l.filter(n=>filter==='Todas'||n.cat===filter),acts=S.acts.filter(a=>a.pub);
+ return `${carousel()}<section class="block" aria-labelledby="h-news"><div class="head"><h2 id="h-news">Últimas noticias</h2><div class="chips" role="group" aria-label="Filtrar por tema">${['Todas',...CATS].map(c=>`<button data-act="cat" data-v="${c}" aria-pressed="${filter===c}">${c}</button>`).join('')}</div></div><div class="grid">${list.slice(0,showAll?999:9).map(card).join('')||'<p class="meta">Aún no hay noticias en este tema.</p>'}</div>${list.length>9&&!showAll?`<div class="actions" style="margin-top:16px"><button data-act="more">Ver las ${list.length} noticias</button></div>`:''}</section>
+ <section class="block" aria-labelledby="h-prac"><div class="head"><h2 id="h-prac">Aprende con Poli</h2><a href="#aprende">Ver todas las rutas ›</a></div><div class="grid">${TOPICS.map((x,i)=>topicCard(i)).join('')}</div></section>
+ <section class="block"><div class="tip"><span class="logo"><img src="assets/poli-avatar.png" alt=""></span><div><b>Consejo de Poli</b><p>Si algo te pide urgencia, dinero o una contraseña, haz una pausa y verifica por un canal que ya conocías. <a href="#poli" style="color:var(--light)">Conoce su historia ›</a></p></div></div></section>`}
+function articleHtml(n,draft){return `<article class="paper"><a href="#inicio">‹ Volver a noticias</a><span class="tag" style="color:var(--mid)">${esc(n.cat)} · ${fmt(n.date)}${draft?' · Borrador':''}</span><h1>${esc(n.title)}</h1><p class="meta">${esc(n.summary)}</p>${n.source?`<p class="meta">Fuente: ${/^https?:\/\//.test(n.url||'')?`<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.source)} ↗</a>`:esc(n.source)}</p>`:''}<div class="body">${esc(n.body)}</div><div class="actions"><a class="primary" href="#aprende">Aprender con Poli</a></div></article>`}
+function vNews(id){const n=S.news.find(x=>x.id===id&&(x.pub||isAdmin()));if(!n)return vMissing();return articleHtml(n,!n.pub)}
+function vMissing(){return `<div class="paper"><h1>No encontramos esa página</h1><a class="primary" href="#inicio">Volver al inicio</a></div>`}
+const poliSay=(title,text,tone='')=>`<div class="say ${tone}" role="status"><span class="logo"><img src="assets/poli-avatar.png" alt="Poli"></span><div class="bubble"><span class="who">Poli dice</span>${title?`<b>${title}</b>`:''}<p>${text}</p></div></div>`;
+const PROG_KEY='plastitec-segura-progreso';
+const getProg=()=>{try{return JSON.parse(localStorage.getItem(PROG_KEY))||{}}catch{return {}}};
+const setProg=(ti,commits)=>{try{const p=getProg();p[ti]={commits,date:today()};localStorage.setItem(PROG_KEY,JSON.stringify(p))}catch{}};
+const stepsOf=(kind,topic)=>S.acts.filter(a=>a.pub&&a.kind===kind&&a.topic===topic).sort((a,b)=>a.id-b.id);
+const STAGES=[['why','Por qué importa'],['cases','Decide con Poli'],['ideas','Ideas para llevar'],['review','Repaso'],['commit','Mi compromiso']];
+const stepper=ph=>`<ol class="stepper" aria-label="Etapas de la ruta">${STAGES.map(([k,l],i)=>`<li class="${STAGES.findIndex(s=>s[0]===ph)>i||ph==='done'?'done':''}" ${k===ph?'aria-current="step"':''}><span>${i+1}</span>${l}</li>`).join('')}</ol>`;
+function topicCard(i){const T=TOPICS[i],done=getProg()[i];return `<a class="card act" data-cat="${done?'Consejo':'Campaña'}" href="#aprende/${i}"><span class="band"></span><span class="in"><span class="pill">${done?'✓ Completada':'Ruta '+(i+1)}</span><h3>${esc(T.k)}</h3><span>${esc(T.intro)}</span><span class="meta">5 etapas · unos 10 minutos · sin notas</span></span></a>`}
+const AREAS=[
+{k:'Compuesto en granza',what:'Se preparan y mezclan los materiales hasta obtener la granza (el peletizado) con la que se fabrica todo lo demás.',risk:'Las fórmulas y proporciones son información valiosa. Si alguien las copia o las altera, se afecta la calidad del producto y su confidencialidad.',habit:'No envíes fórmulas ni fichas por correo o chat personal. Guárdalas solo en los lugares autorizados.',guide:19},
+{k:'Extrusión',what:'Las máquinas transforman la granza en película, manga y tubo.',risk:'Si alguien cambia los parámetros de una máquina o la detiene por un virus, se pierde producción y material.',habit:'No conectes memorias ni equipos personales a las máquinas. Los cambios de parámetros solo los hace quien está autorizado.',guide:19},
+{k:'Inyección',what:'Se inyectan piezas como los puertos y las tapas twist-off de las bolsas.',risk:'Los programas de las máquinas y de los moldes pueden quedar bloqueados o alterados por un programa malicioso.',habit:'Cualquier carga de programas se pide a TI o a Mantenimiento, nunca desde una memoria USB personal.',guide:12},
+{k:'Soldadura e impresión',what:'Se sueldan las bolsas y se imprime la información del producto, incluido el número de lote.',risk:'Una instrucción de impresión falsa o manipulada puede dejar mal identificado un lote de un producto médico.',habit:'Antes de imprimir una etiqueta «corregida», confirma la versión aprobada con Calidad por el canal de siempre.',guide:5},
+{k:'Cuarto limpio y ensamble',what:'Se arman bolsas, tubos y dispositivos en condiciones controladas.',risk:'Los registros de proceso y de lote son la prueba de que todo se hizo bien. Si se pierden o se alteran, se pierde la trazabilidad.',habit:'Entra siempre con tu propio usuario, bloquea la pantalla y no compartas contraseñas en los puestos.',guide:9},
+{k:'Calidad y trazabilidad',what:'Ensayos, certificados y documentos de cada lote para cada cliente.',risk:'Un correo falso de un «cliente» o «auditor» podría pedir certificados o resultados de ensayos. Entregarlos a quien no corresponde expone información confidencial.',habit:'Verifica quién pide la información y por qué canal. Los certificados se envían solo a contactos registrados.',guide:7},
+{k:'Compras y logística',what:'Se compran materias primas, se reciben y se despachan pedidos.',risk:'Las facturas falsas, los cambios de cuenta y las fichas técnicas trampa llegan justo a esta área.',habit:'Confirma todo cambio de cuenta por el contacto registrado y no abras adjuntos que no esperabas.',guide:8},
+{k:'Administración y apoyo',what:'Finanzas, talento humano, gerencia y sistemas.',risk:'Son el blanco favorito de la suplantación del gerente, los pagos falsos y el robo de datos personales.',habit:'Sigue siempre el proceso de aprobación y protege los datos personales de las personas.',guide:18}
+];
+function areasSection(){const a=AREAS[areaSel];return `<section class="block" aria-labelledby="h-areas"><div class="head"><h2 id="h-areas">Tu área en la cadena de Plastitec</h2><span class="meta">Elige dónde trabajas y mira qué puede pasar ahí</span></div><div class="chips" role="group" aria-label="Área de trabajo">${AREAS.map((x,i)=>`<button data-act="area" data-i="${i}" aria-pressed="${i===areaSel}">${esc(x.k)}</button>`).join('')}</div><div class="areabox"><div class="scene"><b>Qué se hace aquí</b><p>${esc(a.what)}</p></div>${poliSay('Qué podría salir mal',esc(a.risk),'no')}${poliSay('Lo que sí puedes hacer',esc(a.habit),'ok')}<p class="meta">Son situaciones imaginadas para pensar; no describen incidentes reales de la empresa. <a href="#noticia/${a.guide}">Leer la guía relacionada ›</a></p></div></section>`}
+function vPractice(){
+ const done=Object.keys(getProg()).length;
+ return `<section class="block"><span class="tag" style="color:var(--mid)">Aprende con Poli</span><h1 style="font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;margin:8px 0 14px">Rutas para tomar conciencia</h1>${poliSay('','Aquí no hay exámenes ni notas. Cada ruta te cuenta por qué un tema importa en Plastitec, te pone en situaciones imaginadas para decidir con calma y termina con un compromiso que tú eliges.')}${stepper('')}<div class="grid" style="margin-top:22px">${TOPICS.map((t,i)=>topicCard(i)).join('')}</div><p class="meta" style="margin-top:12px">${done} de ${TOPICS.length} rutas completadas. Tu avance se guarda solo en este navegador y no lo ve nadie más.</p></section>
+ ${areasSection()}<section class="block"><div class="head"><h2>Repaso sorpresa</h2></div><div class="grid"><a class="card act" data-cat="Alerta" href="#repaso"><span class="band"></span><span class="in"><span class="pill">10 situaciones</span><h3>Repaso sorpresa con Poli</h3><span class="meta">Mezcla situaciones de todos los temas para recordar lo aprendido. Sin nota.</span></span></a></div></section>`}
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const prep=q=>{const idx=shuf(q.options.map((_,i)=>i));return{...q,options:idx.map(i=>q.options[i]),right:idx.indexOf(q.right)}};
+function startRun(mode,arg){
+ if(mode==='repaso'){const list=shuf(S.acts.filter(a=>a.pub&&a.kind==='prueba')).slice(0,10).map(prep);R=list.length?{mode,key:'repaso',list,step:0,answer:null,missed:[],phase:'review'}:null;return}
+ const T=TOPICS[arg];if(!T){R=null;return}
+ R={mode:'journey',key:'aprende:'+arg,ti:arg,topic:T,cases:stepsOf('taller',T.k).map(prep),review:stepsOf('prueba',T.k).map(prep),step:0,answer:null,missed:[],chosen:[],phase:'why'}}
+function goNext(){const seq=['why','cases','ideas','review','commit','done'];let i=seq.indexOf(R.phase)+1;while((seq[i]==='cases'&&!R.cases.length)||(seq[i]==='review'&&!R.review.length))i++;R.phase=seq[i];R.step=0;R.answer=null}
+const curList=()=>R.phase==='cases'?R.cases:R.mode==='repaso'?R.list:R.review;
+const bullets=l=>`<ul style="margin:6px 0 0;padding-left:20px;display:grid;gap:6px">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+function qView(){
+ const retry=R.phase==='cases',list=curList(),n=list.length,q=list[R.step],ans=R.answer,has=Number.isInteger(ans),ok=has&&ans===q.right,last=R.step===n-1,rp=R.mode==='repaso';
+ const fb=has?poliSay(ok?'Buena decisión':retry?'Pensemos juntos':'Veamos esta decisión',esc(q.options[ans][1]),ok?'ok':'no'):'';
+ let act='';
+ if(retry)act=ok?`<button class="primary" data-act="advance">${last?'Seguir con la ruta':'Siguiente caso'}</button>`:has?`<button class="primary" data-act="retry">Intentar de nuevo</button>`:'';
+ else if(has)act=`<button class="primary" data-act="advance">${last?(rp?'Ver qué repasar':'Seguir con la ruta'):'Siguiente situación'}</button>`;
+ const label=retry?`Decide con Poli · caso ${R.step+1} de ${n} · aquí puedes equivocarte`:`${rp?'Repaso sorpresa':'Repaso'} · situación ${R.step+1} de ${n} · sin nota`;
+ return `<div class="paper"><a href="#aprende">‹ Rutas de aprendizaje</a>${rp?'':stepper(R.phase)}<span class="tag" style="color:var(--mid)">${esc(label)}</span><div class="bar" aria-hidden="true"><i style="width:${Math.round(R.step/n*100)}%"></i></div><h1>${esc(q.title)}</h1><div class="scene"><span class="meta">Situación imaginada</span><p>${esc(q.scene)}</p></div><h2 style="font-size:24px">${esc(q.prompt)}</h2><div class="options">${q.options.map(([t],i)=>`<button data-act="answer" data-i="${i}" aria-pressed="${ans===i}" ${!retry&&has?'disabled':''}>${esc(t)}</button>`).join('')}</div>${fb}<div class="actions">${act}</div></div>`}
+function vRun(){
+ if(!R)return `<div class="paper"><h1>Todavía no hay actividades aquí</h1><a class="primary" href="#aprende">Ver las rutas</a></div>`;
+ const ph=R.phase,T=R.topic,back=`<a href="#aprende">‹ Rutas de aprendizaje</a>`;
+ if(R.mode==='repaso'){
+  if(ph!=='done')return qView();
+  return `<div class="paper">${back}<span class="tag" style="color:var(--mid)">Repaso sorpresa</span><h1>Qué te llevas</h1>${R.missed.length?poliSay('','Gracias por intentarlo. Estas situaciones merecen un segundo vistazo. Léelas con calma, no hay prisa.','ok')+`<div class="scene"><b>Para repasar con calma</b><ul style="margin:6px 0 0;padding-left:20px;display:grid;gap:6px">${R.missed.map(m=>`<li>${esc(m.title)} · <a href="#noticia/${m.guide}">Leer la guía</a></li>`).join('')}</ul></div>`:poliSay('¡Qué buen repaso!','Tus decisiones coincidieron con las que recomendamos en todas las situaciones. Sigue con ese criterio.','ok')}<div class="actions"><button class="primary" data-act="again">Otro repaso</button><a href="#aprende">Volver a las rutas</a></div></div>`}
+ if(ph==='why')return `<div class="paper">${back}${stepper(ph)}<span class="tag" style="color:var(--mid)">Ruta · ${esc(T.k)}</span><h1>¿Por qué me importa?</h1>${poliSay('',esc(T.why))}<div class="scene"><b>Lo que está en juego</b>${bullets(T.impacts)}</div><p class="meta">Este recorrido toma unos diez minutos y no tiene nota. Nadie ve tus respuestas.</p><div class="actions"><button class="primary" data-act="next-phase">Empezar la ruta</button></div></div>`;
+ if(ph==='cases')return qView();
+ if(ph==='ideas')return `<div class="paper">${back}${stepper(ph)}<span class="tag" style="color:var(--mid)">Ruta · ${esc(T.k)}</span><h1>Ideas para llevar</h1>${poliSay('','Si recuerdas solo esto, ya habrás dado un gran paso:')}<div class="scene">${bullets(T.lesson)}</div><div class="actions"><button class="primary" data-act="next-phase">${R.review.length?'Seguir al repaso':'Elegir mi compromiso'}</button></div></div>`;
+ if(ph==='review')return qView();
+ if(ph==='commit')return `<div class="paper">${back}${stepper(ph)}<span class="tag" style="color:var(--mid)">Ruta · ${esc(T.k)}</span><h1>Mi compromiso</h1>${poliSay('','Saber algo es el primer paso; hacerlo es el importante. Elige las frases con las que te comprometes (al menos una).')}<div class="options" role="group" aria-label="Compromisos">${T.commits.map((c,i)=>`<button data-act="commit" data-i="${i}" aria-pressed="${R.chosen.includes(i)}">${R.chosen.includes(i)?'☑':'☐'} ${esc(c)}</button>`).join('')}</div>${R.missed.length?`<div class="scene"><b>Si quieres profundizar</b><ul style="margin:6px 0 0;padding-left:20px;display:grid;gap:6px">${R.missed.map(m=>`<li>${esc(m.title)} · <a href="#noticia/${m.guide}">Leer la guía</a></li>`).join('')}</ul></div>`:''}<div class="actions"><button class="primary" data-act="finish" ${R.chosen.length?'':'disabled'}>Guardar mi compromiso</button></div></div>`;
+ const next=TOPICS[R.ti+1];
+ return `<div class="paper">${back}${stepper('done')}<span class="tag" style="color:var(--mid)">Ruta completada</span><h1>¡Gracias por tomarte este tiempo!</h1><div class="pledge"><span class="tag" style="color:var(--mid);justify-self:start">Mi compromiso · ${esc(T.k)}</span><ul>${R.chosen.map(i=>`<li>${esc(T.commits[i])}</li>`).join('')}</ul><p class="meta">${fmt(today())} · Plastitec Segura</p></div>${poliSay('¡Una pieza más que encaja!','Cada persona que se compromete protege a todo el equipo. Gracias por ser parte de esto.','ok')}<div class="actions">${next?`<a class="primary" href="#aprende/${R.ti+1}">Siguiente ruta: ${esc(next.k)}</a>`:''}<button data-act="print">Imprimir mi tarjeta</button><a href="#noticia/${T.guide}">Leer la guía del tema</a></div></div>`}
+function vPoli(){
+ return `<section class="poli-hero"><span class="logo"><img src="assets/poli-avatar.png" alt="Poli, el armadillo de Plastitec Segura"></span><div><span class="tag" style="color:var(--light)">Conoce a tu guía</span><h1>Hola, soy Poli</h1><p>Soy el armadillo que te acompaña en Plastitec Segura. Mi trabajo es ayudarte a cuidar la información de todos, sin complicaciones ni regaños.</p><span class="motto">Frena · Verifica · Reporta</span></div></section>
+ <section class="block"><div class="head"><h2>Ficha de Poli</h2></div><div class="facts"><div class="fact"><span>Nombre</span><b>Poli</b><p class="meta">De «polímero», el material con el que se trabaja aquí.</p></div><div class="fact"><span>Especie</span><b>Armadillo</b><p class="meta">Con un caparazón de placas que encajan.</p></div><div class="fact"><span>Oficio</span><b>Guía de ciberseguridad</b><p class="meta">Acompaña al equipo en talleres y pruebas.</p></div><div class="fact"><span>Superpoder</span><b>Hacer que todo encaje</b><p class="meta">Cada persona es una pieza de la protección.</p></div></div></section>
+ <section class="block"><div class="head"><h2>Su historia</h2><span class="meta">Un relato imaginado para acompañarte</span></div><div class="story">
+ <p>Poli nació entre moldes, planchas y piezas recién salidas de la máquina. De ahí viene su nombre: <b>polímero</b>, la materia con la que se fabrican piezas que ayudan a cuidar la salud de las personas.</p>
+ <p>Desde pequeño notó algo curioso: las piezas buenas encajan con precisión, y una sola que falle puede afectar al conjunto. Entonces miró su propio caparazón y entendió el secreto: está hecho de placas que se acoplan unas con otras. Si una se daña, las demás siguen protegiendo.</p>
+ <p>Así aprendió que la seguridad no depende de una sola persona ni de una sola herramienta. Depende de que <b>todas las piezas encajen</b>: quien revisa un correo antes de hacer clic, quien bloquea su pantalla, quien confirma un pago por otro canal, quien avisa a tiempo cuando algo no cuadra.</p>
+ <p>Por eso Poli se quedó en Plastitec. No vigila a nadie ni pone sanciones. Cuenta casos del día a día, explica con calma por qué una decisión es buena o conviene revisarla, y te recuerda algo importante: <b>equivocarse y avisar a tiempo también es proteger a los demás</b>.</p>
+ <p>Y cuando dudes, Poli te susurra sus tres reglas.</p></div></section>
+ <section class="block"><div class="head"><h2>Las tres reglas de Poli</h2></div><div class="rules"><div class="rule"><i>01</i><b>Frena</b><p>Si algo te pide urgencia, dinero o una contraseña, haz una pausa. Nada legítimo se pierde por esperar cinco minutos.</p></div><div class="rule"><i>02</i><b>Verifica</b><p>Confirma por un canal que ya conocías: el contacto registrado, la llamada al número oficial, el responsable del área.</p></div><div class="rule"><i>03</i><b>Reporta</b><p>Avisa a TI aunque no estés seguro o ya hayas hecho clic. Reportar rápido ayuda a todos y nunca es motivo de reproche.</p></div></div></section>
+ <section class="block"><div class="tip"><span class="logo"><img src="assets/poli-avatar.png" alt=""></span><div><b>Dato real sobre los armadillos</b><p>Su caparazón está formado por placas óseas, y algunas especies pueden enrollarse en bola para protegerse. Protección por piezas que encajan: la mejor metáfora para este portal.</p></div></div></section>
+ <section class="block"><div class="actions"><a class="primary" href="#aprende">Aprender con Poli</a><a href="#inicio">Volver a las noticias</a></div></section>`}
+function vLibrary(){const l=liveNews().filter(n=>n.cat==='Guía'||n.cat==='Consejo');return `<section class="block"><div class="head"><h2>Guías y consejos</h2><span class="meta">Consulta rápida para tu puesto</span></div><div class="grid">${l.map(card).join('')}</div></section>`}
+/* ---------- admin ---------- */
+function vLogin(){return `<form class="login" data-form="login"><h1 style="font-size:28px;letter-spacing:-.04em">Acceso de administración</h1><p class="meta">Solo para quien gestiona los contenidos.</p><label>Usuario<input name="u" autocomplete="username" required></label><label>Contraseña<input name="p" type="password" autocomplete="current-password" required></label>${loginErr?`<p class="err" role="alert">${esc(loginErr)}</p>`:''}<button class="primary" type="submit">Ingresar</button><p class="meta">Acceso de prueba: usuario <b>admin</b>, contraseña <b>admin</b>. Se reemplazará antes de publicar.</p></form>`}
+
+/* ---------- live preview (admin) ---------- */
+const PH={title:'Aquí aparecerá el título',summary:'Aquí aparecerá el resumen.',body:'Aquí aparecerá el contenido.'};
+function readNews(f){const d=new FormData(f);const s=k=>String(d.get(k)||'').trim();return{id:0,title:s('title'),cat:CATS.includes(d.get('cat'))?d.get('cat'):'Consejo',summary:s('summary'),body:s('body'),featured:d.get('featured')==='on',source:s('source'),url:/^https?:\/\//.test(s('url'))?s('url'):'',date:today(),pub:true}}
+function readAct(f){const d=new FormData(f);const s=k=>String(d.get(k)||'').trim();const opts=[0,1,2,3].map(i=>({i,t:s('t'+i),f:s('f'+i)})).filter(x=>x.t);return{kind:d.get('kind'),topic:s('topic'),title:s('title'),scene:s('scene'),prompt:s('prompt'),opts,right:opts.findIndex(x=>x.i===+d.get('right'))}}
+function slidePreview(n){return `<section class="carousel" aria-hidden="true"><article class="slide on" data-cat="${esc(n.cat)}"><div class="copy"><span class="tag">${esc(n.cat)} · ${fmt(n.date)}</span><h2>${esc(n.title)}</h2><p>${esc(n.summary)}</p><a class="primary" href="#">Leer ahora</a></div><div class="art"><img src="assets/poli-armadillo.png" alt=""></div></article><div class="ctrl"><span style="font-size:13px;opacity:.75">Así se verá en la portada</span></div></section>`}
+function renderPv(){
+ const box=document.getElementById('pv'),f=document.querySelector('#app form.ed');if(!box||!f)return;
+ const note='<div class="pvnote"><b>Vista previa en vivo</b> · Así lo verá el equipo. Nadie más lo ve hasta que publiques.</div>';
+ if(f.dataset.form==='news'){
+  const r=readNews(f),n={...r,title:r.title||PH.title,summary:r.summary||PH.summary,body:r.body||PH.body};
+  const tabs=[['slide','Carrusel'],['card','Tarjeta'],['article','Artículo']];
+  const content=pvTab==='slide'?(r.featured?slidePreview(n):'<p class="meta" style="padding:12px">Esta noticia no saldrá en el carrusel. Marca «Mostrar en el carrusel de portada» para verla aquí.</p>'):pvTab==='card'?`<div class="grid" style="grid-template-columns:minmax(0,340px)">${card(n)}</div>`:articleHtml(n,true);
+  box.innerHTML=note+`<div class="pvtabs" role="group" aria-label="Dónde se verá">${tabs.map(([k,l])=>`<button type="button" data-act="pv-tab" data-v="${k}" aria-pressed="${pvTab===k}">${l}</button>`).join('')}</div><div>${content}</div>`;
+ }else{
+  const r=readAct(f),ans=pvAnswer!==null&&pvAnswer<r.opts.length?pvAnswer:null;
+  const ok=ans!==null&&ans===r.right;
+  const fb=ans===null?'':r.right<0?`<p class="err">Marca cuál es la respuesta correcta para ver el mensaje de Poli.</p>`:poliSay(ok?'Buena decisión':'Veamos esta decisión',esc(r.opts[ans].f||'Escribe aquí la explicación de Poli.'),ok?'ok':'no');
+  box.innerHTML=note+`<div class="paper" style="margin:0;max-width:none"><span class="tag" style="color:var(--mid)">${r.kind==='taller'?'Decide con Poli · caso':'Repaso · situación'} · ${esc(r.topic)}</span><h2 style="font-size:28px;letter-spacing:-.03em">${esc(r.title||PH.title)}</h2><div class="scene"><span class="meta">Situación imaginada</span><p>${esc(r.scene||'Aquí aparecerá la situación.')}</p></div><h3 style="font-size:20px">${esc(r.prompt||'Aquí aparecerá la pregunta.')}</h3><div class="options">${r.opts.length?r.opts.map((o,i)=>`<button type="button" data-act="pv-answer" data-i="${i}" aria-pressed="${ans===i}">${esc(o.t)}</button>`).join(''):'<p class="meta">Escribe al menos dos respuestas.</p>'}</div>${fb}</div><p class="meta">Prueba las respuestas para ver lo que dirá Poli. En el portal el orden de las respuestas se mezcla en cada intento.</p>`;
+ }
+}
+const rowBtns=(kind,id,pub)=>delId===kind+id?`<span class="err">¿Eliminar?</span><button class="danger" data-act="del-ok" data-k="${kind}" data-id="${id}">Sí, eliminar</button><button data-act="del-no">Cancelar</button>`:`<button data-act="edit-${kind}" data-id="${id}">Editar</button><button data-act="pub-${kind}" data-id="${id}">${pub?'Pasar a borrador':'Publicar'}</button><button class="danger" data-act="del" data-k="${kind}" data-id="${id}">Eliminar</button>`;
+function vAdmin(){
+ const tabs=[['news','Noticias'],['acts','Rutas de aprendizaje'],['inbox','Bandeja semanal'],['look','Apariencia']];
+ let body='';
+ if(tab==='news'){
+  if(edit&&edit.k==='news'){const n=S.news.find(x=>x.id===edit.id)||{};body=`<div class="edgrid"><form class="ed" data-form="news"><h2>${n.id?'Editar noticia':'Nueva noticia'}</h2><label>Título<input name="title" required maxlength="80" value="${esc(n.title)}"></label><label>Tema<select name="cat">${CATS.map(c=>`<option ${n.cat===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Resumen (aparece en el carrusel y las tarjetas)<input name="summary" required maxlength="160" value="${esc(n.summary)}"></label><label>Contenido<textarea name="body" required maxlength="3500">${esc(n.body)}</textarea><span class="meta" style="font-weight:400">Una línea en blanco separa los párrafos. Lo que ves a la derecha es cómo lo verá el equipo.</span></label><label>Fuente (opcional, para noticias reales)<input name="source" maxlength="120" value="${esc(n.source)}"></label><label>Enlace de la fuente (opcional)<input name="url" type="url" maxlength="400" placeholder="https://" value="${esc(n.url)}"></label><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" name="featured" style="width:22px;height:22px" ${n.featured?'checked':''}>Mostrar en el carrusel de portada</label><div class="actions"><button class="primary" type="submit" value="pub">Publicar</button><button type="submit" value="draft">Guardar borrador</button><button type="button" data-act="cancel">Cancelar</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
+  else body=`<div class="head"><h2>Noticias</h2><button class="primary" data-act="new-news">＋ Nueva noticia</button></div>${[...S.news].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(n=>`<div class="row"><div><span class="badge ${n.pub?'pub':'draft'}">${n.pub?'Publicado':'Borrador'}</span><span class="badge">${esc(n.cat)}</span>${n.featured?'<span class="badge">Carrusel</span>':''}<br><b>${esc(n.title)}</b></div><div class="acts">${rowBtns('news',n.id,n.pub)}</div></div>`).join('')}`;
+ }else if(tab==='acts'){
+  if(edit&&edit.k==='acts'){const a=S.acts.find(x=>x.id===edit.id)||{options:[]};body=`<div class="edgrid"><form class="ed" data-form="act"><h2>${a.id?'Editar actividad':'Nueva actividad'}</h2><label>Tipo<select name="kind"><option value="taller" ${a.kind==='taller'?'selected':''}>Caso para decidir (se puede reintentar)</option><option value="prueba" ${a.kind==='prueba'?'selected':''}>Pregunta de repaso (una sola respuesta)</option></select></label><label>Tema<select name="topic">${TOPICS.map(x=>`<option ${a.topic===x.k?'selected':''}>${x.k}</option>`).join('')}</select></label><label>Título<input name="title" required maxlength="80" value="${esc(a.title)}"></label><label>Caso o situación<textarea name="scene" required maxlength="500">${esc(a.scene)}</textarea></label><label>Pregunta<input name="prompt" required maxlength="120" value="${esc(a.prompt)}"></label><p class="meta">Escribe de dos a cuatro respuestas y marca la correcta. Cada una lleva la explicación que dirá Poli.</p>${[0,1,2,3].map(i=>{const o=a.options[i]||['',''];return `<div class="opt"><input type="radio" name="right" value="${i}" aria-label="Respuesta ${i+1} es la correcta" ${(a.right??1)===i?'checked':''}><div style="display:grid;gap:6px"><label>Respuesta ${i+1}<input name="t${i}" maxlength="140" value="${esc(o[0])}"></label><label>Explicación de Poli<textarea name="f${i}" maxlength="300">${esc(o[1])}</textarea></label></div></div>`}).join('')}<div class="actions"><button class="primary" type="submit" value="pub">Publicar</button><button type="submit" value="draft">Guardar borrador</button><button type="button" data-act="cancel">Cancelar</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
+  else body=`<div class="head"><h2>Casos y preguntas de las rutas</h2><button class="primary" data-act="new-acts">＋ Nueva actividad</button></div>${S.acts.map(a=>`<div class="row"><div><span class="badge ${a.pub?'pub':'draft'}">${a.pub?'Publicado':'Borrador'}</span><span class="badge">${a.kind==='taller'?'Caso':'Repaso'}</span><span class="badge">${esc(a.topic||'Sin tema')}</span><br><b>${esc(a.title)}</b></div><div class="acts">${rowBtns('acts',a.id,a.pub)}</div></div>`).join('')}`;
+ }else if(tab==='inbox'){
+  const left=SUGGESTIONS.filter(s=>!S.sugDone.includes(s.id));
+  body=`<div class="head"><h2>Bandeja semanal</h2></div><p>Cada semana el portal puede revisar fuentes confiables (por ejemplo INCIBE-CERT y ColCERT) y preparar borradores. Nada se publica sin tu aprobación.</p><p class="meta"><b>Esto es una simulación:</b> todavía no hay fuentes conectadas.</p><div class="actions" style="margin:12px 0"><button class="primary" data-act="scan">Buscar sugerencias (simulación)</button></div>${S.sugShown?(left.length?left.map(s=>`<div class="sim"><span class="tag" style="color:var(--mid);justify-self:start">${esc(s.cat)} · ${esc(s.source)}</span><b>${esc(s.title)}</b><span>${esc(s.summary)}</span><div class="actions"><button class="primary" data-act="sug-add" data-id="${s.id}">Crear borrador</button><button data-act="sug-skip" data-id="${s.id}">Descartar</button></div></div>`).join(''):'<p class="meta">No quedan sugerencias por revisar.</p>'):''}`;
+ }else{
+  body=`<div class="head"><h2>Apariencia</h2></div><p>Elige la paleta del portal. El cambio se ve al instante.</p><div class="swatch" role="group" aria-label="Paleta">${Object.entries(PAL).map(([k,v])=>`<button data-act="pal" data-v="${k}" aria-pressed="${S.palette===k}" class="${S.palette===k?'primary':''}">${v}</button>`).join('')}</div><hr style="border:0;border-top:1px solid var(--tint);margin:24px 0"><p class="meta">¿Quieres empezar de cero con los contenidos de ejemplo?</p><button class="danger" data-act="reset">Restablecer datos de demostración</button>`;
+ }
+ return `<div class="head" style="margin-top:28px"><div><span class="tag" style="color:var(--mid)">Panel de administración · Demo</span><h1 style="font-size:34px;letter-spacing:-.04em">Gestiona el portal</h1></div><button data-act="logout">Cerrar sesión</button></div><div class="tabs" role="group" aria-label="Secciones">${tabs.map(([k,v])=>`<button data-act="tab" data-v="${k}" aria-pressed="${tab===k}">${v}</button>`).join('')}</div><div class="panel">${body}</div>`}
+/* ---------- router ---------- */
+const NAV=[['inicio','Noticias'],['aprende','Aprende con Poli'],['guias','Guías'],['poli','Conoce a Poli'],['admin','Administrar']];
+function route(){
+ stopAuto();
+ const [name,arg]=(location.hash.slice(1)||'inicio').split('/');let html='',cur=name;
+ if(['talleres','taller','prueba'].includes(name)){location.replace('#aprende');return}
+ document.documentElement.dataset.palette=S.palette;
+ if(name==='admin'&&!isAdmin()){html=vLogin()}
+ else if(name==='admin'){html=vAdmin()}
+ else if(name==='noticia')html=vNews(+arg),cur='inicio';
+ else if(name==='aprende'){if(arg===undefined){R=null;html=vPractice()}else{const ti=+arg;if(!R||R.key!=='aprende:'+ti)startRun('journey',ti);html=vRun()}cur='aprende'}
+ else if(name==='repaso'){if(!R||R.key!=='repaso')startRun('repaso');html=vRun();cur='aprende'}
+ else if(name==='guias')html=vLibrary();
+ else if(name==='poli')html=vPoli();
+ else if(name==='inicio')html=vHome();
+ else html=vMissing();
+ $('#nav').innerHTML=NAV.map(([k,v])=>`<a href="#${k}" ${cur===k?'aria-current="page"':''}>${v}</a>`).join('');
+ $('#app').innerHTML=html;
+ if(name==='admin'&&isAdmin()&&edit)renderPv();
+ if(name==='inicio')startAuto();
+}
+let first=true;
+function rerender(keepFocus){const f=document.activeElement,key=f&&f.dataset&&f.dataset.act?`[data-act="${f.dataset.act}"]${f.dataset.v?`[data-v="${f.dataset.v}"]`:''}${f.dataset.i?`[data-i="${f.dataset.i}"]`:''}`:null;route();if(keepFocus&&key)$('#app').querySelector(key)?.focus()}
+window.addEventListener('hashchange',()=>{if(!/^#(aprende\/|repaso)/.test(location.hash))R=null;edit=null;delId=null;route();window.scrollTo(0,0);if(!first)$('#app').focus({preventScroll:true})});
+/* ---------- carousel ---------- */
+const slides=()=>[...document.querySelectorAll('#car .slide')];
+function show(i){const s=slides();if(!s.length)return;slideI=(i+s.length)%s.length;s.forEach((el,k)=>{const on=k===slideI;el.classList.toggle('on',on);el.toggleAttribute('inert',!on);el.setAttribute('aria-hidden',String(!on))});document.querySelectorAll('#car .dots button').forEach((d,k)=>on(d,k===slideI))}
+const on=(d,v)=>v?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current');
+function startAuto(){stopAuto();const car=$('#car');if(!car||!auto||matchMedia('(prefers-reduced-motion:reduce)').matches)return;car.setAttribute('aria-live','off');timer=setInterval(()=>{if(!car.matches(':hover,:focus-within'))show(slideI+1)},6500)}
+function stopAuto(){clearInterval(timer);timer=null}
+/* ---------- events ---------- */
+$('#app').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=+b.dataset.id,v=b.dataset.v;
+ if(a==='prev')return show(slideI-1);if(a==='next')return show(slideI+1);if(a==='go')return show(+b.dataset.i);
+ if(a==='auto'){auto=!auto;b.textContent=auto?'❚❚ Pausar':'▶ Reanudar';b.setAttribute('aria-label',auto?'Pausar carrusel':'Reanudar carrusel');$('#car').setAttribute('aria-live',auto?'off':'polite');auto?startAuto():stopAuto();return}
+ if(a==='cat'){filter=v;showAll=false;return rerender(true)}
+ if(a==='more'){showAll=true;return rerender()}
+ if(a==='answer'){const retry=R.phase==='cases',q=curList()[R.step];if(Number.isInteger(R.answer)&&(!retry||R.answer===q.right))return;R.answer=+b.dataset.i;if(!retry&&R.answer!==q.right)R.missed.push({title:q.title,guide:q.guide||TOPICS.find(x=>x.k===q.topic)?.guide||5});return rerender(true)}
+ if(a==='next-phase'){goNext();rerender();window.scrollTo(0,0);return}
+ if(a==='retry'){R.answer=null;return rerender()}
+ if(a==='advance'){R.answer=null;if(R.step>=curList().length-1){if(R.mode==='repaso'){R.phase='done';R.step=0}else goNext()}else R.step++;rerender();window.scrollTo(0,0);return}
+ if(a==='commit'){const i=+b.dataset.i;R.chosen=R.chosen.includes(i)?R.chosen.filter(x=>x!==i):[...R.chosen,i].sort();return rerender(true)}
+ if(a==='finish'){if(!R.chosen.length)return;setProg(R.ti,R.chosen.map(i=>R.topic.commits[i]));R.phase='done';rerender();window.scrollTo(0,0);return}
+ if(a==='print'){window.print();return}
+ if(a==='again'){startRun('repaso');return rerender()}
+ if(a==='pv-tab'){pvTab=v;renderPv();document.querySelector('#pv [data-act=pv-tab][aria-pressed=true]')?.focus();return}
+ if(a==='pv-answer'){pvAnswer=+b.dataset.i;renderPv();document.querySelector('#pv [data-act=pv-answer][aria-pressed=true]')?.focus();return}
+ if(a==='area'){areaSel=+b.dataset.i;return rerender(true)}
+ /* admin */
+ if(a==='tab'){tab=v;edit=null;delId=null;return rerender(true)}
+ if(a==='logout'){try{sessionStorage.removeItem('ps-admin')}catch{}return rerender()}
+ if(a==='new-news'||a==='new-acts'){edit={k:a.slice(4),id:0};pvTab='article';pvAnswer=null;return rerender()}
+ if(a==='edit-news'||a==='edit-acts'){edit={k:a.slice(5),id:id};pvAnswer=null;pvTab=(a==='edit-news'&&S.news.find(x=>x.id===id)?.featured)?'slide':'article';return rerender()}
+ if(a==='cancel'){edit=null;return rerender()}
+ if(a==='pub-news'||a==='pub-acts'){const it=S[a.slice(4)].find(x=>x.id===id);it.pub=!it.pub;save();toast(it.pub?'Publicado en el portal.':'Pasó a borrador: ya no se ve en el portal.');return rerender(true)}
+ if(a==='del'){delId=b.dataset.k+id;return rerender(true)}
+ if(a==='del-no'){delId=null;return rerender()}
+ if(a==='del-ok'){const k=b.dataset.k;S[k]=S[k].filter(x=>x.id!==id);delId=null;save();toast('Eliminado.');return rerender()}
+ if(a==='scan'){S.sugShown=true;save();toast('Simulación: se encontraron 2 sugerencias.');return rerender(true)}
+ if(a==='sug-skip'){S.sugDone.push(b.dataset.id);save();return rerender()}
+ if(a==='sug-add'){const s=SUGGESTIONS.find(x=>x.id===b.dataset.id);S.news.unshift({id:nid(),title:s.title,cat:s.cat,summary:s.summary,body:s.body,source:s.source,featured:false,pub:false,date:today()});S.sugDone.push(s.id);save();toast('Borrador creado en Noticias. Revísalo antes de publicar.');return rerender()}
+ if(a==='pal'){S.palette=v;save();return rerender(true)}
+ if(a==='reset'){S=seed();save();edit=null;toast('Datos de demostración restablecidos.');return rerender()}
+});
+$('#app').addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.form,d=new FormData(f),pub=e.submitter?.value==='pub';
+ if(k==='login'){if(d.get('u')==='admin'&&d.get('p')==='admin'){try{sessionStorage.setItem('ps-admin','1')}catch{}loginErr='';tab='news';return route()}loginErr='Usuario o contraseña incorrectos.';return route()}
+ if(k==='news'){const t=String(d.get('title')).trim(),s=String(d.get('summary')).trim(),bd=String(d.get('body')).trim();if(!t||!s||!bd)return toast('Completa título, resumen y contenido.');const rec={title:t,cat:CATS.includes(d.get('cat'))?d.get('cat'):'Consejo',summary:s,body:bd,featured:d.get('featured')==='on',source:String(d.get('source')).trim(),url:/^https?:\/\//.test(String(d.get('url')).trim())?String(d.get('url')).trim():'',pub};const ex=S.news.find(x=>x.id===edit.id);if(ex)Object.assign(ex,rec);else S.news.unshift({id:nid(),date:today(),...rec});}
+ if(k==='act'){const opts=[0,1,2,3].map(i=>[String(d.get('t'+i)).trim(),String(d.get('f'+i)).trim()]).map((o,i)=>({o,i})).filter(x=>x.o[0]);const right=opts.findIndex(x=>x.i===+d.get('right'));if(opts.length<2)return toast('Escribe al menos dos respuestas.');if(right<0)return toast('Marca una respuesta correcta que tenga texto.');const rec={topic:TOPICS.some(x=>x.k===d.get('topic'))?d.get('topic'):TOPICS[0].k,kind:d.get('kind')==='taller'?'taller':'prueba',title:String(d.get('title')).trim(),scene:String(d.get('scene')).trim(),prompt:String(d.get('prompt')).trim(),options:opts.map(x=>[x.o[0],x.o[1]||'Sin explicación todavía.']),right,pub};if(!rec.title||!rec.scene||!rec.prompt)return toast('Completa título, caso y pregunta.');const ex=S.acts.find(x=>x.id===edit.id);if(ex)Object.assign(ex,rec);else S.acts.push({id:nid(),...rec})}
+ save();edit=null;toast(pub?'Publicado en el portal.':'Borrador guardado. No se ve en el portal.');route();
+});
+$('#app').addEventListener('input',e=>{if(e.target.closest&&e.target.closest('form.ed'))renderPv()});
+route();first=false;
+})();
+</script>
+</body>
+</html>
