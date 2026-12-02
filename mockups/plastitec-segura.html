@@ -49,7 +49,7 @@ nav a[aria-current=page]{background:var(--deep);color:#fff}
 .slide .primary{background:var(--acc);color:#0b2437;border-color:var(--acc)}
 .slide .art{display:grid;place-items:center;position:relative;align-self:center}
 .slide .art:before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffffff22,transparent 70%);border:1px solid #ffffff22}
-.slide .art img{width:100%;max-width:400px;mix-blend-mode:screen;position:relative;animation:float 5s ease-in-out infinite}
+.slide .art img{scale:-1 1;width:100%;max-width:400px;mix-blend-mode:screen;position:relative;animation:float 5s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
 .ctrl{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:8px;padding:0 clamp(16px,3vw,40px);background:#04101a66}
 .ctrl button{background:#ffffff18;border-color:#ffffff40;color:#fff;min-width:44px;padding:6px 12px}
@@ -131,7 +131,7 @@ nav a.navpoli[aria-current=page]{background:var(--deep);border-color:var(--deep)
 .pb-msg span{font-size:15px;font-weight:600}
 .pb-msg.swap{animation:pop .35s ease-out}
 .pb-av{width:56px;height:56px;border-radius:14px;background:#00020a;overflow:hidden;border:2px solid var(--bright);flex:none;display:block}
-.pb-av img{width:100%;height:100%;object-fit:cover;display:block}
+.pb-av img{scale:-1 1;width:100%;height:100%;object-fit:cover;display:block}
 .pb-x{position:absolute;top:-14px;left:-10px;min-height:30px;width:30px;padding:0;border-radius:50%;font-size:14px;line-height:1;background:var(--panel)}
 .pv .pb{position:static;max-width:none;justify-content:flex-end}.pv .pb-x{display:none}
 .pbstage{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:34px 16px 16px;display:flex;justify-content:flex-end}
@@ -205,7 +205,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 100px;col
 <div class="wrap"><main id="app" tabindex="-1"></main>
 <footer>Plastitec S.A. · Portal de ciberseguridad · Versión de demostración: los datos se guardan solo en este navegador. · <a id="adminlink" class="quiet" href="#admin">Acceso del equipo de TI</a></footer></div>
 <div id="pb" class="pb" hidden>
- <a class="pb-main" href="#poli"><span class="pb-msg" id="pbMsg"><b id="pbWho">Poli</b><span id="pbText">Conóceme</span></span><span class="pb-av"><img src="assets/poli-avatar.png" alt=""></span></a>
+ <a class="pb-main" href="#poli"><span class="pb-msg" id="pbMsg"><b id="pbWho">Poli</b><span id="pbText">¿Quieres saber más de mí? Haz clic aquí</span></span><span class="pb-av"><img src="assets/poli-avatar.png" alt=""></span></a>
  <button type="button" class="pb-x" id="pbX" aria-label="Cerrar el mensaje de Poli">✕</button>
 </div>
 <div id="toast" class="toast" role="status" hidden></div>
@@ -317,7 +317,8 @@ const AREAS=[
 {k:'Compras y logística',what:'Se compran materias primas, se reciben y se despachan pedidos.',risk:'Las facturas falsas, los cambios de cuenta y las fichas técnicas trampa llegan justo a esta área.',habit:'Confirma todo cambio de cuenta por el contacto registrado y no abras adjuntos que no esperabas.',guide:8},
 {k:'Administración y apoyo',what:'Finanzas, talento humano, gerencia y sistemas.',risk:'Son el blanco favorito de la suplantación del gerente, los pagos falsos y el robo de datos personales.',habit:'Sigue siempre el proceso de aprobación y protege los datos personales de las personas.',guide:18}
 ];
-const defaultPoli=()=>({bubble:true,greeting:'Conóceme',tips:[
+const GREET='¿Quieres saber más de mí? Haz clic aquí';
+const defaultPoli=()=>({bubble:true,greeting:GREET,tips:[
 'Frena, verifica, reporta: tres pasos que cuidan a todo el equipo.',
 '¿Un correo con afán y un enlace? Respira y verifica antes de hacer clic.',
 'Tu contraseña es personal: ni a TI ni a tu jefe se la compartes.',
@@ -586,7 +587,7 @@ function migrate(v){
  return v}
 const load=()=>{let raw=null;try{raw=localStorage.getItem(KEY);const v=JSON.parse(raw);if(v&&Array.isArray(v.news)&&(Array.isArray(v.acts)||Array.isArray(v.routes))){if(Array.isArray(v.acts)&&!Array.isArray(v.routes)){try{localStorage.setItem(KEY+'-backup',raw)}catch{}}return migrate(v)}}catch{try{if(raw)localStorage.setItem(KEY+'-backup',raw)}catch{}}return seed()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-S=load();
+S=load();if(S.poli&&S.poli.greeting==='Conóceme')S.poli.greeting=GREET;
 const isAdmin=()=>{try{return sessionStorage.getItem('ps-admin')==='1'}catch{return false}};
 const nid=()=>S.nextId++;
 let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)};
@@ -744,7 +745,7 @@ const pbHtml=(text,tip)=>`<div class="pbstage"><div class="pb"><span class="pb-m
 function poliPv(d){
  const tips=(d.tips||[]).map(fx).filter(Boolean),tabs=[['g','Saludo'],...tips.map((x,i)=>[String(i),'Frase '+(i+1)])];
  const sel=tabs.some(x=>x[0]===pvTab)?pvTab:'g';
- const text=sel==='g'?(fx(d.greeting)||'Conóceme'):tips[+sel];
+ const text=sel==='g'?(fx(d.greeting)||GREET):tips[+sel];
  return `<div class="pvtabs" role="group" aria-label="Mensaje a ver">${tabs.map(([k,l])=>`<button type="button" data-act="pv-tab" data-v="${k}" aria-pressed="${sel===k}">${l}</button>`).join('')}</div>${d.bubble?'':'<p class="err">La burbuja está desactivada: no aparecerá en el portal.</p>'}${pbHtml(text,sel!=='g')}<p class="meta">Así se ve en la esquina inferior derecha. En el portal se alterna entre el saludo y las frases, y se detiene si la persona pasa el cursor por encima. Quien lo prefiera puede cerrarla.</p>`}
 function areaPv(d){
  const a={...d,k:fx(d.k)||'Nombre del área',what:fx(d.what)||'Aquí aparecerá lo que se hace en el área.',risk:fx(d.risk)||'Aquí aparecerá lo que podría salir mal.',habit:fx(d.habit)||'Aquí aparecerá lo que sí se puede hacer.'};
@@ -833,11 +834,11 @@ const PB={tip:false,i:0,paused:false,gone:false,t:null};
 const RMQ=matchMedia('(prefers-reduced-motion:reduce)');
 const pbGone=()=>{if(PB.gone)return true;try{return sessionStorage.getItem('ps-poli-x')==='1'}catch{return false}};
 function pbText(text,tip){const m=$('#pbMsg');$('#pbText').textContent=text;$('#pbWho').textContent=tip?'Consejo de Poli':'Poli';m.classList.remove('swap');void m.offsetWidth;m.classList.add('swap')}
-function pbSync(name){$('#pb').hidden=!(S.poli.bubble!==false&&!pbGone()&&name!=='poli'&&name!=='admin');if($('#pb').hidden)PB.paused=false;if(!PB.tip)$('#pbText').textContent=fx(S.poli.greeting)||'Conóceme'}
+function pbSync(name){$('#pb').hidden=!(S.poli.bubble!==false&&!pbGone()&&name!=='poli'&&name!=='admin');if($('#pb').hidden)PB.paused=false;if(!PB.tip)$('#pbText').textContent=fx(S.poli.greeting)||GREET}
 function pbLoop(ms){clearTimeout(PB.t);PB.t=setTimeout(()=>{
  if($('#pb').hidden||PB.paused||RMQ.matches)return pbLoop(1500);
  if(!PB.tip){const tips=(S.poli.tips||[]).map(fx).filter(Boolean);if(!tips.length)return pbLoop(14000);PB.tip=true;pbText(tips[PB.i++%tips.length],true);pbLoop(7000)}
- else{PB.tip=false;pbText(fx(S.poli.greeting)||'Conóceme',false);pbLoop(7000)}},ms)}
+ else{PB.tip=false;pbText(fx(S.poli.greeting)||GREET,false);pbLoop(7000)}},ms)}
 $('#pbX').addEventListener('click',()=>{PB.gone=true;try{sessionStorage.setItem('ps-poli-x','1')}catch{}$('#pb').hidden=true;$('#app').focus({preventScroll:true})});
 ['mouseenter','focusin'].forEach(ev=>$('#pb').addEventListener(ev,()=>{PB.paused=true}));
 ['mouseleave','focusout'].forEach(ev=>$('#pb').addEventListener(ev,()=>{PB.paused=false}));
@@ -897,7 +898,7 @@ $('#app').addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.
  if(k==='news'){const t=String(d.get('title')).trim(),s=String(d.get('summary')).trim(),bd=String(d.get('body')).trim();if(!t||!s||!bd)return toast('Completa título, resumen y contenido.');const rec={title:t,cat:CATS.includes(d.get('cat'))?d.get('cat'):'Consejo',summary:s,body:bd,featured:d.get('featured')==='on',source:String(d.get('source')).trim(),url:/^https?:\/\//.test(String(d.get('url')).trim())?String(d.get('url')).trim():'',pub};const ex=S.news.find(x=>x.id===edit.id);if(ex)Object.assign(ex,rec);else S.news.unshift({id:nid(),date:today(),...rec});}
  if(k==='routes'){const r=cleanRoute(edit.d);if(!r.k)return toast('Ponle un nombre a la ruta.');if(pub&&!routeOk(r))return toast('Completa la lista de verificación para publicar.');r.pub=pub;const i=S.routes.findIndex(x=>x.id===edit.id);if(i>=0)S.routes[i]=r;else{r.id=nid();S.routes.push(r)}}
  if(k==='areas'){const a={...edit.d};['k','what','risk','habit'].forEach(x=>{a[x]=fx(a[x])});if(!a.k)return toast('Ponle un nombre al área.');if(pub&&!(a.what&&a.risk&&a.habit))return toast('Completa qué se hace, qué podría salir mal y lo que sí se puede hacer.');a.pub=pub;const i=S.areas.findIndex(x=>x.id===edit.id);if(i>=0)S.areas[i]=a;else{a.id=nid();S.areas.push(a)}}
- if(k==='poli'){const d=edit.d;S.poli={bubble:!!d.bubble,greeting:fx(d.greeting)||'Conóceme',tips:(d.tips||[]).map(fx).filter(Boolean)};save();edit=null;toast('Cambios guardados. Ya se ven en el portal.');return route()}
+ if(k==='poli'){const d=edit.d;S.poli={bubble:!!d.bubble,greeting:fx(d.greeting)||GREET,tips:(d.tips||[]).map(fx).filter(Boolean)};save();edit=null;toast('Cambios guardados. Ya se ven en el portal.');return route()}
  save();edit=null;toast(pub?'Publicado en el portal.':'Borrador guardado. No se ve en el portal.');route();
 });
 $('#app').addEventListener('input',e=>{const t=e.target,f=t.closest&&t.closest('form.ed');if(!f)return;const p=t.dataset&&t.dataset.p;if(p&&edit&&edit.d){let v=t.type==='checkbox'?t.checked:t.value;if(t.dataset.num)v=v===''?null:+v;setPath(edit.d,p,v)}renderPv();if(f.dataset.form==='routes')renderChk()});
