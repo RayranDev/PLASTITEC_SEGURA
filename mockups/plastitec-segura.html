@@ -35,6 +35,7 @@ nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{padding:10px 14px;border-radius:99px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 nav a:hover{background:var(--tint)}
 nav a[aria-current=page]{background:var(--deep);color:#fff}
+.quiet{color:inherit;opacity:.7;text-decoration:underline;text-underline-offset:3px}.quiet:hover,.quiet:focus-visible{opacity:1}
 /* carousel */
 .carousel{position:relative;margin-top:22px;border-radius:20px;overflow:hidden;background:linear-gradient(120deg,var(--hero1),var(--hero2));color:#fff;min-height:380px;isolation:isolate}
 .carousel:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background:linear-gradient(#a5e6e31f 1px,transparent 1px),linear-gradient(90deg,#a5e6e31f 1px,transparent 1px);background-size:30px 30px}
@@ -167,7 +168,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;colo
  <nav id="nav" aria-label="Principal"></nav>
 </div></header>
 <div class="wrap"><main id="app" tabindex="-1"></main>
-<footer>Plastitec S.A. · Portal de ciberseguridad · Versión de demostración: los datos se guardan solo en este navegador.</footer></div>
+<footer>Plastitec S.A. · Portal de ciberseguridad · Versión de demostración: los datos se guardan solo en este navegador. · <a id="adminlink" class="quiet" href="#admin">Acceso del equipo de TI</a></footer></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
 (()=>{
@@ -643,7 +644,7 @@ function vAdmin(){
  }
  return `<div class="head" style="margin-top:28px"><div><span class="tag" style="color:var(--mid)">Panel de administración · Demo</span><h1 style="font-size:34px;letter-spacing:-.04em">Gestiona el portal</h1></div><button data-act="logout">Cerrar sesión</button></div><div class="tabs" role="group" aria-label="Secciones">${tabs.map(([k,v])=>`<button data-act="tab" data-v="${k}" aria-pressed="${tab===k}">${v}</button>`).join('')}</div><div class="panel">${body}</div>`}
 /* ---------- router ---------- */
-const NAV=[['inicio','Noticias'],['aprende','Aprende con Poli'],['guias','Guías'],['poli','Conoce a Poli'],['admin','Administrar']];
+const NAV=[['inicio','Noticias'],['aprende','Aprende con Poli'],['guias','Guías'],['poli','Conoce a Poli']];
 function route(){
  stopAuto();
  const [name,arg]=(location.hash.slice(1)||'inicio').split('/');let html='',cur=name;
@@ -658,7 +659,8 @@ function route(){
  else if(name==='poli')html=vPoli();
  else if(name==='inicio')html=vHome();
  else html=vMissing();
- $('#nav').innerHTML=NAV.map(([k,v])=>`<a href="#${k}" ${cur===k?'aria-current="page"':''}>${v}</a>`).join('');
+ $('#nav').innerHTML=(isAdmin()?[...NAV,['admin','Panel']]:NAV).map(([k,v])=>`<a href="#${k}" ${cur===k?'aria-current="page"':''}>${v}</a>`).join('');
+ $('#adminlink').textContent=isAdmin()?'Panel de administración':'Acceso del equipo de TI';
  $('#app').innerHTML=html;
  if(name==='admin'&&isAdmin()&&edit)renderPv();
  if(name==='inicio')startAuto();
