@@ -37,15 +37,15 @@ nav a:hover{background:var(--tint)}
 nav a[aria-current=page]{background:var(--deep);color:#fff}
 .quiet{color:inherit;opacity:.7;text-decoration:underline;text-underline-offset:3px}.quiet:hover,.quiet:focus-visible{opacity:1}
 /* carousel */
-.carousel{position:relative;margin-top:22px;border-radius:20px;overflow:hidden;background:linear-gradient(120deg,var(--hero1),var(--hero2));color:#fff;height:420px;isolation:isolate}
+.carousel{position:relative;margin-top:22px;border-radius:20px;overflow:hidden;background:linear-gradient(120deg,var(--hero1),var(--hero2));color:#fff;height:480px;isolation:isolate}
 .carousel:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background:linear-gradient(#a5e6e31f 1px,transparent 1px),linear-gradient(90deg,#a5e6e31f 1px,transparent 1px);background-size:30px 30px}
 .slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:10px;padding:clamp(20px,4vw,48px) clamp(20px,4vw,48px) 84px;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .5s,transform .5s,visibility .5s}
 .slide.on{opacity:1;visibility:visible;transform:none}
 .slide .copy{display:grid;gap:14px;justify-items:start;--acc:var(--light)}
 .slide[data-cat=Alerta] .copy{--acc:#ffc27a}.slide[data-cat=Guía] .copy{--acc:#a9d4ff}.slide[data-cat=Consejo] .copy{--acc:#c2f1ae}
 .tag{font:650 11px Consolas,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--acc,var(--mid));border:1px solid currentColor;border-radius:99px;padding:4px 11px;display:inline-block}
-.slide .copy{min-height:0}
-.slide h2{font-size:clamp(28px,4.6vw,52px);line-height:1.02;letter-spacing:-.05em;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
+.slide .copy{min-height:0;max-height:100%;overflow:hidden}
+.slide h2{font-size:clamp(28px,4.2vw,46px);line-height:1.04;letter-spacing:-.045em;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 .slide p{color:#d5e6ee;max-width:46ch;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 .slide .primary{background:var(--acc);color:#0b2437;border-color:var(--acc)}
 .slide .art{display:grid;place-items:center;position:relative;align-self:center}
@@ -709,7 +709,7 @@ Qué hacer
 · Si ya escribiste tu clave en una página dudosa, cámbiala y avisa a TI.
 · Activa la verificación en dos pasos.`}
 ],
-routes:withImgs(seedRoutes(ACTS())),areas:withImgs(seedAreas()),poli:defaultPoli(),images:defImgs(),season:'auto',inboxSkip:[]});
+routes:withImgs(seedRoutes(ACTS())),areas:withImgs(seedAreas()),poli:defaultPoli(),images:defImgs(),season:'normal',seasonV:2,inboxSkip:[]});
 const SUGGESTIONS=[
 {id:'s1',source:'INCIBE-CERT (simulación)',cat:'Alerta',title:'Facturas falsas con adjuntos comprimidos',summary:'Circulan correos con facturas en archivos .zip que instalan software malicioso.',body:'Si recibes una factura que no esperabas, no abras el archivo comprimido. Confirma con Compras o con el proveedor por un canal conocido y avisa a TI si algo no coincide.'},
 {id:'s2',source:'ColCERT (simulación)',cat:'Guía',title:'Cómo reconocer una videollamada falsa de un directivo',summary:'Los fraudes por voz o video imitan a jefes para pedir pagos urgentes.',body:'Ante una petición urgente de dinero o de datos, aunque parezca tu jefe, cuelga y vuelve a contactar por el número que ya tenías. Ninguna aprobación de pago debería saltarse el proceso interno.'}];
@@ -722,7 +722,7 @@ function migrate(v){
  const dp=defaultPoli();v.poli=Object.assign(dp,v.poli&&typeof v.poli==='object'?v.poli:{});
  if(!Array.isArray(v.poli.tips))v.poli.tips=defaultPoli().tips;
  v.palette=v.palette||'clinic';v.nextId=v.nextId||1000;v.sugDone=v.sugDone||[];
- v.images=mergeImgs(v.images);v.season=v.season||'auto';v.inboxSkip=Array.isArray(v.inboxSkip)?v.inboxSkip:[];withImgs(v.routes);withImgs(v.areas);
+ v.images=mergeImgs(v.images);if(v.seasonV!==2){v.season='normal';v.seasonV=2}v.season=v.season||'normal';v.inboxSkip=Array.isArray(v.inboxSkip)?v.inboxSkip:[];withImgs(v.routes);withImgs(v.areas);
  return v}
 const load=()=>{let raw=null;try{raw=localStorage.getItem(KEY);const v=JSON.parse(raw);if(v&&Array.isArray(v.news)&&(Array.isArray(v.acts)||Array.isArray(v.routes))){if(Array.isArray(v.acts)&&!Array.isArray(v.routes)){try{localStorage.setItem(KEY+'-backup',raw)}catch{}}return migrate(v)}}catch{try{if(raw)localStorage.setItem(KEY+'-backup',raw)}catch{}}return seed()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
