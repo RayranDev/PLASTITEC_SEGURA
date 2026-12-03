@@ -215,6 +215,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 100px;col
 .fig.sm{max-width:440px}
 .storygrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(20px,4vw,44px);align-items:start}
 .storygrid .fig{position:sticky;top:96px}
+.rules3{margin:0;padding-left:1.2em;display:grid;gap:4px;font-weight:650}
 @media(max-width:820px){.storygrid{grid-template-columns:1fr}.storygrid .fig{position:static;max-width:340px}}
 .areabox .fig{max-width:460px}
 .tip.withimg{grid-template-columns:90px minmax(0,1fr) minmax(170px,260px)}
@@ -805,13 +806,21 @@ function vRun(){
 function vPoli(){
  return `<section class="poli-hero"><span class="logo"><img src="${iconSrc()}" alt="Poli, el armadillo de Plastitec Segura"></span><div><span class="tag" style="color:var(--light)">Conoce a tu guía</span><h1>Hola, soy Poli</h1><p>Soy el armadillo que te acompaña en Plastitec Segura. Mi trabajo es ayudarte a cuidar la información de todos, sin complicaciones ni regaños.</p><span class="motto">Frena · Verifica · Reporta</span></div></section>
  <section class="block"><div class="head"><h2>Ficha de Poli</h2></div><div class="facts"><div class="fact"><span>Nombre</span><b>Poli</b><p class="meta">Me llamo así por «polímero», el material con el que se trabaja aquí.</p></div><div class="fact"><span>Especie</span><b>Armadillo</b><p class="meta">Mi caparazón es de placas que encajan.</p></div><div class="fact"><span>Oficio</span><b>Guía de ciberseguridad</b><p class="meta">Te acompaño en las rutas y los repasos.</p></div><div class="fact"><span>Superpoder</span><b>Hacer que todo encaje</b><p class="meta">Cada persona es una pieza de la protección y yo ayudo a que encajen.</p></div></div></section>
- <section class="block"><div class="head"><h2>Mi historia</h2></div><div class="storygrid"><div class="story">
- <p>Nací en Plastitec, donde cada día trabajamos para fabricar bolsas usadas en la atención de personas, como las que contienen suero o sangre. Mi nombre viene de <b>polímero</b>: el polipropileno es uno de los materiales que dan comienzo a esta historia.</p>
- <p>Todo empieza cuando llega el polipropileno. En las máquinas, el calor transforma y une el material hasta convertirlo en ducto o manga, que se organiza en rollos. Después, los rollos pasan al almacén, desde donde se distribuyen a las líneas de producción.</p>
- <p>En las líneas, el equipo une el material y ensambla las bolsas con sus componentes, como mariposas y ductos. Luego llega la identificación: se imprime en la bolsa el nombre o la información que corresponda. Cada etapa necesita atención, coordinación y el trabajo de muchas personas.</p>
- <p>Mi caparazón me recuerda a ese equipo: sus placas encajan para protegerme. Con la información pasa algo parecido. Quien revisa un correo antes de hacer clic, protege su contraseña, confirma una solicitud o avisa cuando algo no cuadra también ayuda a cuidar lo que construimos juntos.</p>
- <p>Por eso soy tu guía de ciberseguridad. No estoy aquí para vigilarte ni para regañarte: estoy para acompañarte, compartir lo que sé y recordarte que <b>avisar a tiempo también es una forma de proteger a los demás</b>.</p>
- <p>Y cuando dudes, acuérdate de mis tres reglas.</p></div>${figHtml('origen',true,'Poli observando cómo encajan las piezas en una planta de producción')}</div></section>
+ <section class="block"><div class="head"><h2>Mi historia comienza en Plastitec</h2></div><div class="storygrid"><div class="story">
+<p><b>¡Hola! Soy Poli.</b></p>
+<p>Nací en un lugar donde el trabajo de muchas personas se transforma en productos que ayudan a cuidar vidas.</p>
+<p>Mi nombre viene de la palabra <b>polímero</b>, porque, al igual que muchos de los productos que fabricamos en Plastitec, mi historia comienza con el polipropileno.</p>
+<p>Desde la transformación de la materia prima hasta el ensamblaje y la identificación de nuestras bolsas, cada etapa requiere atención, responsabilidad, coordinación y trabajo en equipo.</p>
+<p>Y eso me enseñó algo muy importante: <b>proteger lo que construimos es responsabilidad de todos.</b></p>
+<p>Mi caparazón está formado por pequeñas placas que trabajan juntas para protegerme. En Plastitec sucede algo parecido: cada persona representa una parte fundamental de nuestra protección.</p>
+<p>Cuando revisas un correo antes de hacer clic, proteges tu contraseña, verificas una solicitud o reportas algo sospechoso, estás fortaleciendo nuestro gran caparazón.</p>
+<p>Porque detrás de cada equipo, cada sistema y cada dato hay personas, procesos y un propósito que debemos cuidar.</p>
+<p>Por eso soy tu compañero de ciberseguridad.</p>
+<p>No estoy aquí para vigilarte ni para regañarte. Estoy aquí para acompañarte, enseñarte y ayudarte a tomar decisiones seguras.</p>
+<p>No necesitas ser un experto en tecnología para proteger nuestra empresa. Las pequeñas acciones también hacen grandes diferencias.</p>
+<p>Y recuerda mis tres reglas:</p>
+<ul class="rules3"><li>Piensa antes de actuar.</li><li>Verifica antes de confiar.</li><li>Reporta antes de que sea tarde.</li></ul>
+<p><b>¡Juntos somos el caparazón que protege a Plastitec!</b></p></div>${figHtml('origen',true,'Poli observando cómo encajan las piezas en una planta de producción')}</div></section>
  <section class="block"><div class="head"><h2>Mis tres reglas</h2></div><div class="rules"><div class="rule">${rimg('frena')}<i>01</i><b>Frena</b><p>Si algo te pide urgencia, dinero o una contraseña, haz una pausa. Nada legítimo se pierde por esperar cinco minutos.</p></div><div class="rule">${rimg('verifica')}<i>02</i><b>Verifica</b><p>Confirma por un canal que ya conocías: el contacto registrado, la llamada al número oficial, el responsable del área.</p></div><div class="rule">${rimg('reporta')}<i>03</i><b>Reporta</b><p>Avisa a TI aunque no estés seguro o ya hayas hecho clic. Reportar rápido ayuda a todos y nunca es motivo de reproche.</p></div></div></section>
  <section class="block"><div class="tip"><span class="logo"><img src="${iconSrc()}" alt=""></span><div><b>Un dato real sobre los armadillos</b><p>Yo soy un personaje, pero los armadillos de verdad tienen el caparazón formado por placas óseas, y algunas especies pueden enrollarse en bola para protegerse. Ese detalle me encanta: protección hecha de piezas que encajan, igual que lo que hacemos entre todos en Plastitec.</p></div></div></section>
  <section class="block"><div class="actions"><a class="primary" href="#aprende">Aprender con Poli</a><a href="#inicio">Volver a las noticias</a></div></section>`}
