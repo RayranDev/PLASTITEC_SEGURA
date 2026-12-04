@@ -172,6 +172,12 @@ nav a[aria-current=page]{border-color:var(--deep)}
 .dots{margin:0 auto 0 4px;min-width:0;overflow-x:auto;scrollbar-width:none}
 .dots button{min-width:28px}.dots button:after{width:16px}.dots button[aria-current=true]:after{width:26px}
 }
+.poli-hero .actions{margin-top:14px}
+.poli-hero .actions .primary{background:var(--light);color:#0b2437;border-color:var(--light)}
+.poli-hero .actions button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.poli-hero .actions button:hover{background:rgba(255,255,255,.14)}
+html[data-campaign=teaser] header img,html[data-campaign=teaser] main img,html[data-campaign=teaser] #nav img,html[data-campaign=teaser] .pb img,html[data-campaign=teaser] .say img{filter:brightness(0) opacity(.5)}
+html[data-campaign=teaser] .poli-hero img,html[data-campaign=teaser] .carousel img,html[data-campaign=teaser] .tip img{filter:brightness(0) invert(1) opacity(.4)}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
 .poli-hero{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(18px,4vw,40px);align-items:center;background:linear-gradient(120deg,var(--hero1),var(--hero2));color:#fff;border-radius:20px;padding:clamp(20px,4vw,40px);margin-top:22px}
 .poli-hero .logo{width:220px;height:220px;border-radius:24px;border-width:3px}
@@ -339,6 +345,11 @@ const defImgs=()=>DEF_IMGS.map(x=>({...x}));
 function mergeImgs(a){const out=Array.isArray(a)?a.filter(i=>i&&i.id&&i.file&&i.group):[];DEF_IMGS.forEach(d=>{const ex=out.find(i=>i.id===d.id);if(!ex)out.push({...d});else{ex.file=d.file;ex.group=d.group}});return out}
 const ROUTE_IMG={'Contraseñas y accesos':'accesos','Dispositivos y datos':'dispositivos','Phishing':'verifica','Ingeniería social':'frena','Fraudes y pagos':'confirma','Planta y puestos de trabajo':'equipo','Qué hacer ante un incidente':'reporta'};
 const withImgs=a=>{(a||[]).forEach(r=>{if(r.img===undefined)r.img=ROUTE_IMG[r.k]||''});return a};
+const CAMPAIGNS=[
+{k:'normal',label:'Operación normal',desc:'Noticias y alertas al frente; Poli acompaña como embajador. Es la portada de siempre.'},
+{k:'teaser',label:'Expectativa (teaser)',desc:'Solo la silueta de Poli y «Algo nuevo está llegando a Plastitec». No muestra su imagen ni su historia. Lo demás sigue funcionando.'},
+{k:'lanzamiento',label:'Lanzamiento',desc:'Poli protagoniza la portada: «¡Hola! Soy Poli», su historia y su lema.'},
+{k:'posicionamiento',label:'Posicionamiento',desc:'Poli sigue visible con su consejo arriba y las noticias ganan protagonismo.'}];
 const SEASONS=[
 {k:'normal',label:'Normal',when:'El resto del año',art:null,icon:'transparente'},
 {k:'halloween',label:'Halloween',when:'Del 20 al 31 de octubre',art:'halloween',icon:'icono-halloween'},
@@ -719,7 +730,7 @@ Qué hacer
 · Si ya escribiste tu clave en una página dudosa, cámbiala y avisa a TI.
 · Activa la verificación en dos pasos.`}
 ],
-routes:withImgs(seedRoutes(ACTS())),areas:withImgs(seedAreas()),poli:defaultPoli(),report:defaultReport(),images:defImgs(),season:'normal',seasonV:2,inboxSkip:[]});
+routes:withImgs(seedRoutes(ACTS())),areas:withImgs(seedAreas()),poli:defaultPoli(),report:defaultReport(),campaign:'normal',campaignPrev:null,images:defImgs(),season:'normal',seasonV:2,inboxSkip:[]});
 const SUGGESTIONS=[
 {id:'s1',source:'INCIBE-CERT (simulación)',cat:'Alerta',title:'Facturas falsas con adjuntos comprimidos',summary:'Circulan correos con facturas en archivos .zip que instalan software malicioso.',body:'Si recibes una factura que no esperabas, no abras el archivo comprimido. Confirma con Compras o con el proveedor por un canal conocido y avisa a TI si algo no coincide.'},
 {id:'s2',source:'ColCERT (simulación)',cat:'Guía',title:'Cómo reconocer una videollamada falsa de un directivo',summary:'Los fraudes por voz o video imitan a jefes para pedir pagos urgentes.',body:'Ante una petición urgente de dinero o de datos, aunque parezca tu jefe, cuelga y vuelve a contactar por el número que ya tenías. Ninguna aprobación de pago debería saltarse el proceso interno.'}];
@@ -729,6 +740,7 @@ function migrate(v){
  if(!Array.isArray(v.routes))v.routes=seedRoutes(Array.isArray(v.acts)?v.acts:[]);
  delete v.acts;
  if(!Array.isArray(v.areas))v.areas=seedAreas();
+ if(!CAMPAIGNS.some(c=>c.k===v.campaign))v.campaign='normal';if(!CAMPAIGNS.some(c=>c.k===v.campaignPrev))v.campaignPrev=null;
  v.report=Object.assign(defaultReport(),v.report&&typeof v.report==='object'?v.report:{});
  const dp=defaultPoli();v.poli=Object.assign(dp,v.poli&&typeof v.poli==='object'?v.poli:{});
  if(!Array.isArray(v.poli.tips))v.poli.tips=defaultPoli().tips;
@@ -751,11 +763,18 @@ function carousel(){
  const f=liveNews().filter(n=>n.featured).slice(0,5);if(!f.length)return '';
  if(slideI>=f.length)slideI=0;
  return `<section class="carousel" aria-roledescription="carrusel" aria-label="Noticias destacadas" id="car">${f.map((n,i)=>`<article class="slide${i===slideI?' on':''}" data-cat="${esc(n.cat)}" role="group" aria-roledescription="diapositiva" aria-label="${i+1} de ${f.length}" ${i===slideI?'':'aria-hidden="true" inert'}><div class="copy"><span class="tag">${esc(n.cat)} · ${fmt(n.date)}</span><h2>${esc(n.title)}</h2><p>${esc(n.summary)}</p><a class="primary" href="#noticia/${n.id}">Leer ahora</a></div><div class="art" aria-hidden="true">${artImg(n.img)}</div></article>`).join('')}<div class="ctrl"><button data-act="prev" aria-label="Noticia anterior">‹</button><button data-act="next" aria-label="Noticia siguiente">›</button><div class="dots">${f.map((n,i)=>`<button data-act="go" data-i="${i}" aria-label="Ir a la noticia ${i+1}" ${i===slideI?'aria-current="true"':''}></button>`).join('')}</div><button data-act="auto" aria-label="${auto?'Pausar carrusel':'Reanudar carrusel'}">${auto?'❚❚ Pausar':'▶ Reanudar'}</button></div></section>`}
+const campaign=()=>CAMPAIGNS.some(c=>c.k===S.campaign)?S.campaign:'normal';
+function heroLaunch(){return `<section class="poli-hero"><span class="logo"><img src="${iconSrc()}" alt="Poli, el armadillo de Plastitec Segura"></span><div><span class="tag" style="color:var(--light)">Un nuevo compañero llega a Plastitec</span><h1>¡Hola! Soy Poli.</h1><p><b>Tu compañero de ciberseguridad.</b> Nací en Plastitec y tengo una misión: acompañarte a proteger nuestra información y cuidar lo que juntos construimos.</p><div class="actions"><a class="primary" href="#poli">Conoce mi historia</a><button type="button" data-act="goto-news">Explora Plastitec Segura</button></div><span class="motto">Piensa · Verifica · Reporta</span></div></section>`}
+function heroTeaser(){return `<section class="poli-hero teaser"><span class="logo"><img src="assets/poli-transparente.png" alt="Silueta de un personaje que aún no conocemos"></span><div><span class="tag" style="color:var(--light)">Muy pronto</span><h1>Algo nuevo está llegando a Plastitec</h1><p>Estamos preparando algo para cuidar entre todos lo que construimos. Muy pronto sabrás de qué se trata.</p></div></section>`}
+const tipBlock=()=>`<section class="block"><div class="tip withimg"><span class="logo"><img src="${iconSrc()}" alt=""></span><div><b>Consejo de Poli</b><p>Si algo te pide urgencia, dinero o una contraseña, haz una pausa y verifica por un canal que ya conocías. <a href="#poli" style="color:var(--light)">Conoce mi historia ›</a></p></div>${tipImg('confirma')}</div></section>`;
 function vHome(){
- const l=liveNews(),list=l.filter(n=>filter==='Todas'||n.cat===filter);
- return `${carousel()}<section class="block" aria-labelledby="h-news"><div class="head"><h2 id="h-news">Últimas noticias</h2><div class="chips" role="group" aria-label="Filtrar por tema">${['Todas',...CATS].map(c=>`<button data-act="cat" data-v="${c}" aria-pressed="${filter===c}">${c}</button>`).join('')}</div></div><div class="grid">${list.slice(0,showAll?999:9).map(card).join('')||'<p class="meta">Aún no hay noticias en este tema.</p>'}</div>${list.length>9&&!showAll?`<div class="actions" style="margin-top:16px"><button data-act="more">Ver las ${list.length} noticias</button></div>`:''}</section>
+ const l=liveNews(),list=l.filter(n=>filter==='Todas'||n.cat===filter),cm=campaign();
+ const head=cm==='lanzamiento'?heroLaunch():cm==='teaser'?heroTeaser():'';
+ const tip=cm==='teaser'?'':tipBlock();
+ return `${head}${carousel()}${cm==='posicionamiento'?tip:''}<section class="block" aria-labelledby="h-news"><div class="head"><h2 id="h-news">Últimas noticias</h2><div class="chips" role="group" aria-label="Filtrar por tema">${['Todas',...CATS].map(c=>`<button data-act="cat" data-v="${c}" aria-pressed="${filter===c}">${c}</button>`).join('')}</div></div><div class="grid">${list.slice(0,showAll?999:9).map(card).join('')||'<p class="meta">Aún no hay noticias en este tema.</p>'}</div>${list.length>9&&!showAll?`<div class="actions" style="margin-top:16px"><button data-act="more">Ver las ${list.length} noticias</button></div>`:''}</section>
  <section class="block" aria-labelledby="h-prac"><div class="head"><h2 id="h-prac">Aprende con Poli</h2><a href="#aprende">Ver todas las rutas ›</a></div><div class="grid">${liveRoutes().map((x,i)=>topicCard(x,i)).join('')}</div></section>
- <section class="block"><div class="tip withimg"><span class="logo"><img src="${iconSrc()}" alt=""></span><div><b>Consejo de Poli</b><p>Si algo te pide urgencia, dinero o una contraseña, haz una pausa y verifica por un canal que ya conocías. <a href="#poli" style="color:var(--light)">Conoce mi historia ›</a></p></div>${tipImg('confirma')}</div></section>`}
+ ${cm==='posicionamiento'?'':tip}`}
+function vTeaserPoli(){return heroTeaser()+`<div class="actions" style="margin-top:18px"><a class="primary" href="#inicio">Volver a las noticias</a></div>`}
 function articleHtml(n,draft){return `<article class="paper"><a href="#inicio">‹ Volver a noticias</a><span class="tag" style="color:var(--mid)">${esc(n.cat)} · ${fmt(n.date)}${draft?' · Borrador':''}</span><h1>${esc(n.title)}</h1><p class="meta">${esc(n.summary)}</p>${figHtml(n.img)}${n.source?`<p class="meta">Fuente: ${/^https?:\/\//.test(n.url||'')?`<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.source)} ↗</a>`:esc(n.source)}</p>`:''}<div class="body">${esc(n.body)}</div><div class="actions"><a class="primary" href="#aprende">Aprender con Poli</a></div></article>`}
 function vNews(id){const n=S.news.find(x=>x.id===id&&(x.pub||isAdmin()));if(!n)return vMissing();return articleHtml(n,!n.pub)}
 function vMissing(){return `<div class="paper"><h1>No encontramos esa página</h1><a class="primary" href="#inicio">Volver al inicio</a></div>`}
@@ -1007,6 +1026,7 @@ function lookPage(){
  const prev=s=>`<span class="sprev"><img class="a${s.art?'':' ic'}" src="${esc(s.art?imgSrc(s.art):imgSrc('transparente'))}" alt="">${s.art?`<img class="i" src="${esc(imgSrc(s.icon))}" alt="">`:''}</span>`;
  const opt=(k,label,when,s,pressed,extra)=>`<button type="button" class="seasoncard" data-act="season" data-v="${k}" aria-pressed="${pressed}">${prev(s)}<b>${label}</b><span class="meta">${when}</span>${extra||''}</button>`;
  return admHead('Apariencia','Apariencia','Los colores del portal y la temporada de Poli. Los cambios se ven al instante en el portal.')
+ +`<h2 class="adm-h2">Modo de la portada</h2><p>Define qué protagoniza la portada según la etapa de la campaña de Poli. Nada cambia solo: el cambio lo haces tú, y puedes volver al modo anterior.</p><div class="seasons" role="group" aria-label="Modo de la portada">${CAMPAIGNS.map(c=>`<button type="button" class="seasoncard" data-act="campaign" data-v="${c.k}" aria-pressed="${campaign()===c.k}"><b>${c.label}</b><span class="meta">${c.desc}</span></button>`).join('')}</div><div class="actions" style="margin-top:12px">${S.campaignPrev?`<button type="button" data-act="campaign-undo">↩ Volver al modo anterior (${esc((CAMPAIGNS.find(c=>c.k===S.campaignPrev)||{}).label||'')})</button>`:''}<a href="#inicio">Ver la portada ›</a></div>`
  +`<h2 class="adm-h2">Paleta de colores</h2><div class="swatch" role="group" aria-label="Paleta">${Object.entries(PAL).map(([k,v])=>`<button type="button" data-act="pal" data-v="${k}" aria-pressed="${S.palette===k}" class="${S.palette===k?'primary':''}">${v}</button>`).join('')}</div>`
  +`<h2 class="adm-h2">Temporada de Poli</h2><p>Ahora el portal muestra: <b>${esc(cur.label)}</b> (${auto?'automática según la fecha':'elegida a mano'}). Cambia la imagen grande de la portada y el ícono pequeño de Poli en todo el portal.</p><div class="seasons" role="group" aria-label="Temporada">${opt('auto','Automática según la fecha','Hoy corresponde: '+esc(td.label),td,auto,'')}${SEASONS.map(s=>opt(s.k,esc(s.label),esc(s.when),s,!auto&&S.season===s.k,s.k===td.k?'<span class="badge pub">Corresponde a hoy</span>':'')).join('')}</div>`
  +`<hr style="border:0;border-top:1px solid var(--tint);margin:28px 0 20px"><p class="meta">¿Quieres empezar de cero con los contenidos de ejemplo?</p><button type="button" class="danger" data-act="reset">Restablecer datos de demostración</button>`}
@@ -1057,7 +1077,8 @@ function route(){
  stopAuto();
  const [name,arg]=(location.hash.slice(1)||'inicio').split('/');let html='',cur=name;
  if(['talleres','taller','prueba'].includes(name)){location.replace('#aprende');return}
- document.documentElement.dataset.palette=S.palette;
+ document.documentElement.dataset.palette=S.palette;document.documentElement.dataset.campaign=campaign();
+ const tz=campaign()==='teaser'&&name!=='admin';
  if(name==='admin'&&!isAdmin()){html=vLogin()}
  else if(name==='admin'){html=vAdmin()}
  else if(name==='noticia')html=vNews(+arg),cur='inicio';
@@ -1065,10 +1086,10 @@ function route(){
  else if(name==='repaso'){if(!R||R.key!=='repaso')startRun('repaso');html=vRun();cur='aprende'}
  else if(name==='guias')html=vLibrary();
  else if(name==='reportar')html=vReport();
- else if(name==='poli')html=vPoli();
+ else if(name==='poli')html=tz?vTeaserPoli():vPoli(),cur=tz?'inicio':cur;
  else if(name==='inicio')html=vHome();
  else html=vMissing();
- $('#nav').innerHTML=(isAdmin()?[...NAV,['admin','Panel']]:NAV).map(([k,v])=>`<a href="#${k}" ${k==='poli'?'class="navpoli" ':''}${cur===k?'aria-current="page"':''}>${k==='poli'?'<img src="'+iconSrc()+'" alt="">':''}${v}</a>`).join('');
+ $('#nav').innerHTML=(isAdmin()?[...NAV,['admin','Panel']]:NAV).filter(x=>!(tz&&x[0]==='poli')).map(([k,v])=>`<a href="#${k}" ${k==='poli'?'class="navpoli" ':''}${cur===k?'aria-current="page"':''}>${k==='poli'?'<img src="'+iconSrc()+'" alt="">':''}${v}</a>`).join('');
  $('#adminlink').textContent=isAdmin()?'Panel de administración':'Acceso del equipo de TI';
  $('#app').innerHTML=html;
  document.querySelectorAll('[data-poli-icon]').forEach(i=>{i.src=iconSrc()});
@@ -1093,7 +1114,7 @@ function pbText(text,tip){const m=$('#pbMsg');$('#pbText').textContent=text;$('#
 const pwSeen=()=>{try{return localStorage.getItem('ps-poli-bienvenida')==='1'}catch{return true}};
 function pwClose(){try{localStorage.setItem('ps-poli-bienvenida','1')}catch{}$('#pw').hidden=true;pbSync(curName)}
 let curName='';
-function pbSync(name){curName=name;const wel=S.poli.bubble!==false&&!pwSeen()&&name!=='poli'&&name!=='admin';$('#pw').hidden=!wel;if(name==='poli'&&!pwSeen())try{localStorage.setItem('ps-poli-bienvenida','1')}catch{}$('#pb').hidden=wel||!(S.poli.bubble!==false&&!pbGone()&&name!=='poli'&&name!=='admin');if($('#pb').hidden)PB.paused=false;if(!PB.tip)$('#pbText').textContent=fx(S.poli.greeting)||GREET}
+function pbSync(name){curName=name;const tzb=campaign()==='teaser',wel=!tzb&&S.poli.bubble!==false&&!pwSeen()&&name!=='poli'&&name!=='admin';$('#pw').hidden=!wel;if(name==='poli'&&!pwSeen())try{localStorage.setItem('ps-poli-bienvenida','1')}catch{}$('#pb').hidden=tzb||wel||!(S.poli.bubble!==false&&!pbGone()&&name!=='poli'&&name!=='admin');if($('#pb').hidden)PB.paused=false;if(!PB.tip)$('#pbText').textContent=fx(S.poli.greeting)||GREET}
 function pbLoop(ms){clearTimeout(PB.t);PB.t=setTimeout(()=>{
  if($('#pb').hidden||PB.paused||RMQ.matches)return pbLoop(1500);
  if(!PB.tip){const tips=(S.poli.tips||[]).map(fx).filter(Boolean);if(!tips.length)return pbLoop(14000);PB.tip=true;pbText(tips[PB.i++%tips.length],true);pbLoop(7000)}
@@ -1108,6 +1129,7 @@ pbLoop(6000);
 $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=+b.dataset.id,v=b.dataset.v;
  if(a==='prev')return show(slideI-1);if(a==='next')return show(slideI+1);if(a==='go')return show(+b.dataset.i);
  if(a==='auto'){auto=!auto;b.textContent=auto?'❚❚ Pausar':'▶ Reanudar';b.setAttribute('aria-label',auto?'Pausar carrusel':'Reanudar carrusel');$('#car').setAttribute('aria-live',auto?'off':'polite');auto?startAuto():stopAuto();return}
+ if(a==='goto-news'){document.getElementById('h-news')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
  if(a==='cat'){filter=v;showAll=false;return rerender(true)}
  if(a==='more'){showAll=true;return rerender()}
  if(a==='answer'){const retry=R.phase==='cases',q=curList()[R.step];if(!q||R.intro)return;if(Number.isInteger(R.answer)&&(!retry||R.answer===q.right))return;R.answer=+b.dataset.i;if(!retry&&R.answer!==q.right)R.missed.push({title:q.title,guide:q.guide});return rerender(true)}
@@ -1130,6 +1152,8 @@ $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if
  if(a==='adm-st'){admSt=v;return rerender(true)}
  if(a==='pick-img'){const box=b.closest('.imgpick'),inp=box&&box.querySelector('input[type=hidden]');if(!inp)return;inp.value=b.dataset.id||'';box.querySelectorAll('[data-act=pick-img]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(inp.dataset.p&&edit&&edit.d)setPath(edit.d,inp.dataset.p,inp.value);renderPv();return}
  if(a==='season'){S.season=v;save();return rerender(true)}
+ if(a==='campaign'){if(CAMPAIGNS.some(c=>c.k===v)&&v!==campaign()){S.campaignPrev=campaign();S.campaign=v;save();toast('Modo de portada cambiado. Puedes volver al anterior cuando quieras.')}return rerender(true)}
+ if(a==='campaign-undo'){if(S.campaignPrev){const x=S.campaign;S.campaign=S.campaignPrev;S.campaignPrev=x;save();toast('Volviste al modo anterior de la portada.')}return rerender(true)}
  if(a==='img-rm'){S.images=S.images.filter(i=>i.id!==b.dataset.img);save();toast('Imagen quitada de la biblioteca.');return rerender()}
  if(a==='inbox-refresh'){INBOX.state='idle';loadInbox(true);return}
  if(a==='inbox-src'){INBOX.src=v;return rerender(true)}
