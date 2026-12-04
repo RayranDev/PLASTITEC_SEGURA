@@ -172,6 +172,12 @@ nav a[aria-current=page]{border-color:var(--deep)}
 .dots{margin:0 auto 0 4px;min-width:0;overflow-x:auto;scrollbar-width:none}
 .dots button{min-width:28px}.dots button:after{width:16px}.dots button[aria-current=true]:after{width:26px}
 }
+.teaserpage{min-height:62vh;display:grid;justify-items:center;align-content:center;text-align:center;gap:14px;padding:40px 0}
+.teaserpage h1{font-size:clamp(32px,6vw,60px);letter-spacing:-.05em;line-height:1.02;max-width:16ch}
+.teaserpage p{max-width:46ch;font-size:18px}
+.tsil img{width:min(260px,60vw);height:auto;display:block;animation:tsp 3.2s ease-in-out infinite}
+@keyframes tsp{0%,100%{opacity:.35}50%{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.tsil img{animation:none}}
 .poli-hero .actions{margin-top:14px}
 .poli-hero .actions .primary{background:var(--light);color:#0b2437;border-color:var(--light)}
 .poli-hero .actions button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
@@ -765,16 +771,15 @@ function carousel(){
  return `<section class="carousel" aria-roledescription="carrusel" aria-label="Noticias destacadas" id="car">${f.map((n,i)=>`<article class="slide${i===slideI?' on':''}" data-cat="${esc(n.cat)}" role="group" aria-roledescription="diapositiva" aria-label="${i+1} de ${f.length}" ${i===slideI?'':'aria-hidden="true" inert'}><div class="copy"><span class="tag">${esc(n.cat)} · ${fmt(n.date)}</span><h2>${esc(n.title)}</h2><p>${esc(n.summary)}</p><a class="primary" href="#noticia/${n.id}">Leer ahora</a></div><div class="art" aria-hidden="true">${artImg(n.img)}</div></article>`).join('')}<div class="ctrl"><button data-act="prev" aria-label="Noticia anterior">‹</button><button data-act="next" aria-label="Noticia siguiente">›</button><div class="dots">${f.map((n,i)=>`<button data-act="go" data-i="${i}" aria-label="Ir a la noticia ${i+1}" ${i===slideI?'aria-current="true"':''}></button>`).join('')}</div><button data-act="auto" aria-label="${auto?'Pausar carrusel':'Reanudar carrusel'}">${auto?'❚❚ Pausar':'▶ Reanudar'}</button></div></section>`}
 const campaign=()=>CAMPAIGNS.some(c=>c.k===S.campaign)?S.campaign:'normal';
 function heroLaunch(){return `<section class="poli-hero"><span class="logo"><img src="${iconSrc()}" alt="Poli, el armadillo de Plastitec Segura"></span><div><span class="tag" style="color:var(--light)">Un nuevo compañero llega a Plastitec</span><h1>¡Hola! Soy Poli.</h1><p><b>Tu compañero de ciberseguridad.</b> Nací en Plastitec y tengo una misión: acompañarte a proteger nuestra información y cuidar lo que juntos construimos.</p><div class="actions"><a class="primary" href="#poli">Conoce mi historia</a><button type="button" data-act="goto-news">Explora Plastitec Segura</button></div><span class="motto">Piensa · Verifica · Reporta</span></div></section>`}
-function heroTeaser(){return `<section class="poli-hero teaser"><span class="logo"><img src="assets/poli-transparente.png" alt="Silueta de un personaje que aún no conocemos"></span><div><span class="tag" style="color:var(--light)">Muy pronto</span><h1>Algo nuevo está llegando a Plastitec</h1><p>Estamos preparando algo para cuidar entre todos lo que construimos. Muy pronto sabrás de qué se trata.</p></div></section>`}
+function vTeaserLanding(){return `<section class="teaserpage" aria-labelledby="h-tz"><div class="tsil"><img src="assets/poli-transparente.png" alt="Silueta de un personaje que aún no conocemos"></div><span class="tag" style="color:var(--mid)">Muy pronto</span><h1 id="h-tz">Algo nuevo está llegando a Plastitec</h1><p>Estamos preparando algo para cuidar entre todos lo que construimos. Muy pronto sabrás de qué se trata.</p><p class="meta">Plastitec Segura está en construcción.</p></section>`}
 const tipBlock=()=>`<section class="block"><div class="tip withimg"><span class="logo"><img src="${iconSrc()}" alt=""></span><div><b>Consejo de Poli</b><p>Si algo te pide urgencia, dinero o una contraseña, haz una pausa y verifica por un canal que ya conocías. <a href="#poli" style="color:var(--light)">Conoce mi historia ›</a></p></div>${tipImg('confirma')}</div></section>`;
 function vHome(){
  const l=liveNews(),list=l.filter(n=>filter==='Todas'||n.cat===filter),cm=campaign();
- const head=cm==='lanzamiento'?heroLaunch():cm==='teaser'?heroTeaser():'';
- const tip=cm==='teaser'?'':tipBlock();
+ const head=cm==='lanzamiento'?heroLaunch():'';
+ const tip=tipBlock();
  return `${head}${carousel()}${cm==='posicionamiento'?tip:''}<section class="block" aria-labelledby="h-news"><div class="head"><h2 id="h-news">Últimas noticias</h2><div class="chips" role="group" aria-label="Filtrar por tema">${['Todas',...CATS].map(c=>`<button data-act="cat" data-v="${c}" aria-pressed="${filter===c}">${c}</button>`).join('')}</div></div><div class="grid">${list.slice(0,showAll?999:9).map(card).join('')||'<p class="meta">Aún no hay noticias en este tema.</p>'}</div>${list.length>9&&!showAll?`<div class="actions" style="margin-top:16px"><button data-act="more">Ver las ${list.length} noticias</button></div>`:''}</section>
  <section class="block" aria-labelledby="h-prac"><div class="head"><h2 id="h-prac">Aprende con Poli</h2><a href="#aprende">Ver todas las rutas ›</a></div><div class="grid">${liveRoutes().map((x,i)=>topicCard(x,i)).join('')}</div></section>
  ${cm==='posicionamiento'?'':tip}`}
-function vTeaserPoli(){return heroTeaser()+`<div class="actions" style="margin-top:18px"><a class="primary" href="#inicio">Volver a las noticias</a></div>`}
 function articleHtml(n,draft){return `<article class="paper"><a href="#inicio">‹ Volver a noticias</a><span class="tag" style="color:var(--mid)">${esc(n.cat)} · ${fmt(n.date)}${draft?' · Borrador':''}</span><h1>${esc(n.title)}</h1><p class="meta">${esc(n.summary)}</p>${figHtml(n.img)}${n.source?`<p class="meta">Fuente: ${/^https?:\/\//.test(n.url||'')?`<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.source)} ↗</a>`:esc(n.source)}</p>`:''}<div class="body">${esc(n.body)}</div><div class="actions"><a class="primary" href="#aprende">Aprender con Poli</a></div></article>`}
 function vNews(id){const n=S.news.find(x=>x.id===id&&(x.pub||isAdmin()));if(!n)return vMissing();return articleHtml(n,!n.pub)}
 function vMissing(){return `<div class="paper"><h1>No encontramos esa página</h1><a class="primary" href="#inicio">Volver al inicio</a></div>`}
@@ -1078,18 +1083,19 @@ function route(){
  const [name,arg]=(location.hash.slice(1)||'inicio').split('/');let html='',cur=name;
  if(['talleres','taller','prueba'].includes(name)){location.replace('#aprende');return}
  document.documentElement.dataset.palette=S.palette;document.documentElement.dataset.campaign=campaign();
- const tz=campaign()==='teaser'&&name!=='admin';
- if(name==='admin'&&!isAdmin()){html=vLogin()}
+ const tz=campaign()==='teaser'&&!['admin','reportar'].includes(name);
+ if(tz){html=vTeaserLanding();cur=''}
+ else if(name==='admin'&&!isAdmin()){html=vLogin()}
  else if(name==='admin'){html=vAdmin()}
  else if(name==='noticia')html=vNews(+arg),cur='inicio';
  else if(name==='aprende'){if(arg===undefined||arg===''){R=null;html=vPractice()}else{const ti=+arg;if(!R||R.key!=='aprende:'+ti)startRun('journey',ti);html=vRun()}cur='aprende'}
  else if(name==='repaso'){if(!R||R.key!=='repaso')startRun('repaso');html=vRun();cur='aprende'}
  else if(name==='guias')html=vLibrary();
  else if(name==='reportar')html=vReport();
- else if(name==='poli')html=tz?vTeaserPoli():vPoli(),cur=tz?'inicio':cur;
+ else if(name==='poli')html=vPoli();
  else if(name==='inicio')html=vHome();
  else html=vMissing();
- $('#nav').innerHTML=(isAdmin()?[...NAV,['admin','Panel']]:NAV).filter(x=>!(tz&&x[0]==='poli')).map(([k,v])=>`<a href="#${k}" ${k==='poli'?'class="navpoli" ':''}${cur===k?'aria-current="page"':''}>${k==='poli'?'<img src="'+iconSrc()+'" alt="">':''}${v}</a>`).join('');
+ $('#nav').innerHTML=(isAdmin()?[...NAV,['admin','Panel']]:NAV).filter(()=>!(campaign()==='teaser'&&!isAdmin())).map(([k,v])=>`<a href="#${k}" ${k==='poli'?'class="navpoli" ':''}${cur===k?'aria-current="page"':''}>${k==='poli'?'<img src="'+iconSrc()+'" alt="">':''}${v}</a>`).join('');
  $('#adminlink').textContent=isAdmin()?'Panel de administración':'Acceso del equipo de TI';
  $('#app').innerHTML=html;
  document.querySelectorAll('[data-poli-icon]').forEach(i=>{i.src=iconSrc()});
