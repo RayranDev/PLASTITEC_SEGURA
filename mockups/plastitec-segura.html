@@ -125,6 +125,14 @@ nav a.navpoli[aria-current=page]{background:var(--deep);border-color:var(--deep)
 /* poli bubble */
 .pb{position:fixed;right:16px;bottom:16px;z-index:7;display:flex;align-items:flex-end;max-width:min(330px,calc(100vw - 24px))}
 .pb[hidden]{display:none}
+.pw{position:fixed;right:16px;bottom:16px;z-index:8;display:flex;gap:12px;align-items:flex-start;max-width:min(380px,calc(100vw - 24px));background:var(--panel);border:1.5px solid var(--deep);border-radius:16px;padding:14px;box-shadow:3px 4px 0 var(--line)}
+.pw[hidden]{display:none}
+.pw>img{scale:-1 1;width:64px;height:64px;object-fit:contain;flex:none}
+.pw b{font:700 11px Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.pw p{margin:4px 0 10px;font-size:15px;font-weight:600}
+.pw-act{display:flex;gap:8px;flex-wrap:wrap}
+.pw-act a,.pw-act button{min-height:40px;padding:6px 14px}
+@media(max-width:720px){.pw{left:12px;right:12px;max-width:none}.pw>img{width:48px;height:48px}}
 .pb-main{display:flex;align-items:flex-end;gap:12px;text-decoration:none;color:inherit;border-radius:18px}
 .pb-msg{position:relative;background:var(--panel);border:1.5px solid var(--deep);border-radius:16px 16px 4px 16px;padding:9px 14px 10px;box-shadow:3px 4px 0 var(--line);display:grid;gap:1px;line-height:1.3;max-width:240px}
 .pb-msg:after{content:"";position:absolute;right:-7px;bottom:11px;width:12px;height:12px;background:var(--panel);border-right:1.5px solid var(--deep);border-top:1.5px solid var(--deep);transform:rotate(45deg)}
@@ -291,6 +299,7 @@ code{font:13px Consolas,monospace;background:var(--tint);border-radius:5px;paddi
  <a class="pb-main" href="#poli"><span class="pb-msg" id="pbMsg"><b id="pbWho">Poli</b><span id="pbText">¿Quieres saber más de mí? Haz clic aquí</span></span><span class="pb-av"><img data-poli-icon src="assets/poli-transparente.png" alt=""></span></a>
  <button type="button" class="pb-x" id="pbX" aria-label="Cerrar el mensaje de Poli">✕</button>
 </div>
+<aside id="pw" class="pw" aria-labelledby="pwT" hidden><img data-poli-icon src="assets/poli-transparente.png" alt=""><div><b id="pwT">Poli · tu nuevo compañero</b><p>¡Hola! Soy Poli, tu nuevo compañero de ciberseguridad. ¿Quieres conocer mi historia?</p><div class="pw-act"><a class="primary" id="pwGo" href="#poli">Conocer a Poli</a><button type="button" id="pwNo">Ahora no</button></div></div></aside>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
 (()=>{
@@ -308,7 +317,7 @@ const DEF_IMGS=[
 ['dispositivos','poli-dispositivos.png','Dispositivos y datos','pose'],
 ['nube','poli-nube.png','Información y nube','pose'],
 ['trabajo-remoto','poli-trabajo-remoto.png','Trabajo remoto seguro','pose'],
-['frena','poli-frena.png','Frena: haz una pausa','pose'],
+['frena','poli-frena.png','Piensa: haz una pausa','pose'],
 ['verifica','poli-verifica.png','Verifica por otro canal','pose'],
 ['reporta','poli-reporta.png','Reporta a tiempo','pose'],
 ['confirma','poli-confirma.png','Confirma antes de pagar','pose'],
@@ -371,9 +380,9 @@ const EXTRA={
 'Ingeniería social':{why:'Para un atacante es más fácil convencer a una persona que romper un sistema. Se aprovechan de algo muy bueno de nosotros: las ganas de ayudar y de ser amables. Aprender a decir «déjame confirmarlo» no es desconfiar: es cuidar al equipo.',impacts:['Entregar un acceso o un dato por amabilidad puede abrir la puerta a toda la planta.','Una persona sin autorización dentro de una zona restringida puede ver información de lotes y de clientes.','Quien confirma antes de ayudar protege a todos, incluso a quien pide el favor.'],commits:['Verificaré por otro canal a quien me pida algo inusual, aunque tenga prisa.','No prestaré mi usuario, mi contraseña ni mi tarjeta de acceso.','Si no reconozco a una persona en una zona restringida, avisaré a recepción o a su responsable.']},
 'Contraseñas y accesos':{why:'Tu contraseña es la llave de tu trabajo y lo que se haga con ella queda a tu nombre. Una sola clave repetida en muchos sitios puede abrir muchas puertas. Cuidarla es cuidarte.',impacts:['Con tu clave, alguien puede leer correos, modificar registros o aprobar cosas como si fueras tú.','Una clave débil o repetida se prueba en segundos con listas de claves ya filtradas.','Sin accesos individuales, nadie puede saber quién hizo un cambio en un registro importante.'],commits:['Usaré una frase larga y distinta para cada cuenta importante.','Activaré la verificación en dos pasos donde esté disponible.','No compartiré mi usuario ni los códigos que lleguen a mi celular.']},
 'Fraudes y pagos':{why:'Los pagos y los datos bancarios mueven dinero real, y una vez enviado casi nunca regresa. Los delincuentes estudian cómo trabajamos para parecer una solicitud normal. El proceso de aprobación está para protegernos justo en los días de más prisa.',impacts:['Una transferencia a una cuenta falsa puede ser una pérdida grande y muy difícil de recuperar.','El fraude también afecta a proveedores legítimos que no reciben su pago a tiempo.','Saltarse el proceso «por esta vez» es exactamente lo que busca el defraudador.'],commits:['Confirmaré todo cambio de cuenta de pago por el contacto que ya estaba registrado.','No me saltaré el proceso de aprobación, ni siquiera por urgencia.','Desconfiaré de pedidos secretos o de «favores» urgentes de dinero.']},
-'Dispositivos y datos':{why:'Cada memoria, programa y archivo es una puerta. Un descuido pequeño, como conectar una USB que encontraste, puede afectar a toda la red. La buena noticia: unos pocos hábitos cierran la mayoría de esas puertas.',impacts:['Un dispositivo infectado puede propagarse desde un computador hasta sistemas de la planta.','Un archivo enviado a una cuenta personal sale para siempre del control de la empresa.','Las copias de seguridad son lo que permite volver a trabajar tras un incidente.'],commits:['No conectaré dispositivos desconocidos y los entregaré a TI.','Usaré solo los medios y programas autorizados por la empresa.','Guardaré mi trabajo donde tenga copia de seguridad.']},
+'Dispositivos y datos':{why:'Cada memoria, programa y archivo es una puerta. Un gesto pequeño, como conectar una USB que encontraste, puede afectar a toda la red. La buena noticia: unos pocos hábitos cierran la mayoría de esas puertas.',impacts:['Un dispositivo infectado puede propagarse desde un computador hasta sistemas de la planta.','Un archivo enviado a una cuenta personal sale para siempre del control de la empresa.','Las copias de seguridad son lo que permite volver a trabajar tras un incidente.'],commits:['No conectaré dispositivos desconocidos y los entregaré a TI.','Usaré solo los medios y programas autorizados por la empresa.','Guardaré mi trabajo donde tenga copia de seguridad.']},
 'Planta y puestos de trabajo':{why:'En Plastitec, desde el compuesto hasta el ensamble en cuarto limpio, cada lote lleva su número y su trazabilidad, y la empresa está certificada en ISO 13485 para dispositivos médicos. Esa confianza también se cuida en lo digital: una mala decisión en un puesto puede detener una línea o dejar sin respaldo un registro importante.',impacts:['Un equipo de producción afectado puede detener la línea y retrasar entregas.','Si no sabemos quién hizo qué en un registro, se pierde la trazabilidad.','Hábitos simples, como bloquear la pantalla, evitan la mayoría de los incidentes de puesto.'],commits:['Bloquearé mi pantalla cada vez que me aleje del puesto.','Cerraré mi sesión al entregar el turno para que cada persona use su propio usuario.','No conectaré memorias personales a equipos de producción.']},
-'Qué hacer ante un incidente':{why:'Nadie está libre de equivocarse, y está bien. Lo que marca la diferencia es avisar a tiempo: un reporte en minutos puede evitar horas o días de daño. En Plastitec reportar no es una falta: es ayudar.',impacts:['Callar un error da ventaja a quien ataca, que actúa mientras nadie lo sabe.','Un aviso rápido permite aislar el problema antes de que llegue a otros equipos.','Una cultura donde reportar es seguro protege a todas las personas por igual.'],commits:['Avisaré a TI de inmediato si dudo o si hice clic donde no debía.','Si veo archivos cifrados o un mensaje de rescate, desconectaré el equipo y llamaré a TI.','Apoyaré a quien se equivoque a reportar, sin reproches.']}
+'Qué hacer ante un incidente':{why:'Nadie está libre de equivocarse, y está bien. Lo que marca la diferencia es avisar a tiempo: un reporte en minutos puede evitar horas o días de daño. En Plastitec reportar no es una falta: es ayudar.',impacts:['Callar una situación sospechosa da ventaja a quien ataca, que actúa mientras nadie lo sabe.','Un aviso rápido permite aislar el problema antes de que llegue a otros equipos.','Una cultura donde reportar es seguro protege a todas las personas por igual.'],commits:['Avisaré a TI de inmediato si dudo o si hice clic donde no debía.','Si veo archivos cifrados o un mensaje de rescate, desconectaré el equipo y llamaré a TI.','Apoyaré a quien se equivoque a reportar, sin reproches.']}
 };
 TOPICS.forEach(t=>Object.assign(t,EXTRA[t.k]));
 function ACTS(){
@@ -457,7 +466,7 @@ const AREAS=[
 ];
 const GREET='¿Quieres saber más de mí? Haz clic aquí';
 const defaultPoli=()=>({bubble:true,greeting:GREET,tips:[
-'Frena, verifica, reporta: tres pasos que cuidan a todo el equipo.',
+'Piensa, verifica, reporta: tres pasos que cuidan a todo el equipo.',
 '¿Un correo con afán y un enlace? Respira y verifica antes de hacer clic.',
 'Tu contraseña es personal: ni a TI ni a tu jefe se la compartes.',
 'Una memoria USB que encontraste no es un regalo: entrégala a TI.',
@@ -493,7 +502,7 @@ Qué buscan
 · Que hagas un pago o cambies una cuenta bancaria.
 
 Qué hacer
-1. Frena: ningún mensaje legítimo se pierde por esperar cinco minutos.
+1. Piensa: ningún mensaje legítimo se pierde por esperar cinco minutos.
 2. Verifica por un canal que ya conocías.
 3. Si dudas, reporta a TI.
 
@@ -804,7 +813,7 @@ function vRun(){
  const lr=liveRoutes(),next=lr[lr.findIndex(x=>x.id===R.ti)+1];
  return `<div class="paper">${back}${stepper('done')}<span class="tag" style="color:var(--mid)">Ruta completada</span><h1>¡Gracias por tomarte este tiempo!</h1><div class="pledge"><span class="tag" style="color:var(--mid);justify-self:start">Mi compromiso · ${esc(T.k)}</span><ul>${R.chosen.map(i=>`<li>${esc(T.commits[i])}</li>`).join('')}</ul><p class="meta">${fmt(today())} · Plastitec Segura</p></div>${poliSay('¡Una pieza más que encaja!','Cada persona que se compromete protege a todo el equipo. Gracias por ser parte de esto.','ok')}${figHtml('equipo',true,'Poli con el equipo de la planta armando un escudo')}<div class="actions">${next?`<a class="primary" href="#aprende/${next.id}">Siguiente ruta: ${esc(next.k)}</a>`:''}<button data-act="print">Imprimir mi tarjeta</button>${guideLink(T.guide,'Leer la guía del tema')}</div></div>`}
 function vPoli(){
- return `<section class="poli-hero"><span class="logo"><img src="${iconSrc()}" alt="Poli, el armadillo de Plastitec Segura"></span><div><span class="tag" style="color:var(--light)">Conoce a tu guía</span><h1>Hola, soy Poli</h1><p>Soy el armadillo que te acompaña en Plastitec Segura. Mi trabajo es ayudarte a cuidar la información de todos, sin complicaciones ni regaños.</p><span class="motto">Frena · Verifica · Reporta</span></div></section>
+ return `<section class="poli-hero"><span class="logo"><img src="${iconSrc()}" alt="Poli, el armadillo de Plastitec Segura"></span><div><span class="tag" style="color:var(--light)">Conoce a tu guía</span><h1>Hola, soy Poli</h1><p>Soy el armadillo que te acompaña en Plastitec Segura. Mi trabajo es ayudarte a cuidar la información de todos, sin complicaciones ni regaños.</p><span class="motto">Piensa · Verifica · Reporta</span></div></section>
  <section class="block"><div class="head"><h2>Ficha de Poli</h2></div><div class="facts"><div class="fact"><span>Nombre</span><b>Poli</b><p class="meta">Me llamo así por «polímero», el material con el que se trabaja aquí.</p></div><div class="fact"><span>Especie</span><b>Armadillo</b><p class="meta">Mi caparazón es de placas que encajan.</p></div><div class="fact"><span>Oficio</span><b>Guía de ciberseguridad</b><p class="meta">Te acompaño en las rutas y los repasos.</p></div><div class="fact"><span>Superpoder</span><b>Hacer que todo encaje</b><p class="meta">Cada persona es una pieza de la protección y yo ayudo a que encajen.</p></div></div></section>
  <section class="block"><div class="head"><h2>Mi historia comienza en Plastitec</h2></div><div class="storygrid"><div class="story">
 <p><b>¡Hola! Soy Poli.</b></p>
@@ -821,7 +830,7 @@ function vPoli(){
 <p>Y recuerda mis tres reglas:</p>
 <ul class="rules3"><li>Piensa antes de actuar.</li><li>Verifica antes de confiar.</li><li>Reporta antes de que sea tarde.</li></ul>
 <p><b>¡Juntos somos el caparazón que protege a Plastitec!</b></p></div>${figHtml('origen',true,'Poli observando cómo encajan las piezas en una planta de producción')}</div></section>
- <section class="block"><div class="head"><h2>Mis tres reglas</h2></div><div class="rules"><div class="rule">${rimg('frena')}<i>01</i><b>Frena</b><p>Si algo te pide urgencia, dinero o una contraseña, haz una pausa. Nada legítimo se pierde por esperar cinco minutos.</p></div><div class="rule">${rimg('verifica')}<i>02</i><b>Verifica</b><p>Confirma por un canal que ya conocías: el contacto registrado, la llamada al número oficial, el responsable del área.</p></div><div class="rule">${rimg('reporta')}<i>03</i><b>Reporta</b><p>Avisa a TI aunque no estés seguro o ya hayas hecho clic. Reportar rápido ayuda a todos y nunca es motivo de reproche.</p></div></div></section>
+ <section class="block"><div class="head"><h2>Mis tres reglas</h2></div><div class="rules"><div class="rule">${rimg('frena')}<i>01</i><b>Piensa</b><p>Antes de actuar, abrir un archivo o hacer clic en un enlace, haz una pausa, sobre todo si te piden urgencia, dinero o una contraseña. Nada legítimo se pierde por esperar cinco minutos.</p></div><div class="rule">${rimg('verifica')}<i>02</i><b>Verifica</b><p>Confirma por un canal que ya conocías: el contacto registrado, la llamada al número oficial, el responsable del área.</p></div><div class="rule">${rimg('reporta')}<i>03</i><b>Reporta</b><p>Avisa a TI aunque no estés seguro o ya hayas hecho clic. Reportar rápido ayuda a todos y nunca es motivo de reproche.</p></div></div></section>
  <section class="block"><div class="tip"><span class="logo"><img src="${iconSrc()}" alt=""></span><div><b>Un dato real sobre los armadillos</b><p>Yo soy un personaje, pero los armadillos de verdad tienen el caparazón formado por placas óseas, y algunas especies pueden enrollarse en bola para protegerse. Ese detalle me encanta: protección hecha de piezas que encajan, igual que lo que hacemos entre todos en Plastitec.</p></div></div></section>
  <section class="block"><div class="actions"><a class="primary" href="#aprende">Aprender con Poli</a><a href="#inicio">Volver a las noticias</a></div></section>`}
 function vLibrary(){const l=liveNews().filter(n=>n.cat==='Guía'||n.cat==='Consejo');return `<section class="block"><div class="head"><h2>Guías y consejos</h2><span class="meta">Consulta rápida para tu puesto</span></div><div class="grid">${l.map(card).join('')}</div></section>`}
@@ -1056,11 +1065,16 @@ const PB={tip:false,i:0,paused:false,gone:false,t:null};
 const RMQ=matchMedia('(prefers-reduced-motion:reduce)');
 const pbGone=()=>{if(PB.gone)return true;try{return sessionStorage.getItem('ps-poli-x')==='1'}catch{return false}};
 function pbText(text,tip){const m=$('#pbMsg');$('#pbText').textContent=text;$('#pbWho').textContent=tip?'Consejo de Poli':'Poli';m.classList.remove('swap');void m.offsetWidth;m.classList.add('swap')}
-function pbSync(name){$('#pb').hidden=!(S.poli.bubble!==false&&!pbGone()&&name!=='poli'&&name!=='admin');if($('#pb').hidden)PB.paused=false;if(!PB.tip)$('#pbText').textContent=fx(S.poli.greeting)||GREET}
+const pwSeen=()=>{try{return localStorage.getItem('ps-poli-bienvenida')==='1'}catch{return true}};
+function pwClose(){try{localStorage.setItem('ps-poli-bienvenida','1')}catch{}$('#pw').hidden=true;pbSync(curName)}
+let curName='';
+function pbSync(name){curName=name;const wel=S.poli.bubble!==false&&!pwSeen()&&name!=='poli'&&name!=='admin';$('#pw').hidden=!wel;if(name==='poli'&&!pwSeen())try{localStorage.setItem('ps-poli-bienvenida','1')}catch{}$('#pb').hidden=wel||!(S.poli.bubble!==false&&!pbGone()&&name!=='poli'&&name!=='admin');if($('#pb').hidden)PB.paused=false;if(!PB.tip)$('#pbText').textContent=fx(S.poli.greeting)||GREET}
 function pbLoop(ms){clearTimeout(PB.t);PB.t=setTimeout(()=>{
  if($('#pb').hidden||PB.paused||RMQ.matches)return pbLoop(1500);
  if(!PB.tip){const tips=(S.poli.tips||[]).map(fx).filter(Boolean);if(!tips.length)return pbLoop(14000);PB.tip=true;pbText(tips[PB.i++%tips.length],true);pbLoop(7000)}
  else{PB.tip=false;pbText(fx(S.poli.greeting)||GREET,false);pbLoop(7000)}},ms)}
+$('#pwNo').addEventListener('click',()=>{pwClose();$('#app').focus({preventScroll:true})});
+$('#pwGo').addEventListener('click',()=>{try{localStorage.setItem('ps-poli-bienvenida','1')}catch{}});
 $('#pbX').addEventListener('click',()=>{PB.gone=true;try{sessionStorage.setItem('ps-poli-x','1')}catch{}$('#pb').hidden=true;$('#app').focus({preventScroll:true})});
 ['mouseenter','focusin'].forEach(ev=>$('#pb').addEventListener(ev,()=>{PB.paused=true}));
 ['mouseleave','focusout'].forEach(ev=>$('#pb').addEventListener(ev,()=>{PB.paused=false}));
