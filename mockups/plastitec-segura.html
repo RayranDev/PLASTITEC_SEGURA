@@ -294,7 +294,7 @@ code{font:13px Consolas,monospace;background:var(--tint);border-radius:5px;paddi
  <nav id="nav" aria-label="Principal"></nav>
 </div></header>
 <div class="wrap"><main id="app" tabindex="-1"></main>
-<footer>Plastitec S.A. · Portal de ciberseguridad · Versión de demostración: los datos se guardan solo en este navegador. · <a id="adminlink" class="quiet" href="#admin">Acceso del equipo de TI</a></footer></div>
+<footer>Plastitec S.A. · Portal de ciberseguridad · Versión de demostración: los datos se guardan solo en este navegador. · <a href="#reportar">Reportar un incidente</a> · <a id="adminlink" class="quiet" href="#admin">Acceso del equipo de TI</a></footer></div>
 <div id="pb" class="pb" hidden>
  <a class="pb-main" href="#poli"><span class="pb-msg" id="pbMsg"><b id="pbWho">Poli</b><span id="pbText">¿Quieres saber más de mí? Haz clic aquí</span></span><span class="pb-av"><img data-poli-icon src="assets/poli-transparente.png" alt=""></span></a>
  <button type="button" class="pb-x" id="pbX" aria-label="Cerrar el mensaje de Poli">✕</button>
@@ -465,6 +465,7 @@ const AREAS=[
 {k:'Administración y apoyo',what:'Finanzas, talento humano, gerencia y sistemas.',risk:'Son el blanco favorito de la suplantación del gerente, los pagos falsos y el robo de datos personales.',habit:'Sigue siempre el proceso de aprobación y protege los datos personales de las personas.',guide:18}
 ];
 const GREET='¿Quieres saber más de mí? Haz clic aquí';
+const defaultReport=()=>({email:'Soporte.ti@plastitec.co',url:'http://cait.plastitec-sa.com/'});
 const defaultPoli=()=>({bubble:true,greeting:GREET,tips:[
 'Piensa, verifica, reporta: tres pasos que cuidan a todo el equipo.',
 '¿Un correo con afán y un enlace? Respira y verifica antes de hacer clic.',
@@ -718,7 +719,7 @@ Qué hacer
 · Si ya escribiste tu clave en una página dudosa, cámbiala y avisa a TI.
 · Activa la verificación en dos pasos.`}
 ],
-routes:withImgs(seedRoutes(ACTS())),areas:withImgs(seedAreas()),poli:defaultPoli(),images:defImgs(),season:'normal',seasonV:2,inboxSkip:[]});
+routes:withImgs(seedRoutes(ACTS())),areas:withImgs(seedAreas()),poli:defaultPoli(),report:defaultReport(),images:defImgs(),season:'normal',seasonV:2,inboxSkip:[]});
 const SUGGESTIONS=[
 {id:'s1',source:'INCIBE-CERT (simulación)',cat:'Alerta',title:'Facturas falsas con adjuntos comprimidos',summary:'Circulan correos con facturas en archivos .zip que instalan software malicioso.',body:'Si recibes una factura que no esperabas, no abras el archivo comprimido. Confirma con Compras o con el proveedor por un canal conocido y avisa a TI si algo no coincide.'},
 {id:'s2',source:'ColCERT (simulación)',cat:'Guía',title:'Cómo reconocer una videollamada falsa de un directivo',summary:'Los fraudes por voz o video imitan a jefes para pedir pagos urgentes.',body:'Ante una petición urgente de dinero o de datos, aunque parezca tu jefe, cuelga y vuelve a contactar por el número que ya tenías. Ninguna aprobación de pago debería saltarse el proceso interno.'}];
@@ -728,6 +729,7 @@ function migrate(v){
  if(!Array.isArray(v.routes))v.routes=seedRoutes(Array.isArray(v.acts)?v.acts:[]);
  delete v.acts;
  if(!Array.isArray(v.areas))v.areas=seedAreas();
+ v.report=Object.assign(defaultReport(),v.report&&typeof v.report==='object'?v.report:{});
  const dp=defaultPoli();v.poli=Object.assign(dp,v.poli&&typeof v.poli==='object'?v.poli:{});
  if(!Array.isArray(v.poli.tips))v.poli.tips=defaultPoli().tips;
  v.palette=v.palette||'clinic';v.nextId=v.nextId||1000;v.sugDone=v.sugDone||[];
@@ -896,6 +898,26 @@ function areaEditor(d){
 function areaList(){
  const n=S.areas.length;
  return `<div class="head"><h2>Áreas de la planta</h2><button class="primary" data-act="new-areas">＋ Nueva área</button></div><p class="meta">Es la sección «Tu área en la cadena de Plastitec» de Aprende con Poli. El orden de esta lista es el orden de los botones.</p>${S.areas.map((a,i)=>`<div class="row"><div><span class="badge ${a.pub?'pub':'draft'}">${a.pub?'Publicada':'Borrador'}</span><br><b>${esc(a.k)}</b></div><div class="acts">${rowBtns('areas',a.id,a.pub,{mv:1,first:i===0,last:i===n-1})}</div></div>`).join('')||'<p class="meta">Aún no hay áreas.</p>'}`}
+
+/* ---------- reportar un incidente ---------- */
+const mailOk=s=>/^[^\s@<>"]+@[^\s@<>"]+\.[A-Za-z]{2,}$/.test(s);
+function reportHtml(d){
+ const email=mailOk(d.email||'')?d.email:'',url=/^https?:\/\/[^\s]+$/.test(d.url||'')?d.url:'';
+ const caitBtn=url?`<a class="primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Abrir CAIT ↗</a>`:'';
+ const mailBtn=email?`<a class="primary" href="mailto:${esc(email)}?subject=${encodeURIComponent('Reporte de situación sospechosa')}">Escribir a ${esc(email)}</a>`:'';
+ return `<article class="paper"><span class="tag" style="color:var(--mid)">Reportar un incidente</span><h1>¿Viste algo que no te parece seguro? Cuéntanos</h1><p class="meta">Reportar a tiempo puede evitar un incidente mayor. No es una falta: es ayudar. Para eso existen dos caminos oficiales, y los dos terminan en el mismo lugar: un caso en CAIT que atiende el equipo de TI.</p>
+ <div class="areabox" style="max-width:none;margin-top:18px">
+  <div class="scene"><b>Camino 1 · Entrar a CAIT</b><p>CAIT es la herramienta donde TI registra y atiende los casos. Entra desde la página de aplicativos de Plastitec con tu usuario y crea un caso nuevo. También puedes abrirlo directo desde aquí.</p>${caitBtn}<p class="meta">CAIT solo abre dentro de la red de Plastitec.</p></div>
+  <div class="scene"><b>Camino 2 · Escribir un correo</b><p>Envía un correo a ${email?`<b>${esc(email)}</b>`:'la cuenta de soporte de TI'}. Al llegar, el sistema crea el caso en CAIT de forma automática, sin que tengas que hacer nada más.</p>${mailBtn}</div>
+ </div>
+ <h2 style="font-size:24px;letter-spacing:-.03em;margin-top:28px">Qué contar en tu reporte</h2>
+ <ul class="rules3"><li>Qué viste o qué pasó, con tus palabras.</li><li>Cuándo ocurrió y en qué equipo o aplicación.</li><li>Si hiciste clic, abriste un archivo o escribiste una contraseña. Sin culpas: es justo lo que más ayuda a TI.</li></ul>
+ ${poliSay('Un consejo de Poli','Si el mensaje llegó a tu correo, no lo reenvíes a tus compañeros. Cuéntaselo a TI por cualquiera de los dos caminos y deja que el equipo lo revise.','ok')}
+ ${poliSay('Si ya hiciste clic o diste una contraseña','Repórtalo de inmediato, no esperes a estar seguro. Cuanto antes se sepa, más fácil es proteger tu cuenta y la información de todos.','no')}
+ <div class="actions"><a class="primary" href="#aprende">Seguir aprendiendo con Poli</a></div></article>`}
+function vReport(){return reportHtml(S.report)}
+function reportEditor(d){
+ return `<div class="edgrid"><form class="ed" data-form="report" data-draft><h2>Canales de reporte</h2><p class="meta">CAIT es el canal oficial de TI. El enlace solo se muestra en el portal si lo escribes aquí.</p><label>Correo de soporte de TI<input type="email" data-p="email" maxlength="80" value="${esc(d.email)}"></label><label>Enlace a CAIT (opcional, debe empezar por http:// o https://)<input type="url" data-p="url" maxlength="300" placeholder="http://" value="${esc(d.url)}"></label><div class="actions"><button class="primary" type="submit" value="pub">Guardar cambios</button><button type="button" data-act="cancel">Descartar cambios</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
 function poliEditor(d){
  return `<div class="edgrid"><form class="ed" data-form="poli" data-draft><h2>Mensajes y frases</h2><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" data-p="bubble" style="width:22px;height:22px" ${d.bubble?'checked':''}>Mostrar la burbuja en el portal</label><label>Saludo (lo primero que se ve)<input data-p="greeting" maxlength="40" value="${esc(d.greeting)}"></label>${listEd('tips',d.tips,'Frases de ciberseguridad','Cada unos 14 segundos aparece una frase durante unos 7 segundos. Mejor cortas (máximo 110 caracteres).','Escribe una frase')}<div class="actions"><button class="primary" type="submit" value="pub">Guardar cambios</button><button type="button" data-act="cancel">Descartar cambios</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
 const pbHtml=(text,tip)=>`<div class="pbstage"><div class="pb"><span class="pb-msg"><b>${tip?'Consejo de Poli':'Poli'}</b><span>${esc(text)}</span></span><span class="pb-av"><img src="${iconSrc()}" alt=""></span></div></div>`;
@@ -932,7 +954,8 @@ function renderPv(){
   box.innerHTML=note('Así lo verá el equipo. Nadie más lo ve hasta que publiques.')+`<div class="pvtabs" role="group" aria-label="Dónde se verá">${tabs.map(([k,l])=>`<button type="button" data-act="pv-tab" data-v="${k}" aria-pressed="${pvTab===k}">${l}</button>`).join('')}</div><div>${content}</div>`}
  else if(kind==='routes')box.innerHTML=note('Así lo verá el equipo. Nadie más lo ve hasta que publiques.')+routePv(edit.d);
  else if(kind==='areas')box.innerHTML=note('Así lo verá el equipo. Nadie más lo ve hasta que publiques.')+areaPv(edit.d);
- else if(kind==='poli')box.innerHTML=note('Así se verá la burbuja. Los cambios se aplican al guardar.')+poliPv(edit.d)}
+ else if(kind==='poli')box.innerHTML=note('Así se verá la burbuja. Los cambios se aplican al guardar.')+poliPv(edit.d)
+ else if(kind==='report')box.innerHTML=note('Así lo verá el equipo. Los cambios se aplican al guardar.')+reportHtml(edit.d)}
 const rowBtns=(kind,id,pub,o={})=>delId===kind+id?`<span class="err">¿Eliminar?</span><button class="danger" data-act="del-ok" data-k="${kind}" data-id="${id}">Sí, eliminar</button><button data-act="del-no">Cancelar</button>`:`<button data-act="edit-${kind}" data-id="${id}">Editar</button>${o.mv?`<button data-act="mv-up" data-k="${kind}" data-id="${id}" aria-label="Subir" ${o.first?'disabled':''}>↑</button><button data-act="mv-dn" data-k="${kind}" data-id="${id}" aria-label="Bajar" ${o.last?'disabled':''}>↓</button>`:''}${o.dup?`<button data-act="dup-${kind}" data-id="${id}">Duplicar</button>`:''}<button data-act="pub-${kind}" data-id="${id}">${pub?'Pasar a borrador':'Publicar'}</button><button class="danger" data-act="del" data-k="${kind}" data-id="${id}">Eliminar</button>`;
 /* ---------- admin shell ---------- */
 let admQ='',admSt='all',INBOX={state:'idle',items:[],errors:[],fetchedAt:'',src:'Todas',why:''};
@@ -944,7 +967,7 @@ const hid=s=>{let h=0;for(const c of String(s)){h=(h*31+c.charCodeAt(0))|0}retur
 function admCounts(){return{news:cnt(S.news),guides:cnt(S.news.filter(isG)),routes:cnt(S.routes),areas:cnt(S.areas)}}
 function admSide(){
  const c=admCounts(),it=(k,l,x)=>`<button type="button" data-act="tab" data-v="${k}" ${tab===k?'aria-current="page"':''}><span>${l}</span>${x?`<span class="cnt" aria-label="${x.t} en total${x.d?', '+x.d+' en borrador':''}">${x.t}${x.d?` · ${x.d} borr.`:''}</span>`:''}</button>`;
- return `<aside class="adm-side"><p class="adm-brand"><span class="tag">Panel · Demo</span></p><nav aria-label="Secciones de administración">${it('home','Inicio')}<span class="grp">Contenido</span>${it('news','Noticias',c.news)}${it('guides','Guías',c.guides)}${it('routes','Rutas de aprendizaje',c.routes)}${it('areas','Áreas',c.areas)}<span class="grp">Portal</span>${it('poli','Burbuja de Poli')}${it('images','Imágenes')}${it('look','Apariencia')}<span class="grp">Entrada</span>${it('inbox','Bandeja semanal')}</nav><div class="adm-foot"><a href="#inicio">Ver el portal ›</a><button type="button" data-act="logout">Cerrar sesión</button></div></aside>`}
+ return `<aside class="adm-side"><p class="adm-brand"><span class="tag">Panel · Demo</span></p><nav aria-label="Secciones de administración">${it('home','Inicio')}<span class="grp">Contenido</span>${it('news','Noticias',c.news)}${it('guides','Guías',c.guides)}${it('routes','Rutas de aprendizaje',c.routes)}${it('areas','Áreas',c.areas)}<span class="grp">Portal</span>${it('poli','Burbuja de Poli')}${it('report','Reportar incidente')}${it('images','Imágenes')}${it('look','Apariencia')}<span class="grp">Entrada</span>${it('inbox','Bandeja semanal')}</nav><div class="adm-foot"><a href="#inicio">Ver el portal ›</a><button type="button" data-act="logout">Cerrar sesión</button></div></aside>`}
 function admHead(crumb,title,desc,btn){return `<div class="adm-head"><div><p class="crumb"><button type="button" class="linkbtn" data-act="tab" data-v="home">Panel</button> › <span aria-current="page">${crumb}</span></p><h1>${title}</h1>${desc?`<p class="meta">${desc}</p>`:''}</div>${btn||''}</div>`}
 function crumbBar(label,cur){return `<p class="crumb crumbbar"><button type="button" class="linkbtn" data-act="tab" data-v="home">Panel</button> › <button type="button" class="linkbtn" data-act="cancel">${label}</button> › <span aria-current="page">${cur}</span> <button type="button" class="back" data-act="cancel">‹ Volver a ${label}</button></p>`}
 function admHome(){
@@ -1016,19 +1039,20 @@ function inboxPage(){
  const skipped=all.length-left.length;
  return head+note+chips+(cards||'<p class="meta" style="padding:14px 0">No quedan titulares por revisar.</p>')+(skipped?`<div class="actions" style="margin-top:14px"><button type="button" data-act="inbox-reset">Mostrar los ${skipped} descartados</button></div>`:'')}
 function vAdmin(){
- const editing=!!(edit&&edit.k!=='poli');
+ const editing=!!(edit&&edit.k!=='poli'&&edit.k!=='report');
  let body='';
  if(tab==='home')body=admHome();
  else if(tab==='news'||tab==='guides')body=edit&&edit.k==='news'?newsEditor({...(S.news.find(x=>x.id===edit.id)||{cat:edit.cat,...(edit.pre||{})})}):listPage(tab);
  else if(tab==='routes')body=edit&&edit.k==='routes'?crumbBar('Rutas de aprendizaje',edit.id===null?'Nueva ruta':'Editar ruta')+routeEditor(edit.d):listPage('routes');
  else if(tab==='areas')body=edit&&edit.k==='areas'?crumbBar('Áreas',edit.id===null?'Nueva área':'Editar área')+areaEditor(edit.d):listPage('areas');
  else if(tab==='poli'){if(!edit||edit.k!=='poli')edit={k:'poli',id:null,d:clone(S.poli)};body=admHead('Burbuja de Poli','Burbuja de Poli','El mensaje flotante de la esquina del portal: invita a conocer a Poli y, de vez en cuando, muestra una frase de ciberseguridad.')+poliEditor(edit.d)}
+ else if(tab==='report'){if(!edit||edit.k!=='report')edit={k:'report',id:null,d:clone(S.report)};body=admHead('Reportar incidente','Reportar un incidente','Los canales oficiales para que el equipo reporte situaciones sospechosas: el correo de soporte y CAIT.')+reportEditor(edit.d)}
  else if(tab==='images')body=imagesPage();
  else if(tab==='look')body=lookPage();
  else body=inboxPage();
  return `<div class="adm${editing?' editing':''}">${admSide()}<section class="adm-main" aria-label="Contenido del panel">${body}</section></div>`}
 /* ---------- router ---------- */
-const NAV=[['poli','Conoce a Poli'],['inicio','Noticias'],['aprende','Aprende con Poli'],['guias','Guías']];
+const NAV=[['poli','Conoce a Poli'],['inicio','Noticias'],['aprende','Aprende con Poli'],['guias','Guías'],['reportar','Reportar un incidente']];
 function route(){
  stopAuto();
  const [name,arg]=(location.hash.slice(1)||'inicio').split('/');let html='',cur=name;
@@ -1040,6 +1064,7 @@ function route(){
  else if(name==='aprende'){if(arg===undefined||arg===''){R=null;html=vPractice()}else{const ti=+arg;if(!R||R.key!=='aprende:'+ti)startRun('journey',ti);html=vRun()}cur='aprende'}
  else if(name==='repaso'){if(!R||R.key!=='repaso')startRun('repaso');html=vRun();cur='aprende'}
  else if(name==='guias')html=vLibrary();
+ else if(name==='reportar')html=vReport();
  else if(name==='poli')html=vPoli();
  else if(name==='inicio')html=vHome();
  else html=vMissing();
@@ -1141,6 +1166,7 @@ $('#app').addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.
  if(k==='news'){const t=String(d.get('title')).trim(),s=String(d.get('summary')).trim(),bd=String(d.get('body')).trim();if(!t||!s||!bd)return toast('Completa título, resumen y contenido.');const rec={title:t,cat:CATS.includes(d.get('cat'))?d.get('cat'):'Consejo',summary:s,body:bd,featured:d.get('featured')==='on',source:String(d.get('source')).trim(),url:/^https?:\/\//.test(String(d.get('url')).trim())?String(d.get('url')).trim():'',img:imgById(String(d.get('img')||''))?String(d.get('img')):'',pub};const ex=S.news.find(x=>x.id===edit.id);if(ex)Object.assign(ex,rec);else S.news.unshift({id:nid(),date:today(),...rec});}
  if(k==='routes'){const r=cleanRoute(edit.d);if(!r.k)return toast('Ponle un nombre a la ruta.');if(pub&&!routeOk(r))return toast('Completa la lista de verificación para publicar.');r.pub=pub;const i=S.routes.findIndex(x=>x.id===edit.id);if(i>=0)S.routes[i]=r;else{r.id=nid();S.routes.push(r)}}
  if(k==='areas'){const a={...edit.d};['k','what','risk','habit'].forEach(x=>{a[x]=fx(a[x])});if(!a.k)return toast('Ponle un nombre al área.');if(pub&&!(a.what&&a.risk&&a.habit))return toast('Completa qué se hace, qué podría salir mal y lo que sí se puede hacer.');a.pub=pub;const i=S.areas.findIndex(x=>x.id===edit.id);if(i>=0)S.areas[i]=a;else{a.id=nid();S.areas.push(a)}}
+ if(k==='report'){const d=edit.d,em=String(d.email||'').trim(),u=String(d.url||'').trim();if(!mailOk(em))return toast('Escribe un correo válido.');if(u&&!/^https?:\/\/[^\s]+$/.test(u))return toast('El enlace debe empezar por http:// o https://');S.report={email:em,url:u};save();edit=null;toast('Cambios guardados. Ya se ven en el portal.');return route()}
  if(k==='poli'){const d=edit.d;S.poli={bubble:!!d.bubble,greeting:fx(d.greeting)||GREET,tips:(d.tips||[]).map(fx).filter(Boolean)};save();edit=null;toast('Cambios guardados. Ya se ven en el portal.');return route()}
  save();edit=null;toast(pub?'Publicado en el portal.':'Borrador guardado. No se ve en el portal.');route();
 });
