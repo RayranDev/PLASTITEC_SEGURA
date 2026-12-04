@@ -178,6 +178,17 @@ nav a[aria-current=page]{border-color:var(--deep)}
 .tsil img{width:min(260px,60vw);height:auto;display:block;animation:tsp 3.2s ease-in-out infinite}
 @keyframes tsp{0%,100%{opacity:.35}50%{opacity:.6}}
 @media(prefers-reduced-motion:reduce){.tsil img{animation:none}}
+.alertstrip{margin-top:22px;border:1.5px solid #b45309;background:#fff4e5;color:#4a2a05;border-radius:14px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.alertstrip a{color:inherit;font-weight:600}
+.badge.sev-info{background:#dbeafe;color:#10305f}.badge.sev-media{background:#fde68a;color:#4a2a05}.badge.sev-alta{background:#fecaca;color:#6b1010}
+.card[data-cat="Alerta de seguridad"] .band{background:#c2410c}.card[data-cat="Nuestro SGSI"] .band{background:#1d4e89}.card[data-cat="Comunicado TI"] .band{background:#5b6b7a}
+.card .in .badge{justify-self:start;margin:0}
+.paper>.badge{justify-self:start}
+.card.lead h3{font-size:clamp(20px,2.4vw,26px)}
+@media(min-width:760px){.card.lead{grid-column:span 2}}
+.sgsi-sec{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:12px;background:var(--panel)}
+.sgsi-sec summary{font-weight:700;cursor:pointer;font-size:18px}
+.sgsi-docs{padding-left:20px;display:grid;gap:6px}
 .poli-hero .actions{margin-top:14px}
 .poli-hero .actions .primary{background:var(--light);color:#0b2437;border-color:var(--light)}
 .poli-hero .actions button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
@@ -316,7 +327,7 @@ code{font:13px Consolas,monospace;background:var(--tint);border-radius:5px;paddi
 <script>
 (()=>{
 'use strict';
-const KEY='plastitec-segura-v3',CATS=['Actualidad','Campaña','Alerta','Guía','Consejo'];
+const KEY='plastitec-segura-v3',CATS=['Actualidad','Campaña','Alerta','Guía','Consejo','Alerta de seguridad','Nuestro SGSI','Comunicado TI'];
 const PAL={clinic:'Azul clínico',plant:'Verde de planta',amber:'Grafito y ámbar'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -482,6 +493,15 @@ const AREAS=[
 {k:'Administración y apoyo',what:'Finanzas, talento humano, gerencia y sistemas.',risk:'Son el blanco favorito de la suplantación del gerente, los pagos falsos y el robo de datos personales.',habit:'Sigue siempre el proceso de aprobación y protege los datos personales de las personas.',guide:18}
 ];
 const GREET='¿Quieres saber más de mí? Haz clic aquí';
+const SGSI_SECS=[
+['¿Qué es el SGSI y por qué es importante para Plastitec?','Explica con palabras sencillas qué es el sistema de gestión de seguridad de la información y qué cuida en la empresa.'],
+['Confidencialidad, integridad y disponibilidad','Qué significa cada una de las tres propiedades, con un ejemplo de la planta o de la oficina.'],
+['Política de seguridad de la información','Resumen de la política vigente y aprobada. El documento completo se enlaza desde Daruma.'],
+['Objetivos y alcance','Los objetivos del SGSI y a qué procesos, áreas y sedes aplica, tal como están aprobados.'],
+['Roles y responsabilidades','Quién hace qué: gerencia, TI, Calidad, líderes de área y cada colaborador.'],
+['Buenas prácticas','Lo que el SGSI espera de todas las personas, en lenguaje cotidiano.'],
+['Gestión y reporte de incidentes','Cómo se gestionan los incidentes. El reporte se hace por CAIT o por correo (ver «Reportar un incidente»).']];
+const defaultSgsi=()=>({daruma:'',docs:'',sections:SGSI_SECS.map(([k,hint],i)=>({id:i+1,k,hint,body:'',pub:false}))});
 const defaultReport=()=>({email:'Soporte.ti@plastitec.co',url:'http://cait.plastitec-sa.com/'});
 const defaultPoli=()=>({bubble:true,greeting:GREET,tips:[
 'Piensa, verifica, reporta: tres pasos que cuidan a todo el equipo.',
@@ -736,7 +756,7 @@ Qué hacer
 · Si ya escribiste tu clave en una página dudosa, cámbiala y avisa a TI.
 · Activa la verificación en dos pasos.`}
 ],
-routes:withImgs(seedRoutes(ACTS())),areas:withImgs(seedAreas()),poli:defaultPoli(),report:defaultReport(),campaign:'normal',campaignPrev:null,images:defImgs(),season:'normal',seasonV:2,inboxSkip:[]});
+routes:withImgs(seedRoutes(ACTS())),areas:withImgs(seedAreas()),poli:defaultPoli(),report:defaultReport(),sgsi:defaultSgsi(),campaign:'normal',campaignPrev:null,images:defImgs(),season:'normal',seasonV:2,inboxSkip:[]});
 const SUGGESTIONS=[
 {id:'s1',source:'INCIBE-CERT (simulación)',cat:'Alerta',title:'Facturas falsas con adjuntos comprimidos',summary:'Circulan correos con facturas en archivos .zip que instalan software malicioso.',body:'Si recibes una factura que no esperabas, no abras el archivo comprimido. Confirma con Compras o con el proveedor por un canal conocido y avisa a TI si algo no coincide.'},
 {id:'s2',source:'ColCERT (simulación)',cat:'Guía',title:'Cómo reconocer una videollamada falsa de un directivo',summary:'Los fraudes por voz o video imitan a jefes para pedir pagos urgentes.',body:'Ante una petición urgente de dinero o de datos, aunque parezca tu jefe, cuelga y vuelve a contactar por el número que ya tenías. Ninguna aprobación de pago debería saltarse el proceso interno.'}];
@@ -747,6 +767,7 @@ function migrate(v){
  delete v.acts;
  if(!Array.isArray(v.areas))v.areas=seedAreas();
  if(!CAMPAIGNS.some(c=>c.k===v.campaign))v.campaign='normal';if(!CAMPAIGNS.some(c=>c.k===v.campaignPrev))v.campaignPrev=null;
+ if(!v.sgsi||typeof v.sgsi!=='object'||!Array.isArray(v.sgsi.sections))v.sgsi=defaultSgsi();
  v.report=Object.assign(defaultReport(),v.report&&typeof v.report==='object'?v.report:{});
  const dp=defaultPoli();v.poli=Object.assign(dp,v.poli&&typeof v.poli==='object'?v.poli:{});
  if(!Array.isArray(v.poli.tips))v.poli.tips=defaultPoli().tips;
@@ -763,7 +784,7 @@ let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;cl
 let areaSel=0,pvTab='article',pvQ=0,pvAnswer=null,showAll=false,filter='Todas',R=null,tab='home',edit=null,delId=null,slideI=0,timer=null,auto=true,loginErr='';
 const liveNews=()=>S.news.filter(n=>n.pub).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
 /* ---------- views ---------- */
-function card(n){return `<a class="card" data-cat="${esc(n.cat)}" href="#noticia/${n.id}"><span class="band"></span>${cimg(n.img)}<span class="in"><span class="tag">${esc(n.cat)}</span><h3>${esc(n.title)}</h3><span>${esc(n.summary)}</span><span class="meta">${fmt(n.date)}</span></span></a>`}
+function card(n,lead){return `<a class="card${lead?' lead':''}" data-cat="${esc(n.cat)}" href="#noticia/${n.id}"><span class="band"></span>${cimg(n.img)}<span class="in"><span class="tag">${esc(n.cat)}</span>${n.cat==='Alerta de seguridad'&&SEV[n.sev]?`<span class="badge sev-${n.sev}">${SEV[n.sev]}</span>`:''}<h3>${esc(n.title)}</h3><span>${esc(n.summary)}</span><span class="meta">${fmt(n.date)}</span></span></a>`}
 function actCard(a){const t=a.kind==='taller';return `<a class="card act" data-cat="${t?'Campaña':'Guía'}" href="#${t?'taller/'+a.id:'prueba'}"><span class="band"></span><span class="in"><span class="pill">${t?'Taller guiado':'Prueba'}</span><h3>${esc(a.title)}</h3><span class="meta">${t?'Practica con Poli, sin calificación.':'Parte de la prueba de práctica.'}</span></span></a>`}
 function carousel(){
  const f=liveNews().filter(n=>n.featured).slice(0,5);if(!f.length)return '';
@@ -777,10 +798,28 @@ function vHome(){
  const l=liveNews(),list=l.filter(n=>filter==='Todas'||n.cat===filter),cm=campaign();
  const head=cm==='lanzamiento'?heroLaunch():'';
  const tip=tipBlock();
- return `${head}${carousel()}${cm==='posicionamiento'?tip:''}<section class="block" aria-labelledby="h-news"><div class="head"><h2 id="h-news">Últimas noticias</h2><div class="chips" role="group" aria-label="Filtrar por tema">${['Todas',...CATS].map(c=>`<button data-act="cat" data-v="${c}" aria-pressed="${filter===c}">${c}</button>`).join('')}</div></div><div class="grid">${list.slice(0,showAll?999:9).map(card).join('')||'<p class="meta">Aún no hay noticias en este tema.</p>'}</div>${list.length>9&&!showAll?`<div class="actions" style="margin-top:16px"><button data-act="more">Ver las ${list.length} noticias</button></div>`:''}</section>
+ return `${head}${alertStrip()}${carousel()}${cm==='posicionamiento'?tip:''}<section class="block" aria-labelledby="h-news"><div class="head"><h2 id="h-news">Últimas noticias</h2><div class="chips" role="group" aria-label="Filtrar por tema">${['Todas',...CATS.filter(c=>filter===c||l.some(n=>n.cat===c))].map(c=>`<button data-act="cat" data-v="${c}" aria-pressed="${filter===c}">${c}</button>`).join('')}</div></div><div class="grid">${list.slice(0,showAll?999:9).map((n,i)=>card(n,i===0&&filter==='Todas')).join('')||'<p class="meta">Aún no hay noticias en este tema.</p>'}</div>${list.length>9&&!showAll?`<div class="actions" style="margin-top:16px"><button data-act="more">Ver las ${list.length} noticias</button></div>`:''}</section>
  <section class="block" aria-labelledby="h-prac"><div class="head"><h2 id="h-prac">Aprende con Poli</h2><a href="#aprende">Ver todas las rutas ›</a></div><div class="grid">${liveRoutes().map((x,i)=>topicCard(x,i)).join('')}</div></section>
- ${cm==='posicionamiento'?'':tip}`}
-function articleHtml(n,draft){return `<article class="paper"><a href="#inicio">‹ Volver a noticias</a><span class="tag" style="color:var(--mid)">${esc(n.cat)} · ${fmt(n.date)}${draft?' · Borrador':''}</span><h1>${esc(n.title)}</h1><p class="meta">${esc(n.summary)}</p>${figHtml(n.img)}${n.source?`<p class="meta">Fuente: ${/^https?:\/\//.test(n.url||'')?`<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.source)} ↗</a>`:esc(n.source)}</p>`:''}<div class="body">${esc(n.body)}</div><div class="actions"><a class="primary" href="#aprende">Aprender con Poli</a></div></article>`}
+ ${sgsiNews()}${cm==='posicionamiento'?'':tip}`}
+const SEV={info:'Informativa',media:'Atención',alta:'Prioritaria'};
+const activeAlerts=()=>liveNews().filter(n=>n.cat==='Alerta de seguridad');
+const readMin=b=>Math.max(1,Math.round(String(b||'').split(/\s+/).filter(Boolean).length/200));
+const tagsOf=n=>String(n.tags||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,6);
+const relatedOf=n=>liveNews().filter(x=>x.id!==n.id&&(x.cat===n.cat||tagsOf(x).some(g=>tagsOf(n).includes(g)))).slice(0,3);
+function alertStrip(){const a=activeAlerts().slice(0,2);if(!a.length)return '';return `<section class="alertstrip" aria-label="Alertas de seguridad vigentes"><b>Alertas vigentes</b>${a.map(n=>`<a href="#noticia/${n.id}">${SEV[n.sev]?`<span class="badge sev-${n.sev}">${SEV[n.sev]}</span>`:''}${esc(n.title)}</a>`).join('')}<a href="#alertas">Ver todas ›</a></section>`}
+function sgsiNews(){const nv=liveNews().filter(n=>n.cat==='Nuestro SGSI').slice(0,3);if(!nv.length)return '';return `<section class="block" aria-labelledby="h-sg"><div class="head"><h2 id="h-sg">Novedades del SGSI</h2>${sgsiHas()?'<a href="#sgsi">Nuestro SGSI ›</a>':''}</div><div class="grid">${nv.map(n=>card(n)).join('')}</div></section>`}
+function vAlerts(){const a=activeAlerts();return `<section class="block"><div class="head"><h1 style="font-size:clamp(28px,4vw,40px);letter-spacing:-.04em">Alertas de seguridad</h1><span class="meta">Avisos de TI que piden atención o una acción</span></div>${a.length?`<div class="grid">${a.map((n,i)=>card(n,i===0)).join('')}</div>`:`<div class="paper" style="margin:0"><p>No hay alertas vigentes por ahora. Cuando TI publique una, la verás aquí y en la portada.</p><p class="meta">¿Viste algo raro? <a href="#reportar">Repórtalo a TI ›</a></p></div>`}</section>`}
+const parseDocs=txt=>String(txt||'').split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(x=>x[0]).slice(0,40).map(x=>({t:x[0],area:x[1]||'',url:/^https?:\/\/[^\s]+$/.test(x[2]||'')?x[2]:''}));
+const sgsiHas=()=>S.sgsi.sections.some(s=>s.pub&&s.body)||parseDocs(S.sgsi.docs).length>0;
+function sgsiHtml(d,drafts){
+ const secs=d.sections.filter(s=>drafts||(s.pub&&s.body)),docs=parseDocs(d.docs),dar=/^https?:\/\/[^\s]+$/.test(d.daruma||'')?d.daruma:'';
+ return `<article class="paper"><span class="tag" style="color:var(--mid)">Nuestro SGSI</span><h1>Cómo cuidamos la información de Plastitec</h1><p class="meta">El sistema de gestión de seguridad de la información (SGSI) explicado en palabras sencillas. El contenido lo revisan y aprueban TI y Calidad.</p>${secs.map(s=>`<details class="sgsi-sec" open><summary>${esc(s.k)}${s.pub?'':' · Borrador'}</summary>${s.body?`<div class="body">${esc(s.body)}</div>`:'<p class="meta">Aún sin contenido.</p>'}</details>`).join('')}${docs.length||dar?`<h2 style="font-size:24px;letter-spacing:-.03em;margin-top:26px">Documentación autorizada</h2><p class="meta">Los procedimientos, instructivos y registros viven en Daruma, el gestor documental de Calidad, organizados por área.</p>${docs.length?`<ul class="sgsi-docs">${docs.map(x=>`<li>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.t)} ↗</a>`:esc(x.t)}${x.area?` <span class="meta">· ${esc(x.area)}</span>`:''}</li>`).join('')}</ul>`:''}${dar?`<div class="actions"><a class="primary" href="${esc(dar)}" target="_blank" rel="noopener noreferrer">Abrir Daruma ↗</a></div>`:''}`:''}<p class="meta" style="margin-top:22px">¿Viste algo que no te parece seguro? <a href="#reportar">Repórtalo a TI ›</a></p></article>`}
+function vSgsi(){if(!sgsiHas()&&!isAdmin())return `<div class="paper"><h1>Nuestro SGSI</h1><p>Estamos preparando esta sección con TI y Calidad. Muy pronto estará aquí.</p><a class="primary" href="#inicio">Volver al inicio</a></div>`;return sgsiHtml(S.sgsi,isAdmin())}
+function sgsiEditor(d){
+ return `<div class="edgrid"><form class="ed" data-form="sgsi" data-draft><h2>Contenido del SGSI</h2><p class="meta">Publica una sección solo cuando TI y Calidad hayan aprobado el texto. Las que no estén marcadas quedan como borrador y no se ven en el portal.</p>${d.sections.map((s,i)=>`<fieldset class="sec"><legend>${esc(s.k)}</legend><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" data-p="sections.${i}.pub" style="width:22px;height:22px" ${s.pub?'checked':''}>Publicar esta sección</label><label>Texto aprobado<textarea data-p="sections.${i}.body" maxlength="3000">${esc(s.body)}</textarea><span class="meta" style="font-weight:400">${esc(s.hint)}</span></label></fieldset>`).join('')}<fieldset class="sec"><legend>Documentación autorizada (Daruma)</legend><label>Enlace a Daruma (opcional)<input type="url" data-p="daruma" maxlength="300" placeholder="http://" value="${esc(d.daruma)}"></label><label>Documentos, uno por línea: Título | Área | Enlace (el enlace es opcional)<textarea data-p="docs" maxlength="3000" placeholder="Política de seguridad de la información | Calidad | http://...">${esc(d.docs)}</textarea></label></fieldset><div class="actions"><button class="primary" type="submit" value="pub">Guardar cambios</button><button type="button" data-act="cancel">Descartar cambios</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
+function articleHtml(n,draft){
+ const alert=n.cat==='Alerta de seguridad',tg=tagsOf(n),rel=relatedOf(n),upd=n.updated&&n.updated!==n.date?` · Actualizado ${fmt(n.updated)}`:'';
+ return `<article class="paper"><a href="#inicio">‹ Volver a noticias</a><span class="tag" style="color:var(--mid)">${esc(n.cat)} · ${fmt(n.date)}${upd}${draft?' · Borrador':''}</span>${alert&&SEV[n.sev]?` <span class="badge sev-${n.sev}">Alerta ${SEV[n.sev].toLowerCase()}</span>`:''}<h1>${esc(n.title)}</h1><p class="meta">${esc(n.summary)}</p><p class="meta">${readMin(n.body)} min de lectura${n.by?` · Responsable: ${esc(n.by)}`:''}</p>${figHtml(n.img)}${n.source?`<p class="meta">Fuente: ${/^https?:\/\//.test(n.url||'')?`<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.source)} ↗</a>`:esc(n.source)}</p>`:''}<div class="body">${esc(n.body)}</div>${n.rec?poliSay('Qué puedes hacer tú',esc(n.rec),'ok'):''}${alert?`<p class="meta">¿Lo viste en tu puesto? <a href="#reportar">Repórtalo a TI ›</a></p>`:''}${tg.length?`<p>${tg.map(g=>`<span class="badge">${esc(g)}</span>`).join('')}</p>`:''}${rel.length?`<h2 style="font-size:22px;letter-spacing:-.03em;margin-top:24px">Para seguir leyendo</h2><div class="grid">${rel.map(x=>card(x)).join('')}</div>`:''}<div class="actions"><a class="primary" href="#aprende">Aprender con Poli</a></div></article>`}
 function vNews(id){const n=S.news.find(x=>x.id===id&&(x.pub||isAdmin()));if(!n)return vMissing();return articleHtml(n,!n.pub)}
 function vMissing(){return `<div class="paper"><h1>No encontramos esa página</h1><a class="primary" href="#inicio">Volver al inicio</a></div>`}
 const poliSay=(title,text,tone='')=>`<div class="say ${tone}" role="status"><span class="logo"><img src="${iconSrc()}" alt="Poli"></span><div class="bubble"><span class="who">Poli dice</span>${title?`<b>${title}</b>`:''}<p>${text}</p></div></div>`;
@@ -865,7 +904,7 @@ function vLogin(){return `<form class="login" data-form="login"><h1 style="font-
 
 /* ---------- live preview (admin) ---------- */
 const PH={title:'Aquí aparecerá el título',summary:'Aquí aparecerá el resumen.',body:'Aquí aparecerá el contenido.'};
-function readNews(f){const d=new FormData(f);const s=k=>String(d.get(k)||'').trim();return{id:0,title:s('title'),cat:CATS.includes(d.get('cat'))?d.get('cat'):'Consejo',summary:s('summary'),body:s('body'),featured:d.get('featured')==='on',img:s('img'),source:s('source'),url:/^https?:\/\//.test(s('url'))?s('url'):'',date:today(),pub:true}}
+function readNews(f){const d=new FormData(f);const s=k=>String(d.get(k)||'').trim();return{id:0,title:s('title'),cat:CATS.includes(d.get('cat'))?d.get('cat'):'Consejo',summary:s('summary'),body:s('body'),featured:d.get('featured')==='on',img:s('img'),rec:s('rec'),sev:SEV[d.get('sev')]?d.get('sev'):'',by:s('by'),tags:s('tags'),source:s('source'),url:/^https?:\/\//.test(s('url'))?s('url'):'',date:today(),pub:true}}
 function slidePreview(n){return `<section class="carousel" aria-hidden="true"><article class="slide on" data-cat="${esc(n.cat)}"><div class="copy"><span class="tag">${esc(n.cat)} · ${fmt(n.date)}</span><h2>${esc(n.title)}</h2><p>${esc(n.summary)}</p><a class="primary" href="#">Leer ahora</a></div><div class="art">${artImg(n.img)}</div></article><div class="ctrl"><span style="font-size:13px;opacity:.75">Así se verá en la portada</span></div></section>`}
 const clone=o=>JSON.parse(JSON.stringify(o));
 const getPath=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
@@ -979,6 +1018,7 @@ function renderPv(){
  else if(kind==='routes')box.innerHTML=note('Así lo verá el equipo. Nadie más lo ve hasta que publiques.')+routePv(edit.d);
  else if(kind==='areas')box.innerHTML=note('Así lo verá el equipo. Nadie más lo ve hasta que publiques.')+areaPv(edit.d);
  else if(kind==='poli')box.innerHTML=note('Así se verá la burbuja. Los cambios se aplican al guardar.')+poliPv(edit.d)
+ else if(kind==='sgsi')box.innerHTML=note('Así lo verá el equipo. Los borradores solo los ves tú.')+sgsiHtml(edit.d,true)
  else if(kind==='report')box.innerHTML=note('Así lo verá el equipo. Los cambios se aplican al guardar.')+reportHtml(edit.d)}
 const rowBtns=(kind,id,pub,o={})=>delId===kind+id?`<span class="err">¿Eliminar?</span><button class="danger" data-act="del-ok" data-k="${kind}" data-id="${id}">Sí, eliminar</button><button data-act="del-no">Cancelar</button>`:`<button data-act="edit-${kind}" data-id="${id}">Editar</button>${o.mv?`<button data-act="mv-up" data-k="${kind}" data-id="${id}" aria-label="Subir" ${o.first?'disabled':''}>↑</button><button data-act="mv-dn" data-k="${kind}" data-id="${id}" aria-label="Bajar" ${o.last?'disabled':''}>↓</button>`:''}${o.dup?`<button data-act="dup-${kind}" data-id="${id}">Duplicar</button>`:''}<button data-act="pub-${kind}" data-id="${id}">${pub?'Pasar a borrador':'Publicar'}</button><button class="danger" data-act="del" data-k="${kind}" data-id="${id}">Eliminar</button>`;
 /* ---------- admin shell ---------- */
@@ -991,7 +1031,7 @@ const hid=s=>{let h=0;for(const c of String(s)){h=(h*31+c.charCodeAt(0))|0}retur
 function admCounts(){return{news:cnt(S.news),guides:cnt(S.news.filter(isG)),routes:cnt(S.routes),areas:cnt(S.areas)}}
 function admSide(){
  const c=admCounts(),it=(k,l,x)=>`<button type="button" data-act="tab" data-v="${k}" ${tab===k?'aria-current="page"':''}><span>${l}</span>${x?`<span class="cnt" aria-label="${x.t} en total${x.d?', '+x.d+' en borrador':''}">${x.t}${x.d?` · ${x.d} borr.`:''}</span>`:''}</button>`;
- return `<aside class="adm-side"><p class="adm-brand"><span class="tag">Panel · Demo</span></p><nav aria-label="Secciones de administración">${it('home','Inicio')}<span class="grp">Contenido</span>${it('news','Noticias',c.news)}${it('guides','Guías',c.guides)}${it('routes','Rutas de aprendizaje',c.routes)}${it('areas','Áreas',c.areas)}<span class="grp">Portal</span>${it('poli','Burbuja de Poli')}${it('report','Reportar incidente')}${it('images','Imágenes')}${it('look','Apariencia')}<span class="grp">Entrada</span>${it('inbox','Bandeja semanal')}</nav><div class="adm-foot"><a href="#inicio">Ver el portal ›</a><button type="button" data-act="logout">Cerrar sesión</button></div></aside>`}
+ return `<aside class="adm-side"><p class="adm-brand"><span class="tag">Panel · Demo</span></p><nav aria-label="Secciones de administración">${it('home','Inicio')}<span class="grp">Contenido</span>${it('news','Noticias',c.news)}${it('guides','Guías',c.guides)}${it('routes','Rutas de aprendizaje',c.routes)}${it('areas','Áreas',c.areas)}${it('sgsi','Nuestro SGSI')}<span class="grp">Portal</span>${it('poli','Burbuja de Poli')}${it('report','Reportar incidente')}${it('images','Imágenes')}${it('look','Apariencia')}<span class="grp">Entrada</span>${it('inbox','Bandeja semanal')}</nav><div class="adm-foot"><a href="#inicio">Ver el portal ›</a><button type="button" data-act="logout">Cerrar sesión</button></div></aside>`}
 function admHead(crumb,title,desc,btn){return `<div class="adm-head"><div><p class="crumb"><button type="button" class="linkbtn" data-act="tab" data-v="home">Panel</button> › <span aria-current="page">${crumb}</span></p><h1>${title}</h1>${desc?`<p class="meta">${desc}</p>`:''}</div>${btn||''}</div>`}
 function crumbBar(label,cur){return `<p class="crumb crumbbar"><button type="button" class="linkbtn" data-act="tab" data-v="home">Panel</button> › <button type="button" class="linkbtn" data-act="cancel">${label}</button> › <span aria-current="page">${cur}</span> <button type="button" class="back" data-act="cancel">‹ Volver a ${label}</button></p>`}
 function admHome(){
@@ -1004,9 +1044,9 @@ function admHome(){
 function newsEditor(n){
  const gd=n.id?isG(n):n.cat==='Guía',lab=tab==='guides'?'Guías':'Noticias';
  const hint=edit.pre&&!n.id?`<div class="sim"><b>Viene de la bandeja semanal</b><span>Solo traemos el titular y un resumen corto, con el enlace a la fuente. Escribe el contenido con tus propias palabras y deja la fuente citada.</span></div>`:'';
- return `${crumbBar(lab,n.id?'Editar':(gd?'Nueva guía':'Nueva noticia'))}<div class="edgrid"><form class="ed" data-form="news"><h2>${n.id?(isG(n)?'Editar guía':'Editar noticia'):(gd?'Nueva guía':'Nueva noticia')}</h2>${hint}<label>Título<input name="title" required maxlength="80" value="${esc(n.title)}"></label><label>Tema<select name="cat">${CATS.map(c=>`<option ${n.cat===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Resumen (aparece en el carrusel y las tarjetas)<input name="summary" required maxlength="160" value="${esc(n.summary)}"></label><label>Contenido<textarea name="body" required maxlength="3500">${esc(n.body)}</textarea><span class="meta" style="font-weight:400">Una línea en blanco separa los párrafos. Lo que ves a la derecha es cómo lo verá el equipo.</span></label>${imgPicker(n.img)}<label>Fuente (opcional, para noticias reales)<input name="source" maxlength="120" value="${esc(n.source)}"></label><label>Enlace de la fuente (opcional)<input name="url" type="url" maxlength="400" placeholder="https://" value="${esc(n.url)}"></label><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" name="featured" style="width:22px;height:22px" ${n.featured?'checked':''}>Mostrar en el carrusel de portada</label><div class="actions"><button class="primary" type="submit" value="pub">Publicar</button><button type="submit" value="draft">Guardar borrador</button><button type="button" data-act="cancel">Cancelar</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
+ return `${crumbBar(lab,n.id?'Editar':(gd?'Nueva guía':'Nueva noticia'))}<div class="edgrid"><form class="ed" data-form="news"><h2>${n.id?(isG(n)?'Editar guía':'Editar noticia'):(gd?'Nueva guía':'Nueva noticia')}</h2>${hint}<label>Título<input name="title" required maxlength="80" value="${esc(n.title)}"></label><label>Tema<select name="cat">${CATS.map(c=>`<option ${n.cat===c?'selected':''}>${c}</option>`).join('')}</select><span class="meta" style="font-weight:400">«Alerta de seguridad» es el aviso oficial de TI: sale en Alertas y en la portada. «Alerta» es un artículo sobre fraudes y amenazas.</span></label><label>Resumen (aparece en el carrusel y las tarjetas)<input name="summary" required maxlength="160" value="${esc(n.summary)}"></label><label>Contenido<textarea name="body" required maxlength="3500">${esc(n.body)}</textarea><span class="meta" style="font-weight:400">Una línea en blanco separa los párrafos. Lo que ves a la derecha es cómo lo verá el equipo.</span></label><label>Qué puede hacer el colaborador (opcional)<textarea name="rec" maxlength="500">${esc(n.rec)}</textarea></label><label>Severidad (solo para alertas de seguridad)<select name="sev"><option value="">Sin severidad</option>${Object.entries(SEV).map(([k,v])=>`<option value="${k}" ${n.sev===k?'selected':''}>${v}</option>`).join('')}</select></label><label>Responsable (opcional)<input name="by" maxlength="60" value="${esc(n.by)}"></label><label>Etiquetas separadas por coma (opcional)<input name="tags" maxlength="80" value="${esc(n.tags)}"></label>${imgPicker(n.img)}<label>Fuente (opcional, para noticias reales)<input name="source" maxlength="120" value="${esc(n.source)}"></label><label>Enlace de la fuente (opcional)<input name="url" type="url" maxlength="400" placeholder="https://" value="${esc(n.url)}"></label><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" name="featured" style="width:22px;height:22px" ${n.featured?'checked':''}>Mostrar en el carrusel de portada</label><div class="actions"><button class="primary" type="submit" value="pub">Publicar</button><button type="submit" value="draft">Guardar borrador</button><button type="button" data-act="cancel">Cancelar</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
 const LISTDEF={
- news:{t:'Noticias',d:'Lo que se ve en la portada y en el carrusel. Incluye también las guías y los consejos.',b:'<button type="button" class="primary big" data-act="new-news">＋ Nueva noticia</button>'},
+ news:{t:'Noticias',d:'Lo que se ve en la portada y en el carrusel. Incluye también las guías y los consejos.',b:'<button type="button" class="primary big" data-act="new-news">＋ Nueva noticia</button><button type="button" class="big" data-act="new-news" data-cat="Alerta de seguridad">＋ Nueva alerta</button>'},
  guides:{t:'Guías',d:'Consulta rápida para el puesto de trabajo. Las rutas y las áreas pueden enlazarlas como «guía relacionada».',b:'<button type="button" class="primary big" data-act="new-news" data-cat="Guía">＋ Nueva guía</button>'},
  routes:{t:'Rutas de aprendizaje',d:'Cada ruta es un recorrido completo: por qué importa, casos para decidir, ideas para llevar, repaso y compromiso. El orden de la lista es el del portal.',b:'<button type="button" class="primary big" data-act="new-routes">＋ Nueva ruta</button>'},
  areas:{t:'Áreas de la planta',d:'Es la sección «Tu área en la cadena de Plastitec» de Aprende con Poli. El orden de la lista es el de los botones.',b:'<button type="button" class="primary big" data-act="new-areas">＋ Nueva área</button>'}};
@@ -1064,20 +1104,21 @@ function inboxPage(){
  const skipped=all.length-left.length;
  return head+note+chips+(cards||'<p class="meta" style="padding:14px 0">No quedan titulares por revisar.</p>')+(skipped?`<div class="actions" style="margin-top:14px"><button type="button" data-act="inbox-reset">Mostrar los ${skipped} descartados</button></div>`:'')}
 function vAdmin(){
- const editing=!!(edit&&edit.k!=='poli'&&edit.k!=='report');
+ const editing=!!(edit&&edit.k!=='poli'&&edit.k!=='report'&&edit.k!=='sgsi');
  let body='';
  if(tab==='home')body=admHome();
  else if(tab==='news'||tab==='guides')body=edit&&edit.k==='news'?newsEditor({...(S.news.find(x=>x.id===edit.id)||{cat:edit.cat,...(edit.pre||{})})}):listPage(tab);
  else if(tab==='routes')body=edit&&edit.k==='routes'?crumbBar('Rutas de aprendizaje',edit.id===null?'Nueva ruta':'Editar ruta')+routeEditor(edit.d):listPage('routes');
  else if(tab==='areas')body=edit&&edit.k==='areas'?crumbBar('Áreas',edit.id===null?'Nueva área':'Editar área')+areaEditor(edit.d):listPage('areas');
  else if(tab==='poli'){if(!edit||edit.k!=='poli')edit={k:'poli',id:null,d:clone(S.poli)};body=admHead('Burbuja de Poli','Burbuja de Poli','El mensaje flotante de la esquina del portal: invita a conocer a Poli y, de vez en cuando, muestra una frase de ciberseguridad.')+poliEditor(edit.d)}
+ else if(tab==='sgsi'){if(!edit||edit.k!=='sgsi')edit={k:'sgsi',id:null,d:clone(S.sgsi)};body=admHead('Nuestro SGSI','Nuestro SGSI','Contenido institucional para el equipo. Nada se publica hasta que marques la sección; deja los borradores aquí hasta tener la aprobación de TI y Calidad.')+sgsiEditor(edit.d)}
  else if(tab==='report'){if(!edit||edit.k!=='report')edit={k:'report',id:null,d:clone(S.report)};body=admHead('Reportar incidente','Reportar un incidente','Los canales oficiales para que el equipo reporte situaciones sospechosas: el correo de soporte y CAIT.')+reportEditor(edit.d)}
  else if(tab==='images')body=imagesPage();
  else if(tab==='look')body=lookPage();
  else body=inboxPage();
  return `<div class="adm${editing?' editing':''}">${admSide()}<section class="adm-main" aria-label="Contenido del panel">${body}</section></div>`}
 /* ---------- router ---------- */
-const NAV=[['poli','Conoce a Poli'],['inicio','Noticias'],['aprende','Aprende con Poli'],['guias','Guías'],['reportar','Reportar un incidente']];
+const navItems=()=>[['poli','Conoce a Poli'],['inicio','Noticias'],...(activeAlerts().length?[['alertas','Alertas']]:[]),...(sgsiHas()?[['sgsi','Nuestro SGSI']]:[]),['aprende','Aprende con Poli'],['guias','Guías'],['reportar','Reportar un incidente']];
 function route(){
  stopAuto();
  const [name,arg]=(location.hash.slice(1)||'inicio').split('/');let html='',cur=name;
@@ -1092,10 +1133,12 @@ function route(){
  else if(name==='repaso'){if(!R||R.key!=='repaso')startRun('repaso');html=vRun();cur='aprende'}
  else if(name==='guias')html=vLibrary();
  else if(name==='reportar')html=vReport();
+ else if(name==='alertas')html=vAlerts();
+ else if(name==='sgsi')html=vSgsi();
  else if(name==='poli')html=vPoli();
  else if(name==='inicio')html=vHome();
  else html=vMissing();
- $('#nav').innerHTML=(isAdmin()?[...NAV,['admin','Panel']]:NAV).filter(()=>!(campaign()==='teaser'&&!isAdmin())).map(([k,v])=>`<a href="#${k}" ${k==='poli'?'class="navpoli" ':''}${cur===k?'aria-current="page"':''}>${k==='poli'?'<img src="'+iconSrc()+'" alt="">':''}${v}</a>`).join('');
+ $('#nav').innerHTML=(isAdmin()?[...navItems(),['admin','Panel']]:navItems()).filter(()=>!(campaign()==='teaser'&&!isAdmin())).map(([k,v])=>`<a href="#${k}" ${k==='poli'?'class="navpoli" ':''}${cur===k?'aria-current="page"':''}>${k==='poli'?'<img src="'+iconSrc()+'" alt="">':''}${v}</a>`).join('');
  $('#adminlink').textContent=isAdmin()?'Panel de administración':'Acceso del equipo de TI';
  $('#app').innerHTML=html;
  document.querySelectorAll('[data-poli-icon]').forEach(i=>{i.src=iconSrc()});
@@ -1193,9 +1236,10 @@ $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if
 $('#app').addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.form,d=new FormData(f),pub=e.submitter?.value==='pub';
  if(k==='login'){if(d.get('u')==='admin'&&d.get('p')==='admin'){try{sessionStorage.setItem('ps-admin','1')}catch{}loginErr='';tab='home';return route()}loginErr='Usuario o contraseña incorrectos.';return route()}
  if(k==='imgadd'){const file=String(d.get('file')||'').trim(),label=String(d.get('label')||'').trim(),group=['pose','season','icon'].includes(d.get('group'))?d.get('group'):'pose';if(!/^[A-Za-z0-9][\w.-]*\.(png|jpe?g|webp|gif)$/i.test(file))return toast('Escribe solo el nombre del archivo, por ejemplo poli-semana-santa.png');if(S.images.some(i=>i.file===file))return toast('Esa imagen ya está en la biblioteca.');const im=new Image();im.onload=()=>{S.images.push({id:'img'+nid(),file,label:label||file,group});save();toast('Imagen agregada a la biblioteca.');rerender()};im.onerror=()=>toast('No encontré ese archivo en la carpeta assets.');im.src='assets/'+file;return}
- if(k==='news'){const t=String(d.get('title')).trim(),s=String(d.get('summary')).trim(),bd=String(d.get('body')).trim();if(!t||!s||!bd)return toast('Completa título, resumen y contenido.');const rec={title:t,cat:CATS.includes(d.get('cat'))?d.get('cat'):'Consejo',summary:s,body:bd,featured:d.get('featured')==='on',source:String(d.get('source')).trim(),url:/^https?:\/\//.test(String(d.get('url')).trim())?String(d.get('url')).trim():'',img:imgById(String(d.get('img')||''))?String(d.get('img')):'',pub};const ex=S.news.find(x=>x.id===edit.id);if(ex)Object.assign(ex,rec);else S.news.unshift({id:nid(),date:today(),...rec});}
+ if(k==='news'){const t=String(d.get('title')).trim(),s=String(d.get('summary')).trim(),bd=String(d.get('body')).trim();if(!t||!s||!bd)return toast('Completa título, resumen y contenido.');const rec={title:t,cat:CATS.includes(d.get('cat'))?d.get('cat'):'Consejo',summary:s,body:bd,featured:d.get('featured')==='on',source:String(d.get('source')).trim(),url:/^https?:\/\//.test(String(d.get('url')).trim())?String(d.get('url')).trim():'',img:imgById(String(d.get('img')||''))?String(d.get('img')):'',rec:String(d.get('rec')||'').trim(),sev:SEV[d.get('sev')]?String(d.get('sev')):'',by:String(d.get('by')||'').trim(),tags:String(d.get('tags')||'').trim(),pub};const ex=S.news.find(x=>x.id===edit.id);if(ex){Object.assign(ex,rec);if(pub)ex.updated=today()}else S.news.unshift({id:nid(),date:today(),...rec});}
  if(k==='routes'){const r=cleanRoute(edit.d);if(!r.k)return toast('Ponle un nombre a la ruta.');if(pub&&!routeOk(r))return toast('Completa la lista de verificación para publicar.');r.pub=pub;const i=S.routes.findIndex(x=>x.id===edit.id);if(i>=0)S.routes[i]=r;else{r.id=nid();S.routes.push(r)}}
  if(k==='areas'){const a={...edit.d};['k','what','risk','habit'].forEach(x=>{a[x]=fx(a[x])});if(!a.k)return toast('Ponle un nombre al área.');if(pub&&!(a.what&&a.risk&&a.habit))return toast('Completa qué se hace, qué podría salir mal y lo que sí se puede hacer.');a.pub=pub;const i=S.areas.findIndex(x=>x.id===edit.id);if(i>=0)S.areas[i]=a;else{a.id=nid();S.areas.push(a)}}
+ if(k==='sgsi'){const d=edit.d,dar=String(d.daruma||'').trim(),docs=String(d.docs||'').trim();const bad=d.sections.find(s=>s.pub&&!String(s.body||'').trim());if(bad)return toast('Escribe el texto de «'+bad.k+'» antes de publicarla.');if(dar&&!/^https?:\/\/[^\s]+$/.test(dar))return toast('El enlace a Daruma debe empezar por http:// o https://');const ln=docs.split('\n').map(l=>l.split('|').map(x=>x.trim())).find(x=>x[0]&&x[2]&&!/^https?:\/\/[^\s]+$/.test(x[2]));if(ln)return toast('Revisa el enlace del documento «'+ln[0]+'»: debe empezar por http:// o https://');S.sgsi={daruma:dar,docs,sections:d.sections.map(s=>({id:s.id,k:s.k,hint:s.hint,body:String(s.body||'').trim(),pub:!!s.pub}))};save();edit=null;toast('Cambios guardados. Ya se ven en el portal.');return route()}
  if(k==='report'){const d=edit.d,em=String(d.email||'').trim(),u=String(d.url||'').trim();if(!mailOk(em))return toast('Escribe un correo válido.');if(u&&!/^https?:\/\/[^\s]+$/.test(u))return toast('El enlace debe empezar por http:// o https://');S.report={email:em,url:u};save();edit=null;toast('Cambios guardados. Ya se ven en el portal.');return route()}
  if(k==='poli'){const d=edit.d;S.poli={bubble:!!d.bubble,greeting:fx(d.greeting)||GREET,tips:(d.tips||[]).map(fx).filter(Boolean)};save();edit=null;toast('Cambios guardados. Ya se ven en el portal.');return route()}
  save();edit=null;toast(pub?'Publicado en el portal.':'Borrador guardado. No se ve en el portal.');route();
