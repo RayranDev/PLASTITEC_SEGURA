@@ -25,16 +25,18 @@ a.primary{display:inline-flex;align-items:center;min-height:44px;padding:8px 18p
 .skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:#fff;padding:8px;z-index:9}
 /* header */
 .top{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
+.top .wrap{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding-block:8px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
-.logo{width:56px;height:56px;border-radius:14px;background:transparent;overflow:hidden;flex:none;border:2px solid var(--bright);display:block}
+.logo{width:48px;height:48px;border-radius:12px;background:transparent;overflow:hidden;flex:none;border:2px solid var(--bright);display:block}
 .logo img{width:100%;height:100%;object-fit:contain;display:block}
-.brand b{display:block;font-size:20px;letter-spacing:-.03em;line-height:1.1}
+.brand b{display:block;font-size:19px;letter-spacing:-.03em;line-height:1.1}
 .brand small{font:650 11px Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{padding:10px 14px;border-radius:99px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-nav a:hover{background:var(--tint)}
-nav a[aria-current=page]{background:var(--deep);color:#fff}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+@media(min-width:721px){.top .wrap{flex-wrap:nowrap}nav{flex-wrap:nowrap;margin-left:auto}.brand{margin-right:0;flex:none}}
+@media(min-width:721px) and (max-width:1060px){.top .wrap{flex-wrap:wrap}.brand{margin-right:auto}nav{width:100%;overflow-x:auto;scrollbar-width:none;margin-left:0}nav a{white-space:nowrap}}
+nav a{padding:8px 13px;border-radius:0;border-bottom:3px solid transparent;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;color:var(--ink,inherit)}
+nav a:hover{background:transparent;border-bottom-color:var(--mid)}
+nav a[aria-current=page]{background:transparent;color:var(--deep);border-bottom-color:var(--deep);font-weight:700}
 .quiet{color:inherit;opacity:.7;text-decoration:underline;text-underline-offset:3px}.quiet:hover,.quiet:focus-visible{opacity:1}
 /* carousel */
 .carousel{position:relative;margin-top:22px;border-radius:20px;overflow:hidden;background:linear-gradient(120deg,var(--hero1),var(--hero2));color:#fff;height:480px;isolation:isolate}
@@ -119,9 +121,9 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @container(max-width:600px){.slide{grid-template-columns:1fr}.slide .art{display:none}}
 @media(max-width:900px){.edgrid{grid-template-columns:1fr}.pvwrap{position:static}.pv{max-height:none}}
 .areabox{display:grid;gap:14px;margin-top:16px;max-width:760px}
-nav a.navpoli{border:1.5px solid var(--mid);background:var(--tint)}
-nav a.navpoli img{width:26px;height:26px;border-radius:8px;margin-right:8px;background:transparent}
-nav a.navpoli[aria-current=page]{background:var(--deep);border-color:var(--deep)}
+nav a.navpoli{border-bottom:3px solid transparent;background:transparent}
+nav a.navpoli img{width:24px;height:24px;border-radius:7px;margin-right:7px;background:transparent}
+nav a.navpoli[aria-current=page]{background:transparent;border-bottom-color:var(--deep)}
 /* poli bubble */
 .pb{position:fixed;right:16px;bottom:16px;z-index:7;display:flex;align-items:flex-end;max-width:min(330px,calc(100vw - 24px))}
 .pb[hidden]{display:none}
@@ -167,7 +169,7 @@ nav a.navpoli[aria-current=page]{background:var(--deep);border-color:var(--deep)
 .pb-msg{max-width:min(176px,calc(100vw - 96px))}.pb-msg span{font-size:13px}
 nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
 nav a{justify-content:center;text-align:center;min-height:42px;padding:8px 10px;border:1px solid var(--line);background:var(--panel)}
-nav a[aria-current=page]{border-color:var(--deep)}
+nav a{border-radius:10px;border-bottom-width:1px;white-space:normal}nav a[aria-current=page]{border-color:var(--deep);background:var(--tint)}nav a.navpoli,nav a.navpoli[aria-current=page]{border:1px solid var(--line)}nav a.navpoli[aria-current=page]{border-color:var(--deep);background:var(--tint)}
 .ctrl{gap:6px;padding:0 12px}.ctrl button{min-width:40px;padding:6px 8px}
 .dots{margin:0 auto 0 4px;min-width:0;overflow-x:auto;scrollbar-width:none}
 .dots button{min-width:28px}.dots button:after{width:16px}.dots button[aria-current=true]:after{width:26px}
@@ -1009,7 +1011,7 @@ function areaBox(a){return `<div class="areabox">${figHtml(a.img)}<div class="sc
 function areasSection(){const L=liveAreas();if(!L.length)return '';if(areaSel>=L.length)areaSel=0;const a=L[areaSel];return `<section class="block" aria-labelledby="h-areas"><div class="head"><h2 id="h-areas">Tu área en la cadena de Plastitec</h2><span class="meta">Elige dónde trabajas y mira qué puede pasar ahí</span></div><div class="chips" role="group" aria-label="Área de trabajo">${L.map((x,i)=>`<button data-act="area" data-i="${i}" aria-pressed="${i===areaSel}">${esc(x.k)}</button>`).join('')}</div>${areaBox(a)}</section>`}
 function vPractice(){
  const L=liveRoutes(),done=L.filter(r=>getProg()[r.id]).length,pool=repasoPool();
- return `<section class="block"><span class="tag" style="color:var(--mid)">Aprende con Poli</span><h1 style="font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;margin:8px 0 14px">Rutas para tomar conciencia</h1>${poliSay('','Aquí no hay exámenes ni notas. Cada ruta te cuenta por qué un tema importa en Plastitec, te pone en situaciones imaginadas para decidir con calma y termina con un compromiso que tú eliges.')}${stepper('')}<div class="grid" style="margin-top:22px">${L.map((t,i)=>topicCard(t,i)).join('')||'<p class="meta">Pronto habrá rutas aquí.</p>'}</div><p class="meta" style="margin-top:12px">${done} de ${L.length} rutas completadas. Tu avance se guarda solo en este navegador y no lo ve nadie más.</p></section>
+ return `<section class="block"><span class="tag" style="color:var(--mid)">Aprende con Poli</span><h1 style="font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;margin:8px 0 24px">Rutas para tomar conciencia</h1>${poliSay('','Aquí no hay exámenes ni notas. Cada ruta te cuenta por qué un tema importa en Plastitec, te pone en situaciones imaginadas para decidir con calma y termina con un compromiso que tú eliges.')}<div style="margin-top:26px"><p class="meta" style="margin:0 0 10px">Cada ruta tiene cinco pasos:</p>${stepper('')}</div><div class="grid" style="margin-top:36px">${L.map((t,i)=>topicCard(t,i)).join('')||'<p class="meta">Pronto habrá rutas aquí.</p>'}</div><p class="meta" style="margin-top:12px">${done} de ${L.length} rutas completadas. Tu avance se guarda solo en este navegador y no lo ve nadie más.</p></section>
  ${areasSection()}${pool.length?`<section class="block"><div class="head"><h2>Repaso sorpresa</h2></div><div class="grid"><a class="card act" data-cat="Alerta" href="#repaso"><span class="band"></span><span class="in"><span class="pill">${Math.min(10,pool.length)} situaciones</span><h3>Repaso sorpresa con Poli</h3><span class="meta">Mezcla situaciones de todos los temas. Una sola oportunidad por pregunta y sin nota.</span></span></a></div></section>`:''}`}
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const prep=q=>{const idx=shuf(q.options.map((_,i)=>i));return{...q,options:idx.map(i=>q.options[i]),right:idx.indexOf(q.right)}};
