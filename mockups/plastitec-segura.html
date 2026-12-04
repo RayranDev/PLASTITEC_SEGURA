@@ -396,20 +396,20 @@ function imgPicker(cur,path){
 /* ---------- data ---------- */
 const TOPICS=[
 {k:'Phishing',guide:5,intro:'Aprende a reconocer correos, mensajes y enlaces falsos antes de hacer clic.',lesson:['Revisa la dirección completa del remitente, no solo el nombre.','Pasa el cursor por el enlace (sin hacer clic) y lee a dónde lleva.','Urgencia + enlace + petición de datos es la combinación típica del engaño.','Si el origen es dudoso, no abras enlaces ni adjuntos y reporta a TI.']},
-{k:'Ingeniería social',guide:7,intro:'Los atacantes manipulan a las personas. Practica cómo responder con amabilidad y firmeza.',lesson:['Verifica la identidad de quien pide algo por un canal independiente.','La presión y el secreto son señales de alerta, no de importancia.','Nadie legítimo necesita tu contraseña ni tu tarjeta de acceso.','Decir «déjame confirmarlo» es profesional, no descortés.']},
-{k:'Contraseñas y accesos',guide:9,intro:'Tu contraseña es personal e intransferible: solo tú la conoces y la cuidas.',lesson:['Elige una contraseña que otros no puedan adivinar: sin tu nombre, fechas ni el nombre de la empresa.','Cámbiala con la frecuencia que indica TI.','Nunca compartas tu usuario ni tu contraseña, ni siquiera con compañeros de tu área.','Si alguien te pide tu contraseña, incluso diciendo ser de TI, no se la des y avisa.']},
+{k:'Ingeniería social',guide:7,intro:'Los atacantes manipulan a las personas. Practica cómo responder con amabilidad y firmeza.',lesson:['Verifica la identidad de quien pide algo por un canal independiente.','La presión y el secreto son señales de alerta, no de importancia.','Nadie legítimo necesita tu contraseña ni tu tarjeta de acceso.','Decir «déjame confirmarlo» es profesional, no descortés.','Las visitas se registran, llevan carné visible y van siempre acompañadas.']},
+{k:'Contraseñas y accesos',guide:9,intro:'Tu contraseña es personal e intransferible: solo tú la conoces y la cuidas.',lesson:['Elige una contraseña que otros no puedan adivinar: sin tu nombre, fechas ni el nombre de la empresa.','Cámbiala cuando lo indiquen los requisitos de la política de TI.','Nunca compartas tu usuario ni tu contraseña, ni siquiera con compañeros de tu área.','Si alguien te pide tu contraseña, incluso diciendo ser de TI, no se la des y avisa.']},
 {k:'Fraudes y pagos',guide:8,intro:'Los pagos y los cambios de datos bancarios son el objetivo favorito del fraude empresarial.',lesson:['Todo cambio de cuenta se confirma por el contacto que ya estaba registrado.','La urgencia no justifica saltarse la aprobación de quien corresponde.','Una voz o un video también se puede falsificar: verifica por otro canal.','Desconfía de ofertas, reembolsos y premios que no esperabas.']},
 {k:'Dispositivos y datos',guide:12,intro:'Memorias, redes, programas y archivos: así se cuidan en los equipos de Plastitec.',lesson:['Los puertos USB están bloqueados: si necesitas llevar o traer archivos, pide apoyo a TI.','Los programas los instala solo TI, y en los equipos de la empresa no se guarda material personal.','La red de invitados es para las visitas y no garantiza confidencialidad: el trabajo va por la red corporativa.','Los archivos de trabajo se guardan y se comparten solo por medios autorizados.']},
-{k:'Planta y puestos de trabajo',guide:19,intro:'La seguridad también se juega en la planta, la impresora y el relevo de turno.',lesson:['Bloquea la sesión cada vez que te alejas (Windows + L).','Al terminar la jornada guarda tu trabajo y apaga el equipo correctamente.','Cada persona entra con su propio usuario, también en equipos compartidos.','Los equipos de producción no se conectan a memorias ni a dispositivos sin autorización.']},
+{k:'Planta y puestos de trabajo',guide:19,intro:'La seguridad también se juega en la planta, la impresora y el relevo de turno.',lesson:['Bloquea la sesión cada vez que te alejas (Windows + L).','Al terminar la jornada guarda tu trabajo y apaga el equipo correctamente.','Cada persona entra con su propio usuario, también en equipos compartidos.','Los equipos de producción no se conectan a memorias ni a dispositivos sin autorización.','Lleva tu carné visible y entra siempre con tu propia tarjeta.','Si ves un sello roto o distinto en un contenedor, no lo abras: avisa al responsable.']},
 {k:'Qué hacer ante un incidente',guide:15,intro:'Reaccionar a tiempo reduce el daño. Aquí se ensaya qué hacer y a quién avisar.',lesson:['Detente, no sigas escribiendo datos y avisa a TI de inmediato.','Si sospechas ransomware: desconecta de la red, no apagues y no pagues.','Reportar rápido es la mejor decisión: el equipo de TI está para ayudarte.','Acompaña a quien necesite reportar: entre todos cuidamos la información.']}
 ];
 const EXTRA={
 'Phishing':{why:'Casi todo ataque empieza con un mensaje que parece normal. Los correos de proveedores, clientes y transportadoras son justo lo que imitan los delincuentes. Tú no tienes que ser experto: basta con frenar un segundo.',impacts:['Un clic puede dar a un extraño acceso a tu correo y al de tus compañeros.','Si se instala un programa malicioso, pueden detenerse los sistemas de gestión y los registros.','Se pone en riesgo la confianza de quienes dependen de nuestra información.'],commits:['Antes de hacer clic en un enlace, miraré a dónde lleva.','Revisaré la dirección completa del remitente en los correos con adjuntos.','Reportaré a TI cualquier correo sospechoso en vez de ignorarlo.']},
-'Ingeniería social':{why:'Para un atacante es más fácil convencer a una persona que romper un sistema. Se aprovechan de algo muy bueno de nosotros: las ganas de ayudar y de ser amables. Aprender a decir «déjame confirmarlo» no es desconfiar: es cuidar al equipo.',impacts:['Entregar un acceso o un dato por amabilidad puede abrir la puerta a toda la planta.','Una persona sin autorización dentro de una zona restringida puede ver información de lotes y de clientes.','Quien confirma antes de ayudar protege a todos, incluso a quien pide el favor.'],commits:['Verificaré por otro canal a quien me pida algo inusual, aunque tenga prisa.','No prestaré mi usuario, mi contraseña ni mi tarjeta de acceso.','Si no reconozco a una persona en una zona restringida, avisaré a su responsable.']},
-'Contraseñas y accesos':{why:'En Plastitec tu contraseña es personal e intransferible: es la llave de tu trabajo y lo que se haga con ella queda a tu nombre. Cuidarla es cuidarte.',impacts:['Con tu clave, alguien puede leer correos, modificar registros o aprobar cosas como si fueras tú.','Una clave débil o repetida se prueba en segundos con listas de claves ya filtradas.','Sin accesos individuales, nadie puede saber quién hizo un cambio en un registro importante.'],commits:['Elegiré una contraseña que otros no puedan adivinar y la cambiaré con la frecuencia que indica TI.','No compartiré mi usuario ni mi contraseña con nadie.','Si olvido mi contraseña, pediré a TI que la restablezca.']},
+'Ingeniería social':{why:'Para un atacante es más fácil convencer a una persona que romper un sistema. Se aprovechan de algo muy bueno de nosotros: las ganas de ayudar y de ser amables. Aprender a decir «déjame confirmarlo» no es desconfiar: es cuidar al equipo.',impacts:['Entregar un acceso o un dato por amabilidad puede abrir la puerta a toda la planta.','Una persona sin autorización dentro de una zona restringida puede ver información de lotes y de clientes.','Quien confirma antes de ayudar protege a todos, incluso a quien pide el favor.'],commits:['Verificaré por otro canal a quien me pida algo inusual, aunque tenga prisa.','No prestaré mi usuario, mi contraseña ni mi tarjeta de acceso.','Si no reconozco a una persona en una zona restringida, avisaré a su responsable.','Acompañaré a mis visitas y avisaré si veo a una persona sola o sin carné visible.']},
+'Contraseñas y accesos':{why:'En Plastitec tu contraseña es personal e intransferible: es la llave de tu trabajo y lo que se haga con ella queda a tu nombre. Cuidarla es cuidarte.',impacts:['Con tu clave, alguien puede leer correos, modificar registros o aprobar cosas como si fueras tú.','Una clave débil o repetida se prueba en segundos con listas de claves ya filtradas.','Sin accesos individuales, nadie puede saber quién hizo un cambio en un registro importante.'],commits:['Elegiré una contraseña que otros no puedan adivinar y la cambiaré cuando lo indique la política de TI.','No compartiré mi usuario ni mi contraseña con nadie.','Si olvido mi contraseña, pediré a TI que la restablezca.']},
 'Fraudes y pagos':{why:'Los pagos y los datos bancarios mueven dinero real, y una vez enviado casi nunca regresa. Los delincuentes estudian cómo trabajamos para parecer una solicitud normal. La aprobación de quien corresponde está para protegernos justo en los días de más prisa.',impacts:['Una transferencia a una cuenta falsa puede ser una pérdida grande y muy difícil de recuperar.','El fraude también afecta a proveedores legítimos que no reciben su pago a tiempo.','Saltarse el proceso «por esta vez» es exactamente lo que busca el defraudador.'],commits:['Confirmaré todo cambio de cuenta de pago por el contacto que ya estaba registrado.','No me saltaré la aprobación de quien corresponde, ni siquiera por urgencia.','Desconfiaré de pedidos secretos o de «favores» urgentes de dinero.']},
 'Dispositivos y datos':{why:'Cada memoria, programa y archivo es una puerta. Un gesto pequeño, como conectar una USB que encontraste, puede afectar a toda la red. La buena noticia: unos pocos hábitos cierran la mayoría de esas puertas.',impacts:['Un dispositivo infectado puede propagarse desde un computador hasta sistemas de la planta.','Un archivo enviado a una cuenta personal sale para siempre del control de la empresa.','Las copias de seguridad son lo que permite volver a trabajar tras un incidente.'],commits:['No conectaré dispositivos desconocidos y los entregaré a TI.','Pediré a TI cualquier programa que necesite y no guardaré material personal en el equipo.','Guardaré mi trabajo en la ubicación que indique TI, no solo en mi escritorio.']},
-'Planta y puestos de trabajo':{why:'En Plastitec, desde el compuesto hasta el ensamble en cuarto limpio, cada lote lleva su número y su trazabilidad. Esa confianza también se cuida en lo digital: una mala decisión en un puesto puede detener una línea o comprometer un registro importante.',impacts:['Un equipo de producción afectado puede detener la línea y retrasar entregas.','Si no sabemos quién hizo qué en un registro, se pierde la trazabilidad.','Hábitos simples, como bloquear la pantalla, evitan la mayoría de los incidentes de puesto.'],commits:['Bloquearé mi sesión cada vez que me aleje del puesto.','Cerraré mi sesión y apagaré bien el equipo al terminar la jornada.','No conectaré memorias personales a equipos de producción.']},
+'Planta y puestos de trabajo':{why:'En Plastitec, desde el compuesto hasta el ensamble en cuarto limpio, cada lote lleva su número y su trazabilidad. Esa confianza también se cuida en lo digital: una mala decisión en un puesto puede detener una línea o comprometer un registro importante.',impacts:['Un equipo de producción afectado puede detener la línea y retrasar entregas.','Si no sabemos quién hizo qué en un registro, se pierde la trazabilidad.','Hábitos simples, como bloquear la pantalla, evitan la mayoría de los incidentes de puesto.'],commits:['Bloquearé mi sesión cada vez que me aleje del puesto.','Cerraré mi sesión y apagaré bien el equipo al terminar la jornada.','No conectaré memorias personales a equipos de producción.','Llevaré mi carné visible y no dejaré entrar a nadie sin registrar su ingreso.','Si veo un sello roto o distinto, no lo abriré y avisaré al responsable.']},
 'Qué hacer ante un incidente':{why:'Cualquier persona puede encontrarse con una situación dudosa. Lo que marca la diferencia es avisar a tiempo: un reporte en minutos puede evitar horas o días de daño. En Plastitec reportar es una forma de cuidar a todos.',impacts:['Callar una situación sospechosa da ventaja a quien ataca, que actúa mientras nadie lo sabe.','Un aviso rápido permite aislar el problema antes de que llegue a otros equipos.','Una cultura donde reportar es natural protege a todas las personas por igual.'],commits:['Avisaré a TI de inmediato si dudo o si hice clic en algo que no esperaba.','Si veo archivos cifrados o un mensaje de rescate, desconectaré el equipo y llamaré a TI.','Acompañaré a quien necesite reportar, con respeto y sin juicios.']}
 };
 TOPICS.forEach(t=>Object.assign(t,EXTRA[t.k]));
@@ -436,13 +436,13 @@ function ACTS(){
  P('Ingeniería social','Un «reclutador» curioso','Un perfil desconocido de reclutamiento te escribe en redes y, entre preguntas sobre tu cargo, quiere saber qué sistemas y qué máquinas usan en la planta.','¿Qué haces?',1,[['Respondo con generalidades para no ser descortés.','Cada detalle sirve para armar un engaño creíble. Mejor no responder.'],['No doy información de la empresa y, si insiste, lo reporto a TI.','Correcto. Los datos internos no se comparten con desconocidos, aunque parezcan inofensivos.'],['Le paso el contacto de un compañero que sí sabe.','Trasladas el riesgo a otra persona. Reporta en vez de derivar.']]);
  P('Ingeniería social','Alguien pide acceso «porque su jefe lo necesita»','Te llama una persona que dice ser de otra área: «Mi jefe necesita ya una carpeta compartida de Calidad. ¿Me das acceso? Es urgente y se enojará si no lo tiene».','¿Qué haces?',2,[['Le doy el acceso: no quiero que se enoje conmigo.','La presión social es una herramienta del engaño. Los accesos no se dan por llamada.'],['Le pido su nombre y se lo concedo si me lo da.','El nombre no demuestra su identidad ni su autorización.'],['Le indico que el permiso se solicita por correo y que lo aprueba el líder del proceso dueño de la carpeta.','Correcto. Los permisos de carpetas se piden por correo y los aprueba el líder del proceso.']]);
  /* ---- Contraseñas y accesos ---- */
- T('Contraseñas y accesos','Elige una contraseña','Debes crear una contraseña nueva para el sistema de la empresa.','¿Cuál es la mejor opción?',2,[['Plastitec2026','Incluye el nombre de la empresa y un año: es de las primeras combinaciones que se prueban.'],['12345678','Es de las primeras que prueba un atacante.'],['Nv4tR9kWq2Lz','Exacto. No tiene palabras, nombres ni fechas que otros puedan adivinar, y mezcla mayúsculas, minúsculas y números.']]);
+ T('Contraseñas y accesos','Elige una contraseña','Debes crear una contraseña nueva para el sistema de la empresa.','¿Cuál es la mejor opción?',2,[['Plastitec2026','Incluye el nombre de la empresa y un año: es de las primeras combinaciones que se prueban.'],['12345678','Es de las primeras que prueba un atacante.'],['Nv4tR9kWq2Lz','Exacto. No tiene palabras, nombres ni fechas que otros puedan adivinar. Recuerda además seguir los requisitos que define la política de TI.']]);
  T('Contraseñas y accesos','La clave anotada en el monitor','Acabas de cambiar tu contraseña y, para no olvidarla, la anotas en un papel pegado al monitor.','¿Qué haces?',2,[['Dejo el papel donde está: así la recuerdo.','Cualquier persona que pase puede verla o fotografiarla, y lo que se haga con ella quedará a tu nombre.'],['La guardo en un archivo de texto del escritorio.','Si alguien accede al equipo, tendrá tu clave a mano.'],['La memorizo, retiro el papel y, si la olvido, pido a TI que la restablezca.','Correcto. Tu contraseña es personal: se recuerda, no se deja a la vista.']]);
  T('Contraseñas y accesos','La misma clave en todo','Te enteras de que una tienda online donde usas la misma contraseña que en el trabajo sufrió una filtración de datos.','¿Qué haces primero?',1,[['Nada: es una tienda, no el trabajo.','Los atacantes prueban las claves filtradas en otros servicios, incluido el correo del trabajo.'],['Cambio esa contraseña en todas las cuentas donde la usé, empezando por el correo y el trabajo, y uso claves distintas.','Exacto. Una clave única por cuenta evita que una filtración arrastre a las demás.'],['Cambio solo la de la tienda.','Las otras cuentas siguen expuestas con la misma clave.']]);
  P('Contraseñas y accesos','Un compañero olvidó su clave','Un compañero del turno te pide: «Préstame tu usuario un rato, olvidé mi clave y tengo que registrar un lote».','¿Qué haces?',1,[['Se lo presto: es solo un momento.','Todo lo que haga quedará a tu nombre. Cada persona usa su propio acceso.'],['No se lo presto y le sugiero pedir a TI el restablecimiento de su clave.','Correcto. La contraseña es personal e intransferible y así se mantiene la trazabilidad de quién hizo qué.'],['Le doy mi clave por mensaje para que entre solo.','Es peor: queda tu clave escrita y compartida. Nunca la compartas.']]);
  P('Contraseñas y accesos','Cambio de contraseña','Aparece el aviso para cambiar tu contraseña y piensas repetir la anterior cambiando solo un número.','¿Qué haces?',1,[['Pongo la misma con un número distinto al final.','Un cambio mínimo se adivina con facilidad.'],['Elijo una contraseña realmente nueva y la cambio con la frecuencia que indica TI.','Correcto. Una contraseña nueva reduce el riesgo si la anterior llegó a conocerse.'],['Pospongo el cambio todo lo que pueda.','Cambiarla a tiempo, con la frecuencia que indica TI, es parte de cuidar tu acceso.']]);
  P('Contraseñas y accesos','El código que no pediste','Te llega por SMS un código de verificación que no solicitaste, y luego te llaman: «Disculpa, me equivoqué de número, ¿me lo puedes leer?».','¿Qué haces?',0,[['No lo comparto con nadie y cambio mi contraseña, porque alguien intenta entrar a mi cuenta.','Correcto. Los códigos son personales y nunca se comparten.'],['Se lo leo: no tiene nada de malo.','Con ese código pueden entrar a tu cuenta. Nunca lo compartas.'],['Se lo leo si me da su nombre.','El nombre no verifica nada. El código no se da a nadie.']]);
- P('Contraseñas y accesos','¿Cuál es más difícil de adivinar?','Debes elegir entre cuatro contraseñas para una cuenta importante.','¿Cuál es la más segura?',3,[['Plastitec#1','Lleva el nombre de la empresa: es fácil de adivinar.'],['Luis1985!','Contiene datos personales que otros pueden conocer.'],['Qwerty123!','Es de las contraseñas más comunes.'],['Xk4mRt8Zp2Wd','Correcto. No tiene palabras, nombres ni fechas, y mezcla letras y números.']]);
+ P('Contraseñas y accesos','¿Cuál es más difícil de adivinar?','Debes elegir entre cuatro contraseñas para una cuenta importante.','¿Cuál es la más segura?',3,[['Plastitec#1','Lleva el nombre de la empresa: es fácil de adivinar.'],['Luis1985!','Contiene datos personales que otros pueden conocer.'],['Qwerty123!','Es de las contraseñas más comunes.'],['Xk4mRt8Zp2Wd','Correcto. No tiene palabras, nombres ni fechas que otros puedan conocer.']]);
  P('Contraseñas y accesos','Tu jefe pide tu contraseña','Tu jefe está de afán y te pide tu contraseña para revisar un registro: «Después la cambias».','¿Qué haces?',1,[['Se la doy: es mi jefe.','La contraseña es personal e intransferible, y lo que se haga con ella quedará a tu nombre.'],['Le explico con amabilidad que es personal y le propongo solicitar el acceso por el canal formal.','Correcto. Así se cuida tu acceso y también el de tu jefe.'],['Se la envío por mensaje para que no pierda tiempo.','Dejarla escrita en un mensaje es todavía más riesgoso.']]);
  /* ---- Fraudes y pagos ---- */
  T('Fraudes y pagos','El cambio de cuenta','Un proveedor habitual te escribe: «Cambiamos de banco. Desde hoy, paga a esta nueva cuenta». El correo tiene su logotipo y un teléfono nuevo para dudas.','¿Cómo verificas la solicitud?',1,[['Llamo al teléfono nuevo que figura en el mensaje.','Ese teléfono viene del mensaje que quieres verificar. Usa un contacto que ya tuvieras registrado.'],['Confirmo por el contacto ya registrado antes de modificar cualquier dato de pago.','Exacto. Un canal independiente comprueba quién pide el cambio. Sigue luego la aprobación de quien corresponde.'],['Hago el cambio y pago una cuenta pequeña como prueba.','Aun así podrías enviar dinero a un delincuente. Verifica antes de pagar.']]);
@@ -484,6 +484,13 @@ function ACTS(){
  T('Dispositivos y datos','La memoria que necesitas llevar','Necesitas pasar un archivo de trabajo a otra persona y tu equipo no reconoce tu memoria USB personal.','¿Qué haces?',1,[['Busco un equipo donde sí funcione para copiar el archivo.','Los puertos USB están bloqueados a propósito; saltarse ese control deja una puerta abierta.'],['Solicito apoyo a TI para mover el archivo por un medio autorizado.','Correcto. Los medios removibles se manejan a través de TI.'],['Me lo envío a mi correo personal.','La información de la empresa solo sale por los canales autorizados.']]);
  P('Ingeniería social','Una lista de clientes para «una cotización»','Un contacto externo te escribe al correo corporativo y te pide la lista de clientes de tu área para «una cotización». Tu jefe no sabe nada.','¿Qué haces?',2,[['Se la envío: parece una solicitud normal de negocios.','La información de la compañía no se entrega a terceros sin autorización.'],['Le envío solo una parte de la lista.','Cualquier parte sigue siendo información de la empresa y requiere autorización.'],['No envío nada, consulto al líder de mi proceso y respondo solo lo que se autorice.','Correcto. La información de la compañía sale únicamente con autorización de quien corresponde.']]);
  P('Planta y puestos de trabajo','Fin de la jornada','Terminó tu turno y piensas dejar el computador encendido con la sesión abierta «para adelantar mañana».','¿Qué haces?',1,[['Lo dejo así: ahorro tiempo al día siguiente.','Con la sesión abierta, cualquier persona podría usar tu usuario y lo que se haga quedará a tu nombre.'],['Guardo mi trabajo, cierro la sesión y apago el equipo de forma correcta.','Correcto. Cada persona entra con su propio usuario y el equipo queda protegido.'],['Solo bajo la pantalla.','Bajar la pantalla no cierra la sesión ni apaga el equipo.']]);
+ /* ---- Visitantes, acceso físico y sellos (ids al final para no mover los existentes) ---- */
+ P('Ingeniería social','Una visita camina sola','Ves a una persona con carné de visitante caminando sola hacia el área de producción. Nadie la acompaña.','¿Qué haces?',1,[['La dejo pasar: tiene carné y parece saber a dónde va.','El carné de visitante no reemplaza al acompañante. Las visitas van siempre acompañadas.'],['Me acerco con amabilidad, le pregunto a quién busca y la ayudo a contactar a su anfitrión.','Correcto. Es una forma cortés de cuidar a la visita y a la planta. Si algo no te parece normal, avisa al responsable del área.'],['Le indico el camino más corto y sigo con mi trabajo.','Sin acompañante, la visita podría llegar a un área restringida sin darse cuenta.']]);
+ T('Ingeniería social','Recibes a una visita','Un proveedor llega a visitar tu área y tú eres su anfitrión.','¿Cómo la acompañas?',2,[['Dejo que se mueva sola: es un proveedor conocido.','Aunque sea conocido, la visita debe estar registrada y acompañada. Las normas son iguales para todas.'],['La acompaño al entrar y, al terminar, la dejo irse sola.','La salida también se registra. Acompáñala hasta el final.'],['Verifico que esté registrada y lleve su carné visible, la acompaño todo el recorrido y la llevo a la salida para que registre su salida.','Correcto. Así la visita se siente bien atendida y la planta queda protegida.']]);
+ P('Planta y puestos de trabajo','Dos personas, una tarjeta','Pasas tu tarjeta en la puerta de un área con control de acceso. Un compañero que dejó la suya en casa te dice: «Pasemos juntos, es solo un minuto».','¿Qué haces?',1,[['Lo dejo pasar: es compañero.','La tarjeta registra cada ingreso. Si alguien entra detrás de ti, el registro queda incompleto.'],['Le explico con amabilidad que cada persona entra con su propia tarjeta y le sugiero avisar a su jefe para resolverlo.','Correcto. Una persona, una entrada: así se cuida el área y se mantiene el registro.'],['Le presto mi tarjeta un momento.','Tu tarjeta es personal e intransferible: lo que se haga con ella queda a tu nombre.']]);
+ P('Planta y puestos de trabajo','El carné en el bolsillo','Llegas a la planta y llevas el carné guardado en el bolsillo porque te estorba.','¿Qué haces?',2,[['Lo dejo guardado: todos me conocen.','El carné visible permite reconocer de inmediato quién está autorizado. Aplica para todas las personas.'],['Me lo pongo solo cuando llega una visita.','El carné se lleva visible mientras estés en las instalaciones.'],['Lo coloco visible y, si lo pierdo, aviso de inmediato a mi jefe.','Correcto. Un carné visible ayuda a que todos nos cuidemos.']]);
+ P('Planta y puestos de trabajo','Un sello que no coincide','Llega un contenedor y el número del sello no coincide con el del documento. El conductor tiene afán por descargar.','¿Qué haces?',1,[['Lo descargo: el conductor dice que es normal.','Un sello distinto es una novedad. Se verifica y se documenta antes de abrir.'],['No lo abro y aviso al responsable para que se haga la inspección documentada.','Correcto. Ante cualquier novedad en un sello, se revisa y se cambia siguiendo el proceso del área.'],['Cambio el sello yo mismo para que los números coincidan.','Un sello no se manipula por cuenta propia: se perdería la evidencia de lo ocurrido.']]);
+ T('Planta y puestos de trabajo','Cargue con una persona ajena','Durante el cargue de un contenedor, una persona ajena a la operación se acerca a «ayudar» y empieza a mover cajas.','¿Qué haces?',0,[['Con amabilidad le indico que solo participa el personal autorizado y aviso a quien supervisa el cargue.','Correcto. El cargue y el descargue se supervisan para que nadie ajeno toque la carga.'],['La dejo ayudar: así terminamos más rápido.','Una persona sin autorización cerca de la carga es un riesgo, aunque tenga buena intención.'],['Me alejo para no tener problemas.','Si nadie avisa, la carga queda sin control. Comunícalo al responsable.']]);
  return out;
 }
 const AREAS=[
@@ -493,21 +500,23 @@ const AREAS=[
 {k:'Soldadura e impresión',what:'Se sueldan las bolsas y se imprime la información del producto, incluido el número de lote.',risk:'Una instrucción de impresión falsa o manipulada puede dejar mal identificado un lote de un producto médico.',habit:'Antes de imprimir una etiqueta «corregida», confirma la versión aprobada con Calidad por el canal de siempre.',guide:5},
 {k:'Cuarto limpio y ensamble',what:'Se arman bolsas, tubos y dispositivos en condiciones controladas.',risk:'Los registros de proceso y de lote son la prueba de que todo se hizo bien. Si se pierden o se alteran, se pierde la trazabilidad.',habit:'Entra siempre con tu propio usuario, bloquea la sesión al alejarte, ciérrala al terminar y no compartas contraseñas en los puestos.',guide:9},
 {k:'Calidad y trazabilidad',what:'Ensayos, certificados y documentos de cada lote para cada cliente.',risk:'Un correo falso de un «cliente» o «auditor» podría pedir certificados o resultados de ensayos. Entregarlos a quien no corresponde expone información confidencial.',habit:'Verifica quién pide la información y por qué canal. Envía los certificados solo a quien corresponda, desde el correo corporativo y con autorización.',guide:27},
-{k:'Compras y logística',what:'Se compran materias primas, se reciben y se despachan pedidos.',risk:'Las facturas falsas, los cambios de cuenta y las fichas técnicas trampa llegan justo a esta área.',habit:'Confirma todo cambio de cuenta por el contacto registrado, no abras adjuntos que no esperabas y no envíes información de la compañía a terceros sin autorización.',guide:8},
+{k:'Compras y logística',what:'Se compran materias primas, se reciben y se despachan pedidos.',risk:'Las facturas falsas, los cambios de cuenta y las fichas técnicas trampa llegan justo a esta área.',habit:'Confirma todo cambio de cuenta por el contacto registrado, no abras adjuntos que no esperabas y no envíes información de la compañía a terceros sin autorización. Si el sello de un contenedor está roto o no coincide con el documento, no lo abras y avisa al responsable.',guide:8},
 {k:'Administración y apoyo',what:'Finanzas, talento humano, gerencia y sistemas.',risk:'Son el blanco favorito de la suplantación del gerente, los pagos falsos y el robo de datos personales.',habit:'Sigue siempre la aprobación de quien corresponde, protege los datos personales de las personas y solicita los permisos de carpetas por correo al líder del proceso.',guide:18}
 ];
 const GREET='¿Quieres saber más de mí? Haz clic aquí';
 const SGSI_SECS=[
-["¿Qué es el SGSI y por qué es importante para Plastitec?","Explica con palabras sencillas qué es el sistema de gestión de seguridad de la información y qué cuida en la empresa.","El sistema de gestión de seguridad de la información (SGSI) es la forma ordenada en que una empresa cuida su información: qué reglas sigue, quién se encarga de qué y cómo mejora con el tiempo.\n\nEn Plastitec la información está en todas partes: en un correo, en un registro de lote, en una carpeta compartida, en una etiqueta o en una conversación. Cuidarla protege a nuestros clientes, a nuestros compañeros y la confianza que hemos construido.\n\nEsta sección reúne, en lenguaje sencillo, lo que ya hacemos en Plastitec y lo que cada persona puede hacer desde su puesto."],
+["¿Qué es el SGSI y por qué es importante para Plastitec?","Explica con palabras sencillas qué es el sistema de gestión de seguridad de la información y menciona que existe una política de seguridad de TI aprobada por la gerencia.","El sistema de gestión de seguridad de la información (SGSI) es la forma ordenada en que una empresa cuida su información: qué reglas sigue, quién se encarga de qué y cómo mejora con el tiempo.\n\nPlastitec cuenta con una política de seguridad de TI aprobada por la gerencia. Esa política cubre las contraseñas, el bloqueo de sesión, las memorias USB, las redes, el antivirus, las conexiones con bancos, nómina y entidades del Estado, y el reporte de incidentes.\n\nLa información está en todas partes: en un correo, en un registro de lote, en una carpeta compartida, en una etiqueta o en una conversación. Cuidarla protege a nuestros clientes, a nuestros compañeros y la confianza que hemos construido.\n\nEsta sección reúne, en lenguaje sencillo, lo que ya hacemos y lo que cada persona puede hacer desde su puesto. Para conocer los requisitos exactos, consulta la política de TI vigente en el gestor documental."],
 ["Confidencialidad, integridad y disponibilidad","Qué significa cada una de las tres propiedades, con un ejemplo de la planta o de la oficina.","Cuidar la información es cuidar tres cosas:\n\n· Confidencialidad: que la información la vea solo quien corresponde. Ejemplo: una fórmula o una lista de clientes no se envía a terceros sin autorización.\n· Integridad: que la información sea correcta y no se cambie sin permiso. Ejemplo: usar solo la versión aprobada de una etiqueta de lote.\n· Disponibilidad: que la información esté cuando se necesita. Ejemplo: poder consultar un registro al empezar el turno."],
 ["Correo corporativo","Lo que ya hacemos con el correo de la empresa.","El correo de Plastitec es una herramienta de trabajo. Lo que ya hacemos:\n\n· Lo usamos para asuntos laborales.\n· Incluimos la firma electrónica y el texto de protección de datos en cada envío.\n· No abrimos enlaces ni adjuntos de origen dudoso.\n· No enviamos información de la compañía a terceros sin autorización.\n\nSi dudas de un mensaje, consúltalo con TI antes de actuar."],
-["Equipos y puesto de trabajo","Lo que ya hacemos con los computadores y el puesto.","Tu equipo y tu puesto son la primera barrera de protección. Lo que ya hacemos:\n\n· Bloqueamos la sesión cuando nos alejamos del puesto (Windows + L).\n· Apagamos correctamente el equipo al terminar la jornada.\n· La instalación de programas es exclusiva de TI.\n· No almacenamos material personal en los equipos ni en los servidores de la empresa."],
-["Contraseñas","Lo que ya hacemos con las contraseñas.","Tu contraseña es la llave de tu trabajo. Lo que ya hacemos:\n\n· Es personal e intransferible: no se comparte con nadie.\n· TI define los requisitos de la contraseña y cada cuánto se cambia; síguelos cuando el sistema te lo indique.\n· Lo que se haga con tu usuario queda a tu nombre."],
-["Red y accesos","Lo que ya hacemos con las redes, los puertos USB y los permisos.","Cada red y cada permiso tienen un propósito. Lo que ya hacemos:\n\n· Los puertos USB de los equipos están bloqueados; si necesitas mover archivos, pide apoyo a TI.\n· La red de invitados es para las visitas: no garantiza confidencialidad y TI la monitorea.\n· El permiso para una carpeta compartida se solicita por correo y lo aprueba el líder del proceso."],
+["Equipos y puesto de trabajo","Lo que ya hacemos con los computadores y el puesto.","Tu equipo y tu puesto son la primera barrera de protección. Lo que ya hacemos:\n\n· Bloqueamos la sesión cuando nos alejamos del puesto (Windows + L).\n· Apagamos correctamente el equipo al terminar la jornada.\n· La instalación de programas es exclusiva de TI.\n· No desactivamos el antivirus de los equipos.\n· No almacenamos material personal en los equipos ni en los servidores de la empresa."],
+["Contraseñas","Lo que ya hacemos con las contraseñas. No incluyas números ni formatos: los requisitos los define la política de TI.","Tu contraseña es la llave de tu trabajo. Lo que ya hacemos:\n\n· Es personal e intransferible: no se comparte con nadie.\n· Los requisitos de la contraseña y su cambio periódico los define la política de TI; síguelos cuando el sistema te lo indique.\n· Lo que se haga con tu usuario queda a tu nombre."],
+["Red y accesos","Lo que ya hacemos con las redes, los puertos USB y los permisos.","Cada red y cada permiso tienen un propósito. Lo que ya hacemos:\n\n· Los puertos USB de los equipos están bloqueados; si necesitas mover archivos, pide apoyo a TI.\n· La red de invitados es para las visitas: no garantiza confidencialidad y TI la monitorea.\n· El permiso para una carpeta compartida se solicita por correo y lo aprueba el líder del proceso.\n· Las conexiones con bancos, nómina y entidades del Estado se manejan bajo los requisitos de la política de TI."],
 ["Uso de internet","Lo que ya hacemos con internet en los equipos de la empresa.","Internet es una herramienta de trabajo. Lo que ya hacemos:\n\n· Lo usamos para las tareas del cargo.\n· No se permiten las descargas ilegales, los juegos, las apuestas ni el contenido sexual, racista u hostil."],
-["Seguridad física","Lo que ya hacemos en las puertas, las áreas y la planta.","La información también se cuida en las puertas y en la planta. Entre los controles que ya existen están las tarjetas y llaves de acceso, los sellos, las cámaras, la inspección de vehículos y contenedores, las áreas críticas y los lockers.\n\nTu parte:\n· Tu tarjeta y tus llaves son personales: no las prestes.\n· Entra a las áreas críticas solo con autorización.\n· Si no reconoces a alguien en un área restringida, avisa con amabilidad a su responsable."],
-["Roles y responsabilidades","Quién hace qué, en lenguaje cotidiano.","Cuidar la información es tarea de todos:\n\n· Cada colaborador cuida su usuario, su equipo y la información que maneja, y avisa a TI ante cualquier duda.\n· Los líderes de proceso aprueban los permisos de acceso a las carpetas de su proceso.\n· TI instala los programas, define los requisitos de las contraseñas y monitorea la red de invitados."],
-["En qué seguimos trabajando","Mensaje general y positivo sobre la mejora continua; no nombres vacíos ni afirmes que existen procedimientos que no existen.","Cuidar la información es un trabajo continuo. Seguimos fortaleciendo la gestión de incidentes y la clasificación de la información, y revisando nuestras prácticas para que sean cada vez más claras y fáciles de aplicar.\n\nMientras tanto, tú ya aportas mucho: ante cualquier situación sospechosa, avisa a TI. Puedes ver cómo en «Reportar un incidente»."]];
+["Seguridad física","Lo que ya hacemos en las puertas, las áreas y la planta. No des detalles de cámaras: horarios, conservación ni quién las monitorea.","La información también se cuida en las puertas y en la planta. Entre los controles que ya existen están las tarjetas y llaves de acceso, las cámaras, las áreas críticas y los lockers.\n\nTu parte:\n· Tu tarjeta y tus llaves son personales: no las prestes.\n· Entra a las áreas críticas solo con autorización.\n· Si no reconoces a alguien en un área restringida, avisa con amabilidad a su responsable."],
+["Acceso físico y visitantes","Cómo se controla el ingreso de personas y qué se espera de las visitas. Solo reglas generales; no incluyas datos de personas ni registros.","Controlar quién entra protege a las personas, a los productos y a la información. Lo que ya hacemos:\n\n· Las tarjetas de proximidad registran los ingresos y son personales.\n· Llevamos el carné de identificación visible.\n· Las visitas se registran y autorizan el tratamiento de sus datos personales (Ley 1581 de 2012).\n· Las llaves se controlan con un listado maestro.\n· Los vehículos y los contenedores se inspeccionan.\n\nCon las visitas:\n· Presentan su documento de identidad y llevan el carné de visitante visible.\n· Las acompañamos durante todo su recorrido.\n· No se permiten armas ni drogas.\n· Al salir, registran su salida.\n· Si ves una actividad sospechosa, avisa al responsable del área o a TI por «Reportar un incidente».\n\nTu parte: una persona, una entrada. Pasa siempre con tu propia tarjeta y no dejes entrar a nadie sin registrar su ingreso."],
+["Contenedores, sellos y cadena de suministro","Cómo se cuida la carga y qué hace cada persona. Solo reglas generales, sin códigos ni formatos internos.","Lo que entra y sale de la planta también hace parte de la seguridad. El sello es la señal visible de que nadie abrió la carga en el camino. Lo que ya hacemos:\n\n· Antes de abrir un contenedor se hace una inspección que queda documentada.\n· Usamos sellos de alta seguridad.\n· Durante el cargue y el descargue hay supervisión.\n· Si hay una novedad en un sello, este se cambia.\n\nTambién revisamos de forma periódica los riesgos de la cadena de suministro, valorando qué tan probable es cada uno y qué consecuencia tendría.\n\nTu parte:\n· No abras ni cambies un sello por tu cuenta.\n· Si ves un sello roto, distinto o que no coincide con el documento, avisa al responsable del área.\n· Si una persona ajena se acerca a la carga, indícale con amabilidad que solo participa el personal autorizado y avisa."],
+["Roles y responsabilidades","Quién hace qué, en lenguaje cotidiano.","Cuidar la información es tarea de todos:\n\n· Cada colaborador cuida su usuario, su equipo y la información que maneja, y avisa a TI ante cualquier duda.\n· Los líderes de proceso aprueban los permisos de acceso a las carpetas de su proceso.\n· TI instala los programas, apoya el cumplimiento de la política de TI y monitorea la red de invitados."],
+["En qué seguimos trabajando","Mensaje general y positivo sobre la mejora continua; no nombres vacíos ni contradicciones, ni afirmes que existen procedimientos que no existen.","Cuidar la información es un trabajo continuo. Seguimos fortaleciendo la gestión de incidentes, la clasificación de la información y la unificación de nuestras políticas y guías, para que sean cada vez más claras y fáciles de aplicar.\n\nMientras tanto, tú ya aportas mucho: ante cualquier situación sospechosa, avisa a TI. Puedes ver cómo en «Reportar un incidente»."]];
 const defaultSgsi=()=>({daruma:'',docs:'',sections:SGSI_SECS.map(([k,hint,body],i)=>({id:i+1,k,hint,body,pub:true}))});
 const sgsiIsEmpty=g=>!!g&&Array.isArray(g.sections)&&!String(g.docs||'').trim()&&!String(g.daruma||'').trim()&&g.sections.every(x=>!String(x.body||'').trim()&&!x.pub);
 const defaultReport=()=>({email:'Soporte.ti@plastitec.co',url:'http://cait.plastitec-sa.com/'});
@@ -515,7 +524,7 @@ const defaultPoli=()=>({bubble:true,greeting:GREET,tips:[
 'Piensa, verifica, reporta: tres pasos que cuidan a todo el equipo.',
 '¿Un correo con afán y un enlace? Respira y verifica antes de hacer clic.',
 'Tu contraseña es personal e intransferible: ni a TI ni a tu jefe se la compartes.',
-'Cambia tu contraseña con la frecuencia que indica TI.',
+'Sigue los requisitos de contraseña que define la política de TI.',
 'Los puertos USB están bloqueados: si necesitas mover un archivo, pide apoyo a TI.',
 'Bloquea tu sesión cada vez que te levantes: Windows + L.',
 'Al terminar la jornada, guarda tu trabajo y apaga bien el equipo.',
@@ -523,9 +532,13 @@ const defaultPoli=()=>({bubble:true,greeting:GREET,tips:[
 'La red de invitados es para las visitas y no garantiza confidencialidad.',
 '¿Cambio de cuenta bancaria por correo? Confírmalo con el contacto registrado.',
 '¿Necesitas acceso a una carpeta? Pídelo por correo; lo aprueba el líder del proceso.',
+'Lleva tu carné visible: ayuda a que todos nos reconozcamos y cuidemos la planta.',
+'Una persona, una entrada: pasa siempre con tu propia tarjeta.',
+'Si ves a una visita sola, acércate con amabilidad y ayúdala a encontrar a su anfitrión.',
+'¿Un sello roto o distinto en un contenedor? No lo abras: avisa al responsable.',
 'Reportar a tiempo es ayudar a todos.',
 'Ante la duda, pregunta. Es mejor confirmar que lamentar.',
-'Si no reconoces a alguien en un área restringida, avisa a su responsable.']});
+'Si no reconoces a alguien en un área restringida, avisa con amabilidad a su responsable.']});
 function seedRoutes(acts){return TOPICS.map((t,i)=>({id:i,k:t.k,intro:t.intro,why:t.why,lesson:[...t.lesson],impacts:[...t.impacts],commits:[...t.commits],guide:t.guide,pub:true,qs:acts.filter(a=>a.topic===t.k&&a.pub!==false).map(a=>({id:a.id,kind:a.kind==='taller'?'taller':'prueba',title:a.title,scene:a.scene,prompt:a.prompt,options:a.options.map(o=>[o[0],o[1]]),right:a.right}))}))}
 const seedAreas=()=>AREAS.map((a,i)=>({id:i+1,...a,pub:true}));
 const seed=()=>({palette:'clinic',nextId:1000,sugDone:[],sugShown:false,
@@ -540,7 +553,9 @@ Reporte · Avisar a TI
 Si el origen sigue siendo dudoso, usa el canal interno de TI. Indica la hora y el asunto; no reenvíes el archivo ni compartas contraseñas.`},
 {id:2,title:'Una etiqueta corregida a última hora',cat:'Campaña',featured:false,pub:true,date:'2026-11-28',summary:'Un mensaje pide imprimir una nueva etiqueta de lote. Antes de usarla, verifica que esa versión esté aprobada.',body:`La trazabilidad de un lote depende de que cada etiqueta sea la aprobada. Si recibes un cambio que no figura en el registro habitual, no lo uses.
 
-Consulta la versión autorizada y confirma con Calidad por el canal de siempre. Después, practica este caso en el taller guiado con Poli.`},
+Consulta la versión autorizada y confirma con Calidad por el canal de siempre. Después, practica este caso en el taller guiado con Poli.
+
+Qué hacer · Antes de usar una etiqueta nueva, confirma que sea la versión aprobada.`},
 {id:4,title:'¿Qué es el phishing?',cat:'Guía',featured:false,pub:true,date:'2026-11-30',summary:'El engaño más común: un mensaje falso que te empuja a hacer clic, abrir un archivo o dar una clave.',body:`El phishing es un mensaje que parece venir de alguien confiable (un banco, un proveedor, un jefe, TI) pero lo envía un delincuente. Su objetivo es que hagas algo: abrir un adjunto, entrar a una página falsa, escribir tu contraseña o hacer un pago.
 
 Por qué funciona
@@ -576,7 +591,9 @@ Cómo protegerte
 · Nunca compartas códigos de verificación (los que llegan por SMS o aplicación): nadie legítimo te los pide.
 · No hagas clic en enlaces de mensajes inesperados; entra escribiendo la dirección tú mismo.
 · Si te llaman «de TI» o «del banco», cuelga y devuelve la llamada al número oficial.
-· Un jefe que pide tarjetas de regalo o transferencias por WhatsApp casi siempre es un fraude: confirma por otro canal.`},
+· Un jefe que pide tarjetas de regalo o transferencias por WhatsApp casi siempre es un fraude: confirma por otro canal.
+
+Qué hacer · Si dudas, no respondas ni hagas clic: verifica por un canal que ya conocías y avisa a TI.`},
 {id:7,title:'Ingeniería social: el engaño que ataca a las personas',cat:'Guía',featured:true,pub:true,date:'2026-11-26',summary:'No necesitan romper un sistema si logran que alguien les abra la puerta. Estas son sus técnicas.',body:`La ingeniería social es manipular a las personas para obtener acceso, información o dinero. Es la base de la mayoría de los ataques, porque es más fácil engañar a alguien que vulnerar un sistema.
 
 Los gatillos que usan
@@ -620,7 +637,9 @@ Buenas prácticas
 · Usa una contraseña distinta en cada cuenta: si se filtra una, las demás no se ven afectadas.
 · No la dejes anotada a la vista ni en un archivo de texto del computador.
 · Si sospechas que alguien la conoce, cámbiala de inmediato y avisa a TI.
-· Si la olvidas, solicita a TI que la restablezca; no uses la de un compañero.`},
+· Si la olvidas, solicita a TI que la restablezca; no uses la de un compañero.
+
+Qué hacer · Si hoy repites tu contraseña en varias cuentas, cámbiala por una distinta que solo tú conozcas.`},
 {id:10,title:'Segundo paso en tus cuentas personales',cat:'Consejo',featured:false,pub:true,date:'2026-11-23',summary:'En tu correo personal, tus redes y tu banca, un segundo paso protege aunque alguien conozca tu contraseña.',body:`La verificación en dos pasos pide algo más que la contraseña: un código, una aprobación en el teléfono o una llave física. Es una buena costumbre para proteger tus cuentas personales.
 
 Por qué ayuda
@@ -655,7 +674,9 @@ Cómo prevenirlo
 · Si encuentras una, entrégala a TI; no intentes ver qué contiene.
 · Evita cargar el celular en los puertos USB de los computadores de trabajo, sobre todo en planta.
 · Los equipos de producción no se conectan a dispositivos sin autorización.
-· Para compartir archivos usa los medios autorizados por la empresa.`},
+· Para compartir archivos usa los medios autorizados por la empresa.
+
+Qué hacer · Antes de conectar cualquier dispositivo, consulta a TI.`},
 {id:13,title:'Red corporativa y red de invitados',cat:'Consejo',featured:false,pub:true,date:'2026-11-20',summary:'Cada red tiene su propósito: la de invitados es para las visitas y no garantiza confidencialidad.',body:`En Plastitec hay dos tipos de red y cada una tiene su uso.
 
 Red corporativa
@@ -670,7 +691,9 @@ Red de invitados
 Fuera de la oficina
 · Evita consultar información de la empresa desde redes abiertas, como las de cafés u hoteles; pregunta a TI cómo conectarte de forma segura.
 · Bloquea la sesión cuando te alejes y mantén la pantalla fuera de la vista de otros.
-· No mezcles archivos de la empresa con tus cuentas personales.`},
+· No mezcles archivos de la empresa con tus cuentas personales.
+
+Qué hacer · Si necesitas trabajar fuera de la oficina, consulta antes a TI cómo conectarte.`},
 {id:14,title:'Al salir de tu puesto',cat:'Consejo',featured:false,pub:true,date:'2026-11-19',summary:'Gestos de diez segundos antes de levantarte y al terminar la jornada.',body:`Antes de alejarte de tu puesto:
 
 □ Bloquea la sesión, incluso si solo te ausentas un momento (Windows + L).
@@ -694,7 +717,7 @@ Al terminar la jornada:
 Reportar a tiempo es una forma de cuidar a todos. Un aviso rápido evita un problema grande.`},
 {id:16,title:'Copias de seguridad: la regla 3-2-1',cat:'Guía',featured:false,pub:true,date:'2026-11-17',summary:'Tres copias, en dos tipos de medio, una fuera del lugar. Es lo que salva a una empresa tras un ataque.',body:`Una copia de seguridad que no se puede restaurar no sirve.
 
-Regla 3-2-1
+Regla 3-2-1 (buena práctica general)
 · 3 copias de la información importante.
 · 2 tipos distintos de almacenamiento (por ejemplo, servidor y disco externo o nube).
 · 1 copia fuera del sitio o desconectada de la red.
@@ -702,7 +725,9 @@ Regla 3-2-1
 Además
 · Prueba restaurar de vez en cuando.
 · No guardes información de trabajo solo en tu escritorio local.
-· Las copias desconectadas son la mejor defensa contra el ransomware.`},
+· Las copias desconectadas son la mejor defensa contra el ransomware.
+
+Qué hacer · Guarda tu trabajo en la ubicación que indique TI y consúltale si tienes dudas sobre dónde.`},
 {id:17,title:'Actualizar a tiempo, programas autorizados e internet',cat:'Consejo',featured:false,pub:true,date:'2026-11-16',summary:'Cada actualización cierra fallas conocidas. Los programas los instala TI y internet se usa para el trabajo.',body:`Los atacantes aprovechan fallas conocidas en programas sin actualizar.
 
 · Acepta las actualizaciones del sistema y de las aplicaciones cuando TI te las indique.
@@ -713,7 +738,9 @@ Además
 Internet y equipos de la empresa
 · Usa internet para las tareas de tu cargo.
 · Evita las descargas ilegales, los juegos, las apuestas y el contenido sexual, racista u hostil.
-· No guardes material personal (fotos, música, documentos propios) en los equipos ni en los servidores de la empresa.`},
+· No guardes material personal (fotos, música, documentos propios) en los equipos ni en los servidores de la empresa.
+
+Qué hacer · Cuando aparezca un aviso de actualización, reinicia en el primer momento oportuno.`},
 {id:18,title:'Datos personales: lo que la ley te pide cuidar',cat:'Guía',featured:false,pub:true,date:'2026-11-15',summary:'Habeas data en la empresa: cómo tratar datos de clientes, proveedores y compañeros.',body:`En Colombia, el tratamiento de datos personales se rige por la Ley 1581 de 2012 y la vigila la Superintendencia de Industria y Comercio (SIC).
 
 Para tu trabajo diario
@@ -723,6 +750,8 @@ Para tu trabajo diario
 · Si un tercero pide información de un cliente, un proveedor o un compañero, verifica quién es y si está autorizado.
 · Si sospechas que se filtraron datos, avisa de inmediato a TI y a tu jefe.
 
+Qué hacer · Antes de enviar un archivo con datos de personas, confirma que debes compartirlo y por qué canal.
+
 Consulta con el área responsable la política de tratamiento de datos de la empresa.`},
 {id:19,title:'Ciberseguridad en planta: equipos de producción',cat:'Guía',featured:false,pub:true,date:'2026-11-14',summary:'Los equipos que controlan la producción también se pueden atacar. Cuídalos igual que a los computadores.',body:`Las máquinas y controladores de planta ya están conectados a redes y a sistemas de gestión. Un ataque puede detener la producción.
 
@@ -730,7 +759,9 @@ Consulta con el área responsable la política de tratamiento de datos de la emp
 · No cambies configuraciones ni instales programas sin autorización.
 · No compartas el usuario de la máquina entre turnos: cada persona entra con el suyo.
 · Reporta equipos que se comporten raro, mensajes inesperados en pantalla o personas ajenas manipulando máquinas.
-· Cualquier acceso remoto de un proveedor debe consultarse antes con TI.`},
+· Cualquier acceso remoto de un proveedor debe consultarse antes con TI.
+
+Qué hacer · Si algo en una máquina te parece extraño, avisa a tu líder y a TI antes de continuar.`},
 {id:20,title:'Voces y videos falsos: la inteligencia artificial al servicio del fraude',cat:'Alerta',featured:false,pub:true,date:'2026-11-13',summary:'Hoy es posible imitar una voz o un rostro. Un pedido urgente por llamada o video también se verifica.',body:`Con inteligencia artificial se puede clonar una voz o falsear un video con muy pocas muestras. Los delincuentes lo usan para hacerse pasar por directivos o familiares.
 
 Qué hacer
@@ -744,7 +775,9 @@ Qué hacer
 · Evita detalles de clientes, proveedores, proyectos o turnos.
 · Cuida lo que dices del cargo: «Jefe de compras en Plastitec» da pistas para suplantaciones.
 · Revisa la privacidad de tus perfiles.
-· Desconfía de solicitudes de contacto de perfiles desconocidos que dicen ser de la industria o de reclutamiento.`},
+· Desconfía de solicitudes de contacto de perfiles desconocidos que dicen ser de la industria o de reclutamiento.
+
+Qué hacer · Revisa hoy la privacidad de tus perfiles y evita publicar detalles del trabajo.`},
 {id:27,title:'Correo corporativo: una herramienta de trabajo',cat:'Guía',featured:false,pub:true,date:'2026-11-11',summary:'Tu correo de Plastitec es para el trabajo. Cuídalo y cuida la información que sale por él.',body:`El correo corporativo es una herramienta de trabajo y lleva el nombre de la empresa en cada mensaje.
 
 Buenas prácticas
@@ -753,7 +786,9 @@ Buenas prácticas
 · No envíes información de la compañía a terceros sin la autorización de quien corresponda.
 · No reenvíes información de trabajo a cuentas de correo personales.
 · Incluye la firma electrónica y el texto de protección de datos en tus envíos, como está definido en la empresa.
-· Antes de enviar, revisa que los destinatarios y los adjuntos sean los correctos.`},
+· Antes de enviar, revisa que los destinatarios y los adjuntos sean los correctos.
+
+Qué hacer · Si un mensaje te genera dudas, consúltalo con TI antes de actuar.`},
 {id:28,title:'Permisos de carpetas: cómo se solicitan',cat:'Guía',featured:false,pub:true,date:'2026-11-10',summary:'El acceso a una carpeta compartida se pide por correo y lo aprueba el líder del proceso.',body:`Las carpetas compartidas guardan información de cada proceso. Para que cada persona vea solo lo que necesita, los permisos siguen un camino ordenado.
 
 Cómo se solicitan
@@ -762,14 +797,68 @@ Cómo se solicitan
 3. Con la aprobación, se tramita el acceso.
 
 Si alguien te pide acceso por llamada, por mensaje o «de afán», invítalo a seguir este camino. Es una forma de cuidar a todos, incluso a quien lo pide.`},
-{id:29,title:'Seguridad física: tarjetas, llaves y áreas críticas',cat:'Guía',featured:false,pub:true,date:'2026-11-09',summary:'La seguridad también se vive en las puertas: tu tarjeta, tus llaves y las áreas críticas.',body:`La seguridad de la información también depende de los espacios. En Plastitec hay controles físicos como tarjetas, llaves, cámaras y áreas críticas de acceso restringido.
+{id:29,title:'Seguridad física: carné, tarjetas, llaves y áreas críticas',cat:'Guía',featured:false,pub:true,date:'2026-11-09',summary:'La seguridad también se vive en las puertas: tu carné, tu tarjeta, tus llaves y las áreas críticas.',body:`La seguridad de la información también depende de los espacios. En Plastitec el acceso se controla con tarjetas de proximidad, carné de identificación, registro de visitantes, listado de llaves, cámaras y áreas críticas de acceso restringido.
 
-Lo que ayuda
-· Tu tarjeta de acceso y tus llaves son personales: no las prestes.
-· Entra a las áreas críticas solo si tienes autorización y cuida que nadie entre detrás de ti sin ella.
-· Si no reconoces a una persona en un área restringida, avísale con amabilidad a su responsable.
+Tu carné
+· Llévalo siempre visible mientras estés en las instalaciones.
+· Es personal: no lo prestes.
+
+Tu tarjeta y tus llaves
+· Son personales e intransferibles: no las prestes.
 · Si pierdes una tarjeta o una llave, avisa de inmediato a tu jefe.
-· Si recibes una visita o a un proveedor, acompáñalo y no lo dejes solo en áreas de acceso restringido.`},
+
+Una persona, una entrada
+· Pasa siempre con tu propia tarjeta, aunque la puerta ya esté abierta.
+· No dejes entrar a nadie detrás de ti sin registrar su ingreso (esto se conoce como tailgating).
+· Si alguien te pide que lo dejes pasar, indícale con amabilidad dónde registrarse o llama a su responsable.
+
+Visitas y proveedores
+· Deben estar registradas y llevar su carné de visitante visible.
+· Acompáñalas y no las dejes solas en áreas restringidas. Encuentras más en la guía «Visitantes: cómo acompañarlos».
+
+Si no reconoces a una persona en un área restringida, avisa con amabilidad a su responsable.
+
+Qué hacer · Revisa hoy que tu carné esté visible y que sepas a quién avisar si ves algo extraño.`},
+{id:30,title:'Visitantes: cómo acompañarlos',cat:'Guía',featured:false,pub:true,date:'2026-12-04',summary:'Las visitas son bienvenidas. Acompañarlas bien cuida a la visita, a la planta y a la información.',body:`Recibir bien a una visita también es cuidar la planta. Las normas para visitantes existen para que cada persona que entra sepa a dónde va y quién la acompaña.
+
+Cómo funciona
+· La visita presenta su documento de identidad y se registra. También autoriza el tratamiento de sus datos personales (Ley 1581 de 2012).
+· Recibe un carné de visitante que lleva visible todo el tiempo.
+· Alguien de Plastitec la acompaña durante todo su recorrido.
+· Al salir, registra su salida.
+
+Reglas sencillas para todos
+· No se permiten armas ni drogas.
+· Una visita no se queda sola en áreas restringidas.
+· Para conectarse a internet, usa la red de invitados, no la corporativa.
+· Si notas una actividad sospechosa, avisa al responsable del área o a TI.
+
+Si eres el anfitrión
+1. Confirma que la visita esté registrada y lleve su carné visible.
+2. Acompáñala todo el tiempo; si debes irte, entrégala a otra persona o llévala a la entrada.
+3. Al terminar, acompáñala a la salida para que registre su salida.
+
+Si ves a una visita sola
+Acércate con amabilidad, pregunta a quién busca y ayúdala a comunicarse con su anfitrión. Si algo no te parece normal, avisa al responsable del área.
+
+Qué hacer · Antes de tu próxima visita, confirma su registro, su carné visible y quién la acompañará.`},
+{id:31,title:'Contenedores y sellos: la seguridad también se ve en la planta',cat:'Guía',featured:false,pub:true,date:'2026-12-04',summary:'Un sello intacto y una inspección documentada protegen lo que recibimos y lo que despachamos.',body:`Los contenedores y los vehículos que entran y salen de la planta también son parte de la seguridad. El sello es la señal visible de que nadie abrió la carga en el camino.
+
+Cómo lo cuidamos
+· Antes de abrir un contenedor se hace una inspección que queda documentada.
+· Se usan sellos de alta seguridad.
+· Durante el cargue y el descargue hay supervisión.
+· Si hay una novedad en un sello, este se cambia.
+
+Por qué importa
+Una carga manipulada puede afectar a nuestros clientes y a la confianza de toda la cadena de suministro. Por eso la empresa también revisa de forma periódica los riesgos de esa cadena, valorando qué tan probables son y qué consecuencia tendrían.
+
+Señales para avisar
+· Un sello roto, flojo, distinto o que no coincide con el documento.
+· Una persona ajena cerca de la carga durante el cargue o el descargue.
+· Un contenedor con marcas de haber sido abierto.
+
+Qué hacer · Si ves una de estas señales, no abras ni cambies el sello por tu cuenta. Avisa al responsable del área para que se revise y se documente.`},
 {id:22,title:'Ransomware en Colombia: el correo malicioso sigue siendo la puerta',cat:'Actualidad',featured:true,pub:true,date:'2026-12-01',source:'Sophos · The State of Ransomware in Colombia 2026',url:'https://assets.sophos.com/X24WTUEQ/at/9hp6h6tf4vf9p4gpc4rkz28/sophos-state-of-ransomware-in-colombia-2026.pdf',summary:'Un informe de Sophos con organizaciones colombianas afectadas señala el correo malicioso como causa frecuente y recomienda filtrado de correo.',body:`Resumen de Plastitec Segura (no es un texto de la fuente).
 
 El informe «The State of Ransomware in Colombia 2026», de la empresa Sophos, se basa en una encuesta a organizaciones colombianas que sufrieron ransomware. Entre sus hallazgos, el correo malicioso aparece como una de las causas técnicas frecuentes del ataque.
@@ -820,7 +909,12 @@ const SUGGESTIONS=[
 {id:'s1',source:'INCIBE-CERT (simulación)',cat:'Alerta',title:'Facturas falsas con adjuntos comprimidos',summary:'Circulan correos con facturas en archivos .zip que instalan software malicioso.',body:'Si recibes una factura que no esperabas, no abras el archivo comprimido. Confirma con Compras o con el proveedor por un canal conocido y avisa a TI si algo no coincide.'},
 {id:'s2',source:'ColCERT (simulación)',cat:'Guía',title:'Cómo reconocer una videollamada falsa de un directivo',summary:'Los fraudes por voz o video imitan a jefes para pedir pagos urgentes.',body:'Ante una petición urgente de dinero o de datos, aunque parezca tu jefe, cuelga y vuelve a contactar por el número que ya tenías. Ninguna aprobación de pago debería saltarse a quien corresponde.'}];
 /* Content version: bump when seed texts change. Existing browsers get the refreshed seed texts (same ids; visibility, featured flag, images and admin-created items are kept). */
-const CONTENT_V=3,NEW_NEWS=[27,28,29];
+const CONTENT_V=4,NEW_NEWS=[27,28,29,30,31];
+/* Previously seeded SGSI (content v3), kept as a hash so it can be recognised without keeping the old text. An SGSI edited by an admin never matches it. */
+const OLD_SGSI_HASH=-318597396;
+const sgsiHash=g=>{const t=JSON.stringify(g.sections.map(x=>[x.k,x.hint,x.body,!!x.pub]));let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return h};
+const sgsiIsOldSeed=g=>!!g&&Array.isArray(g.sections)&&g.sections.length===10&&!String(g.docs||'').trim()&&!String(g.daruma||'').trim()&&sgsiHash(g)===OLD_SGSI_HASH;
+const OLD_TIPS_V3=["Piensa, verifica, reporta: tres pasos que cuidan a todo el equipo.", "¿Un correo con afán y un enlace? Respira y verifica antes de hacer clic.", "Tu contraseña es personal e intransferible: ni a TI ni a tu jefe se la compartes.", "Cambia tu contraseña con la frecuencia que indica TI.", "Los puertos USB están bloqueados: si necesitas mover un archivo, pide apoyo a TI.", "Bloquea tu sesión cada vez que te levantes: Windows + L.", "Al terminar la jornada, guarda tu trabajo y apaga bien el equipo.", "El correo de Plastitec es para el trabajo: no envíes información de la compañía a terceros sin autorización.", "La red de invitados es para las visitas y no garantiza confidencialidad.", "¿Cambio de cuenta bancaria por correo? Confírmalo con el contacto registrado.", "¿Necesitas acceso a una carpeta? Pídelo por correo; lo aprueba el líder del proceso.", "Reportar a tiempo es ayudar a todos.", "Ante la duda, pregunta. Es mejor confirmar que lamentar.", "Si no reconoces a alguien en un área restringida, avisa a su responsable."];
 const OLD_TIPS=["Piensa, verifica, reporta: tres pasos que cuidan a todo el equipo.", "¿Un correo con afán y un enlace? Respira y verifica antes de hacer clic.", "Tu contraseña es personal: ni a TI ni a tu jefe se la compartes.", "Una memoria USB que encontraste no es un regalo: entrégala a TI.", "Bloquea tu pantalla cada vez que te levantes: Windows + L.", "¿Cambio de cuenta bancaria por correo? Confírmalo con el contacto registrado.", "Reportar a tiempo no es una falta: es ayudar a todos.", "Ante la duda, pregunta. Es mejor confirmar que lamentar.", "Si no reconoces a alguien en una zona restringida, avisa a su responsable.", "Una frase larga y fácil de recordar vale más que una clave corta y rara."];
 function refreshSeed(v){
  if(v.contentV===CONTENT_V)return;
@@ -832,9 +926,9 @@ function refreshSeed(v){
   const mine=(o.qs||[]).filter(q=>q.id>=1000);
   Object.assign(o,{intro:sr.intro,why:sr.why,lesson:sr.lesson,impacts:sr.impacts,commits:sr.commits,guide:sr.guide,qs:sr.qs.concat(mine)})});
  f.areas.forEach(sa=>{const o=v.areas.find(a=>a.k===sa.k);if(o)Object.assign(o,{what:sa.what,risk:sa.risk,habit:sa.habit,guide:sa.guide})});
- if(JSON.stringify(v.poli.tips)===JSON.stringify(OLD_TIPS))v.poli.tips=f.poli.tips;
- /* SGSI: only replace the stored section if it is still the untouched empty default; admin edits are kept. */
- if(sgsiIsEmpty(v.sgsi))v.sgsi=f.sgsi;
+ if([OLD_TIPS,OLD_TIPS_V3].some(t=>JSON.stringify(v.poli.tips)===JSON.stringify(t)))v.poli.tips=f.poli.tips;
+ /* SGSI: replace only if it is still an untouched seeded default (empty or the v3 seed); admin edits are kept. */
+ if(sgsiIsEmpty(v.sgsi)||sgsiIsOldSeed(v.sgsi))v.sgsi=f.sgsi;
  v.contentV=CONTENT_V}
 let S;
 /* Older saves hold a flat `acts` list and no routes/areas/poli: fold them into the new model without touching the news. */
@@ -890,7 +984,7 @@ const parseDocs=txt=>String(txt||'').split('\n').map(l=>l.split('|').map(x=>x.tr
 const sgsiHas=()=>S.sgsi.sections.some(s=>s.pub&&s.body)||parseDocs(S.sgsi.docs).length>0;
 function sgsiHtml(d,drafts){
  const secs=d.sections.filter(s=>drafts||(s.pub&&s.body)),docs=parseDocs(d.docs),dar=/^https?:\/\/[^\s]+$/.test(d.daruma||'')?d.daruma:'';
- return `<article class="paper"><span class="tag" style="color:var(--mid)">Nuestro SGSI</span><h1>Cómo cuidamos la información de Plastitec</h1><p class="meta">El sistema de gestión de seguridad de la información (SGSI) explicado en palabras sencillas. El contenido lo revisan y aprueban TI y Calidad.</p>${secs.map(s=>`<details class="sgsi-sec" open><summary>${esc(s.k)}${s.pub?'':' · Borrador'}</summary>${s.body?`<div class="body">${esc(s.body)}</div>`:'<p class="meta">Aún sin contenido.</p>'}</details>`).join('')}${docs.length||dar?`<h2 style="font-size:24px;letter-spacing:-.03em;margin-top:26px">Documentación autorizada</h2><p class="meta">Los documentos vigentes se consultan en el gestor documental de la empresa.</p>${docs.length?`<ul class="sgsi-docs">${docs.map(x=>`<li>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.t)} ↗</a>`:esc(x.t)}${x.area?` <span class="meta">· ${esc(x.area)}</span>`:''}</li>`).join('')}</ul>`:''}${dar?`<div class="actions"><a class="primary" href="${esc(dar)}" target="_blank" rel="noopener noreferrer">Abrir el gestor documental ↗</a></div>`:''}`:''}<p class="meta" style="margin-top:22px">¿Viste algo que no te parece seguro? <a href="#reportar">Repórtalo a TI ›</a></p></article>`}
+ return `<article class="paper"><span class="tag" style="color:var(--mid)">Nuestro SGSI</span><h1>Cómo cuidamos la información de Plastitec</h1><p class="meta">El sistema de gestión de seguridad de la información (SGSI) explicado en palabras sencillas, a partir de la política de seguridad de TI aprobada por la gerencia. El contenido lo revisan y aprueban TI y Calidad.</p>${secs.map(s=>`<details class="sgsi-sec" open><summary>${esc(s.k)}${s.pub?'':' · Borrador'}</summary>${s.body?`<div class="body">${esc(s.body)}</div>`:'<p class="meta">Aún sin contenido.</p>'}</details>`).join('')}${docs.length||dar?`<h2 style="font-size:24px;letter-spacing:-.03em;margin-top:26px">Documentación autorizada</h2><p class="meta">Los documentos vigentes se consultan en el gestor documental de la empresa.</p>${docs.length?`<ul class="sgsi-docs">${docs.map(x=>`<li>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.t)} ↗</a>`:esc(x.t)}${x.area?` <span class="meta">· ${esc(x.area)}</span>`:''}</li>`).join('')}</ul>`:''}${dar?`<div class="actions"><a class="primary" href="${esc(dar)}" target="_blank" rel="noopener noreferrer">Abrir el gestor documental ↗</a></div>`:''}`:''}<p class="meta" style="margin-top:22px">¿Viste algo que no te parece seguro? <a href="#reportar">Repórtalo a TI ›</a></p></article>`}
 function vSgsi(){if(!sgsiHas()&&!isAdmin())return `<div class="paper"><h1>Nuestro SGSI</h1><p>Estamos preparando esta sección con TI y Calidad. Muy pronto estará aquí.</p><a class="primary" href="#inicio">Volver al inicio</a></div>`;return sgsiHtml(S.sgsi,isAdmin())}
 function sgsiEditor(d){
  return `<div class="edgrid"><form class="ed" data-form="sgsi" data-draft><h2>Contenido del SGSI</h2><p class="meta">Publica una sección solo cuando TI y Calidad hayan aprobado el texto. Las que no estén marcadas quedan como borrador y no se ven en el portal.</p>${d.sections.map((s,i)=>`<fieldset class="sec"><legend>${esc(s.k)}</legend><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" data-p="sections.${i}.pub" style="width:22px;height:22px" ${s.pub?'checked':''}>Publicar esta sección</label><label>Texto aprobado<textarea data-p="sections.${i}.body" maxlength="3000">${esc(s.body)}</textarea><span class="meta" style="font-weight:400">${esc(s.hint)}</span></label></fieldset>`).join('')}<fieldset class="sec"><legend>Documentación autorizada (gestor documental)</legend><label>Enlace al gestor documental (opcional)<input type="url" data-p="daruma" maxlength="300" placeholder="http://" value="${esc(d.daruma)}"></label><label>Documentos, uno por línea: Título | Área | Enlace (el enlace es opcional)<textarea data-p="docs" maxlength="3000" placeholder="Política de seguridad de la información | Calidad | http://...">${esc(d.docs)}</textarea></label></fieldset><div class="actions"><button class="primary" type="submit" value="pub">Guardar cambios</button><button type="button" data-act="cancel">Descartar cambios</button></div></form><aside class="pvwrap"><div id="pv" class="pv" aria-label="Vista previa en vivo"></div></aside></div>`}
