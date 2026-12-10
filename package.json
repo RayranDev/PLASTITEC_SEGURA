@@ -1,0 +1,17 @@
+{
+  "name": "plastitec-segura",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Internal cybersecurity awareness portal",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/src/server.js",
+    "test": "node --test \"server/test/*.test.js\"",
+    "init-db": "node server/scripts/init-db.js",
+    "create-user": "node server/scripts/create-user.js",
+    "backup": "node server/scripts/backup.js"
+  }
+}

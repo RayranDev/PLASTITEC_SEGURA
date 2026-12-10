@@ -1,5 +1,18 @@
 .atl/
 node_modules/
 .vercel/
-.env*
 arte-original/
+
+# Internal working notes: never commit
+docs/
+
+# Local configuration (the template is deploy/env.example)
+.env*
+
+# Runtime data: database, uploaded images and backups
+data/
+backups/
+*.db
+*.db-wal
+*.db-shm
+*.log

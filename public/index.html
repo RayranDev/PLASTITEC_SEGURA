@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plastitec Segura · Noticias y aprendizaje de ciberseguridad</title>
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Saltar al contenido</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#inicio"><span class="logo"><img data-poli-icon src="assets/poli-transparente.png" alt=""></span><span><b>Plastitec Segura</b><small>Ciberseguridad para el equipo</small></span></a>
+ <nav id="nav" aria-label="Principal"></nav>
+</div></header>
+<div class="wrap"><main id="app" tabindex="-1"><p class="meta" role="status" style="padding:48px 0">Cargando el portal…</p></main>
+<footer>Plastitec S.A. · Portal de ciberseguridad · Tu avance de aprendizaje se guarda solo en este navegador. · <a href="#reportar">Reportar un incidente</a> · <a id="adminlink" class="quiet" href="#admin">Acceso del equipo de TI</a></footer></div>
+<div id="pb" class="pb" hidden>
+ <a class="pb-main" href="#poli"><span class="pb-msg" id="pbMsg"><b id="pbWho">Poli</b><span id="pbText">¿Quieres saber más de mí? Haz clic aquí</span></span><span class="pb-av"><img data-poli-icon src="assets/poli-transparente.png" alt=""></span></a>
+ <button type="button" class="pb-x" id="pbX" aria-label="Cerrar el mensaje de Poli">✕</button>
+</div>
+<aside id="pw" class="pw" aria-labelledby="pwT" hidden><img data-poli-icon src="assets/poli-transparente.png" alt=""><div><b id="pwT">Poli · tu nuevo compañero</b><p>¡Hola! Soy Poli, tu nuevo compañero de ciberseguridad. ¿Quieres conocer mi historia?</p><div class="pw-act"><a class="primary" id="pwGo" href="#poli">Conocer a Poli</a><button type="button" id="pwNo">Ahora no</button></div></div></aside>
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="notice" class="savebar" role="alert" hidden><span id="noticeText"></span><button type="button" id="noticeReload">Recargar</button><button type="button" id="noticeClose">Cerrar</button></div>
+<dialog id="relogin" class="relogin" aria-labelledby="reloginT"><form id="reloginForm"><h2 id="reloginT">Tu sesión venció</h2><p class="meta">Inicia sesión para seguir. Lo que estabas escribiendo se conserva.</p><label>Usuario<input name="u" autocomplete="username" maxlength="40" required></label><label>Contraseña<input name="p" type="password" autocomplete="current-password" maxlength="128" required></label><p id="reloginErr" class="err" role="alert" hidden></p><div class="actions"><button class="primary" type="submit">Ingresar</button><button type="button" id="reloginClose">Cerrar</button></div></form></dialog>
+<noscript><p style="padding:24px">Este portal necesita JavaScript para funcionar.</p></noscript>
+</body>
+</html>

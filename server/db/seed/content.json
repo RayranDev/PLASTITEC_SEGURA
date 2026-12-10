@@ -1,0 +1,2281 @@
+{
+ "palette": "clinic",
+ "nextId": 1000,
+ "news": [
+  {
+   "id": 1,
+   "title": "Fichas técnicas sin sorpresas",
+   "cat": "Campaña",
+   "featured": true,
+   "pub": true,
+   "date": "2026-12-01",
+   "summary": "¿Llegó una nueva ficha de un proveedor? Comprueba el origen antes de llevar ese documento a planta.",
+   "body": "Riesgo · Suplantación de proveedores\nLlega a Compras o a Calidad un correo con la supuesta ficha técnica de un material plástico. El nombre del proveedor coincide, pero la dirección es distinta de la habitual.\n\nControl · Confirmar por otro canal\nNo abras el adjunto. Usa el contacto del proveedor que ya tengas registrado para confirmar el envío, no el número incluido en el mensaje.\n\nReporte · Avisar a TI\nSi el origen sigue siendo dudoso, usa el canal interno de TI. Indica la hora y el asunto; no reenvíes el archivo ni compartas contraseñas."
+  },
+  {
+   "id": 2,
+   "title": "Una etiqueta corregida a última hora",
+   "cat": "Campaña",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-28",
+   "summary": "Un mensaje pide imprimir una nueva etiqueta de lote. Antes de usarla, verifica que esa versión esté aprobada.",
+   "body": "La trazabilidad de un lote depende de que cada etiqueta sea la aprobada. Si recibes un cambio que no figura en el registro habitual, no lo uses.\n\nConsulta la versión autorizada y confirma con Calidad por el canal de siempre. Después, practica este caso en el taller guiado con Poli.\n\nQué hacer · Antes de usar una etiqueta nueva, confirma que sea la versión aprobada."
+  },
+  {
+   "id": 4,
+   "title": "¿Qué es el phishing?",
+   "cat": "Guía",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-30",
+   "summary": "El engaño más común: un mensaje falso que te empuja a hacer clic, abrir un archivo o dar una clave.",
+   "body": "El phishing es un mensaje que parece venir de alguien confiable (un banco, un proveedor, un jefe, TI) pero lo envía un delincuente. Su objetivo es que hagas algo: abrir un adjunto, entrar a una página falsa, escribir tu contraseña o hacer un pago.\n\nPor qué funciona\nNo ataca a la tecnología, ataca a la prisa y a la confianza. Un mensaje bien hecho se ve idéntico al real.\n\nQué buscan\n· Tus credenciales (usuario y contraseña) para entrar a los sistemas de la empresa.\n· Que instales un programa malicioso (por ejemplo, ransomware).\n· Que hagas un pago o cambies una cuenta bancaria.\n\nQué hacer\n1. Piensa: ningún mensaje legítimo se pierde por esperar cinco minutos.\n2. Verifica por un canal que ya conocías.\n3. Si dudas, reporta a TI.\n\nVariantes que debes conocer: spear phishing (dirigido a ti por tu cargo), smishing (por SMS o WhatsApp), vishing (por llamada) y pharming (páginas falsas que imitan a las reales)."
+  },
+  {
+   "id": 5,
+   "title": "Siete señales de un correo sospechoso",
+   "cat": "Guía",
+   "featured": true,
+   "pub": true,
+   "date": "2026-11-29",
+   "summary": "Remitente, urgencia, enlaces, adjuntos: una lista rápida para revisar antes de hacer clic.",
+   "body": "1. Remitente raro. Mira la dirección completa, no solo el nombre. Cambios de una letra (plastitec vs plastltec) son comunes.\n2. Urgencia o amenaza. «Hoy mismo», «su cuenta será bloqueada», «último aviso».\n3. Petición inusual. Cambiar una cuenta de pago, enviar claves, comprar tarjetas de regalo.\n4. Enlaces que no coinciden. Pasa el cursor por encima (sin hacer clic): la dirección real aparece abajo.\n5. Adjuntos inesperados. Sobre todo .zip, .exe, .html o documentos que piden «habilitar contenido» o «habilitar macros».\n6. Saludo genérico o errores. «Estimado cliente», textos traducidos de forma extraña.\n7. Demasiado bueno o demasiado grave. Premios, reembolsos, multas, alertas de seguridad.\n\nRegla de oro: si no lo esperabas y te pide actuar rápido, verifica por otro canal antes de hacer nada.\n\nY si ya hiciste clic: no escribas nada más, desconecta el equipo de la red si puedes y avisa a TI de inmediato. Reportar rápido ahorra daños."
+  },
+  {
+   "id": 6,
+   "title": "Smishing y vishing: el engaño por SMS, WhatsApp y llamada",
+   "cat": "Guía",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-27",
+   "summary": "Los delincuentes también escriben y llaman. Cómo reconocerlos y qué responder.",
+   "body": "Smishing: mensajes de texto o WhatsApp con enlaces. Ejemplos: «tu paquete no pudo entregarse», «movimiento sospechoso en tu cuenta», «tu jefe necesita un favor urgente».\n\nVishing: llamadas de alguien que dice ser del banco, de TI o de un directivo, y te pide claves o códigos.\n\nCómo protegerte\n· Nunca compartas códigos de verificación (los que llegan por SMS o aplicación): nadie legítimo te los pide.\n· No hagas clic en enlaces de mensajes inesperados; entra escribiendo la dirección tú mismo.\n· Si te llaman «de TI» o «del banco», cuelga y devuelve la llamada al número oficial.\n· Un jefe que pide tarjetas de regalo o transferencias por WhatsApp casi siempre es un fraude: confirma por otro canal.\n\nQué hacer · Si dudas, no respondas ni hagas clic: verifica por un canal que ya conocías y avisa a TI."
+  },
+  {
+   "id": 7,
+   "title": "Ingeniería social: el engaño que ataca a las personas",
+   "cat": "Guía",
+   "featured": true,
+   "pub": true,
+   "date": "2026-11-26",
+   "summary": "No necesitan romper un sistema si logran que alguien les abra la puerta. Estas son sus técnicas.",
+   "body": "La ingeniería social es manipular a las personas para obtener acceso, información o dinero. Es la base de la mayoría de los ataques, porque es más fácil engañar a alguien que vulnerar un sistema.\n\nLos gatillos que usan\n· Autoridad: «habla el gerente / TI / la auditoría».\n· Urgencia: «hay que hacerlo ya».\n· Confianza: conocen tu nombre, tu cargo, tu jefe (lo sacan de redes sociales).\n· Ayuda: «necesito un favor rápido».\n· Miedo o premio: «tu cuenta se cierra» o «ganaste».\n\nFormas frecuentes\n· Pretexting: inventan una historia creíble (un auditor, un técnico del proveedor).\n· Tailgating: entran detrás de ti a una zona con control de acceso.\n· Baiting: dejan una memoria USB «perdida» para que la conectes.\n· Shoulder surfing: miran tu pantalla o teclado.\n\nCómo defenderte\n1. Verifica la identidad por un canal independiente.\n2. No cedas por presión: decir «déjame confirmarlo» es profesional, no descortés.\n3. No abras la puerta ni prestes tu tarjeta de acceso.\n4. Reporta intentos, aunque no hayan funcionado: ayudan a proteger a otros."
+  },
+  {
+   "id": 8,
+   "title": "El fraude del cambio de cuenta de pago",
+   "cat": "Alerta",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-25",
+   "summary": "Un «proveedor» o un «gerente» pide pagar a una cuenta nueva. Es uno de los fraudes más costosos para las empresas.",
+   "body": "También se conoce como compromiso de correo empresarial (BEC) o «fraude del CEO».\n\nCómo ocurre\nUn delincuente suplanta a un proveedor o a un directivo (a veces desde una cuenta real que logró vulnerar) y pide cambiar los datos bancarios o hacer un pago urgente y confidencial.\n\nSeñales\n· Cambio de cuenta o de beneficiario por correo.\n· Presión: «hoy mismo», «no lo comentes con nadie».\n· Un teléfono o dirección nueva «para dudas».\n\nControl que sí funciona\n· Todo cambio de datos de pago se confirma llamando al contacto que ya estaba registrado, nunca al número del mensaje.\n· Los pagos deben contar con la aprobación de quien corresponde, sin excepciones por urgencia.\n· Ante la duda, consulta a tu líder antes de pagar."
+  },
+  {
+   "id": 9,
+   "title": "Contraseñas: personales, intransferibles y bien cuidadas",
+   "cat": "Consejo",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-24",
+   "summary": "Tu contraseña es tu llave de trabajo: solo tuya, difícil de adivinar y cambiada con la frecuencia que indica TI.",
+   "body": "Tu contraseña es personal e intransferible: lo que se haga con ella queda a tu nombre.\n\nBuenas prácticas\n· No la compartas con nadie: ni con compañeros, ni con tu jefe, ni con TI. TI no te la pedirá.\n· Elige una contraseña que otros no puedan adivinar: evita tu nombre, tu fecha de nacimiento, el nombre de la empresa o secuencias como «12345678».\n· Cumple los requisitos de contraseña que te indica TI y cámbiala con la frecuencia que ellos señalan.\n· Usa una contraseña distinta en cada cuenta: si se filtra una, las demás no se ven afectadas.\n· No la dejes anotada a la vista ni en un archivo de texto del computador.\n· Si sospechas que alguien la conoce, cámbiala de inmediato y avisa a TI.\n· Si la olvidas, solicita a TI que la restablezca; no uses la de un compañero.\n\nQué hacer · Si hoy repites tu contraseña en varias cuentas, cámbiala por una distinta que solo tú conozcas."
+  },
+  {
+   "id": 10,
+   "title": "Segundo paso en tus cuentas personales",
+   "cat": "Consejo",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-23",
+   "summary": "En tu correo personal, tus redes y tu banca, un segundo paso protege aunque alguien conozca tu contraseña.",
+   "body": "La verificación en dos pasos pide algo más que la contraseña: un código, una aprobación en el teléfono o una llave física. Es una buena costumbre para proteger tus cuentas personales.\n\nPor qué ayuda\nMuchos ataques empiezan robando una contraseña por phishing. Con el segundo paso, ese dato solo ya no sirve.\n\nCómo usarla bien\n· Actívala donde esté disponible: correo personal, redes sociales y banca en línea.\n· Prefiere una aplicación de autenticación antes que el SMS.\n· Nunca des el código a nadie, ni a quien diga ser de TI o de tu banco.\n· Si te llega una aprobación que no iniciaste, recházala y cambia esa contraseña.\n· En las cuentas de la empresa, sigue las indicaciones de TI."
+  },
+  {
+   "id": 11,
+   "title": "Ransomware: qué es y cómo evitarlo",
+   "cat": "Guía",
+   "featured": true,
+   "pub": true,
+   "date": "2026-11-22",
+   "summary": "Un programa que bloquea los archivos de la empresa y pide dinero. Casi siempre empieza con un correo.",
+   "body": "El ransomware cifra los archivos y sistemas de una organización y exige un pago para devolverlos. Hoy muchos grupos además roban la información antes de cifrarla y amenazan con publicarla (doble extorsión).\n\nQué le pasa a una empresa de manufactura\nSi se afectan los sistemas de gestión, de calidad o de planta, se puede detener la producción y la trazabilidad, no solo el correo.\n\nCómo suele entrar\n· Un correo con un adjunto o enlace malicioso.\n· Credenciales robadas.\n· Programas sin actualizar.\n\nCómo prevenirlo\n1. No abras adjuntos ni enlaces inesperados.\n2. Mantén el equipo y los programas actualizados.\n3. Guarda la información de trabajo en las ubicaciones que indique TI: las copias desconectadas de la red son la mejor defensa (regla 3-2-1).\n4. Si ves archivos que no abren o un mensaje de rescate: desconecta el cable de red o el Wi-Fi, no apagues ni borres nada, y llama a TI de inmediato.\n5. Nunca pagues ni negocies por tu cuenta."
+  },
+  {
+   "id": 12,
+   "title": "Memorias USB y medios removibles",
+   "cat": "Consejo",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-21",
+   "summary": "Los puertos USB de los equipos están bloqueados por seguridad. Si necesitas mover archivos, TI te apoya.",
+   "body": "Los dispositivos externos pueden instalar programas maliciosos en segundos. Por eso los puertos USB de los equipos de Plastitec están bloqueados.\n\n· Si necesitas llevar o traer información en una memoria u otro medio removible, solicítalo a TI: ellos te indican cómo hacerlo de forma segura.\n· No conectes memorias encontradas, regaladas o de origen desconocido.\n· Si encuentras una, entrégala a TI; no intentes ver qué contiene.\n· Evita cargar el celular en los puertos USB de los computadores de trabajo, sobre todo en planta.\n· Los equipos de producción no se conectan a dispositivos sin autorización.\n· Para compartir archivos usa los medios autorizados por la empresa.\n\nQué hacer · Antes de conectar cualquier dispositivo, consulta a TI."
+  },
+  {
+   "id": 13,
+   "title": "Red corporativa y red de invitados",
+   "cat": "Consejo",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-20",
+   "summary": "Cada red tiene su propósito: la de invitados es para las visitas y no garantiza confidencialidad.",
+   "body": "En Plastitec hay dos tipos de red y cada una tiene su uso.\n\nRed corporativa\n· Es para el trabajo: úsala con tu propio usuario y para las tareas de tu cargo.\n· Los equipos de la empresa trabajan en esta red; no conectes equipos personales ni de visitantes.\n\nRed de invitados\n· Es para las personas que nos visitan.\n· No garantiza confidencialidad y TI la monitorea.\n· No la uses para consultar ni compartir información de la empresa.\n\nFuera de la oficina\n· Evita consultar información de la empresa desde redes abiertas, como las de cafés u hoteles; pregunta a TI cómo conectarte de forma segura.\n· Bloquea la sesión cuando te alejes y mantén la pantalla fuera de la vista de otros.\n· No mezcles archivos de la empresa con tus cuentas personales.\n\nQué hacer · Si necesitas trabajar fuera de la oficina, consulta antes a TI cómo conectarte."
+  },
+  {
+   "id": 14,
+   "title": "Al salir de tu puesto",
+   "cat": "Consejo",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-19",
+   "summary": "Gestos de diez segundos antes de levantarte y al terminar la jornada.",
+   "body": "Antes de alejarte de tu puesto:\n\n□ Bloquea la sesión, incluso si solo te ausentas un momento (Windows + L).\n□ Guarda los documentos que contengan información interna.\n□ Retira las impresiones de la bandeja compartida.\n□ Mantén el escritorio despejado: sin contraseñas anotadas ni documentos internos a la vista.\n\nAl terminar la jornada:\n\n□ Cierra tu sesión: la siguiente persona debe entrar con su propio usuario.\n□ Apaga el equipo de forma correcta, sin desconectarlo a la fuerza.\n□ No dejes material personal almacenado en el equipo ni en los servidores de la empresa."
+  },
+  {
+   "id": 15,
+   "title": "Qué hacer si abriste un enlace dudoso",
+   "cat": "Guía",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-18",
+   "summary": "No ingreses más datos y avisa a TI cuanto antes.",
+   "body": "Si no estás seguro de un enlace o de un adjunto que abriste:\n\n1. Detente. No escribas contraseñas ni datos en la página.\n2. Desconecta el equipo de la red (cable o Wi-Fi) si notas algo extraño. No lo apagues.\n3. Avisa a TI por los canales de «Reportar un incidente». Indica la hora, qué viste y si escribiste una contraseña.\n4. Si escribiste una contraseña, cámbiala desde otro equipo seguro cuanto antes.\n5. No reenvíes el correo ni el archivo sospechoso.\n\nReportar a tiempo es una forma de cuidar a todos. Un aviso rápido evita un problema grande."
+  },
+  {
+   "id": 16,
+   "title": "Copias de seguridad: la regla 3-2-1",
+   "cat": "Guía",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-17",
+   "summary": "Tres copias, en dos tipos de medio, una fuera del lugar. Es lo que salva a una empresa tras un ataque.",
+   "body": "Una copia de seguridad que no se puede restaurar no sirve.\n\nRegla 3-2-1 (buena práctica general)\n· 3 copias de la información importante.\n· 2 tipos distintos de almacenamiento (por ejemplo, servidor y disco externo o nube).\n· 1 copia fuera del sitio o desconectada de la red.\n\nAdemás\n· Prueba restaurar de vez en cuando.\n· No guardes información de trabajo solo en tu escritorio local.\n· Las copias desconectadas son la mejor defensa contra el ransomware.\n\nQué hacer · Guarda tu trabajo en la ubicación que indique TI y consúltale si tienes dudas sobre dónde."
+  },
+  {
+   "id": 17,
+   "title": "Actualizar a tiempo, programas autorizados e internet",
+   "cat": "Consejo",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-16",
+   "summary": "Cada actualización cierra fallas conocidas. Los programas los instala TI y internet se usa para el trabajo.",
+   "body": "Los atacantes aprovechan fallas conocidas en programas sin actualizar.\n\n· Acepta las actualizaciones del sistema y de las aplicaciones cuando TI te las indique.\n· La instalación de programas es exclusiva de TI: si necesitas uno, solicítalo y ellos lo evaluarán.\n· No uses programas descargados de sitios no oficiales ni versiones «crackeadas»: suelen traer malware.\n· Reinicia el equipo cuando te lo pida: muchas actualizaciones no se aplican hasta entonces.\n\nInternet y equipos de la empresa\n· Usa internet para las tareas de tu cargo.\n· Evita las descargas ilegales, los juegos, las apuestas y el contenido sexual, racista u hostil.\n· No guardes material personal (fotos, música, documentos propios) en los equipos ni en los servidores de la empresa.\n\nQué hacer · Cuando aparezca un aviso de actualización, reinicia en el primer momento oportuno."
+  },
+  {
+   "id": 18,
+   "title": "Datos personales: lo que la ley te pide cuidar",
+   "cat": "Guía",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-15",
+   "summary": "Habeas data en la empresa: cómo tratar datos de clientes, proveedores y compañeros.",
+   "body": "En Colombia, el tratamiento de datos personales se rige por la Ley 1581 de 2012 y la vigila la Superintendencia de Industria y Comercio (SIC).\n\nPara tu trabajo diario\n· Accede solo a los datos que necesitas para tu labor.\n· No los envíes a correos o cuentas personales ni los subas a aplicaciones no autorizadas.\n· No dejes documentos con datos de personas a la vista.\n· Si un tercero pide información de un cliente, un proveedor o un compañero, verifica quién es y si está autorizado.\n· Si sospechas que se filtraron datos, avisa de inmediato a TI y a tu jefe.\n\nQué hacer · Antes de enviar un archivo con datos de personas, confirma que debes compartirlo y por qué canal.\n\nConsulta con el área responsable la política de tratamiento de datos de la empresa."
+  },
+  {
+   "id": 19,
+   "title": "Ciberseguridad en planta: equipos de producción",
+   "cat": "Guía",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-14",
+   "summary": "Los equipos que controlan la producción también se pueden atacar. Cuídalos igual que a los computadores.",
+   "body": "Las máquinas y controladores de planta ya están conectados a redes y a sistemas de gestión. Un ataque puede detener la producción.\n\n· No conectes memorias, celulares ni computadores personales a equipos de producción.\n· No cambies configuraciones ni instales programas sin autorización.\n· No compartas el usuario de la máquina entre turnos: cada persona entra con el suyo.\n· Reporta equipos que se comporten raro, mensajes inesperados en pantalla o personas ajenas manipulando máquinas.\n· Cualquier acceso remoto de un proveedor debe consultarse antes con TI.\n\nQué hacer · Si algo en una máquina te parece extraño, avisa a tu líder y a TI antes de continuar."
+  },
+  {
+   "id": 20,
+   "title": "Voces y videos falsos: la inteligencia artificial al servicio del fraude",
+   "cat": "Alerta",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-13",
+   "summary": "Hoy es posible imitar una voz o un rostro. Un pedido urgente por llamada o video también se verifica.",
+   "body": "Con inteligencia artificial se puede clonar una voz o falsear un video con muy pocas muestras. Los delincuentes lo usan para hacerse pasar por directivos o familiares.\n\nQué hacer\n· Ante una orden urgente de dinero o de datos, aunque suene o se vea como tu jefe: cuelga y vuelve a contactar por un número que ya tenías.\n· Acuerda con tu equipo una pregunta o palabra de verificación para casos urgentes.\n· Desconfía de la presión y del secreto: «no se lo digas a nadie».\n· Los pagos y cambios sensibles requieren siempre la aprobación de quien corresponde."
+  },
+  {
+   "id": 21,
+   "title": "Qué compartir (y qué no) en redes sociales",
+   "cat": "Consejo",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-12",
+   "summary": "Lo que publicas ayuda a los atacantes a armar mensajes creíbles.",
+   "body": "Los delincuentes revisan redes sociales para preparar engaños personalizados.\n\n· No publiques fotos de tu carné, de tu puesto con pantallas visibles ni de documentos de la empresa.\n· Evita detalles de clientes, proveedores, proyectos o turnos.\n· Cuida lo que dices del cargo: «Jefe de compras en Plastitec» da pistas para suplantaciones.\n· Revisa la privacidad de tus perfiles.\n· Desconfía de solicitudes de contacto de perfiles desconocidos que dicen ser de la industria o de reclutamiento.\n\nQué hacer · Revisa hoy la privacidad de tus perfiles y evita publicar detalles del trabajo."
+  },
+  {
+   "id": 27,
+   "title": "Correo corporativo: una herramienta de trabajo",
+   "cat": "Guía",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-11",
+   "summary": "Tu correo de Plastitec es para el trabajo. Cuídalo y cuida la información que sale por él.",
+   "body": "El correo corporativo es una herramienta de trabajo y lleva el nombre de la empresa en cada mensaje.\n\nBuenas prácticas\n· Úsalo para asuntos laborales.\n· No abras enlaces ni adjuntos de origen dudoso; ante la duda, reporta a TI.\n· No envíes información de la compañía a terceros sin la autorización de quien corresponda.\n· No reenvíes información de trabajo a cuentas de correo personales.\n· Incluye la firma electrónica y el texto de protección de datos en tus envíos, como está definido en la empresa.\n· Antes de enviar, revisa que los destinatarios y los adjuntos sean los correctos.\n\nQué hacer · Si un mensaje te genera dudas, consúltalo con TI antes de actuar."
+  },
+  {
+   "id": 28,
+   "title": "Permisos de carpetas: cómo se solicitan",
+   "cat": "Guía",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-10",
+   "summary": "El acceso a una carpeta compartida se pide por correo y lo aprueba el líder del proceso.",
+   "body": "Las carpetas compartidas guardan información de cada proceso. Para que cada persona vea solo lo que necesita, los permisos siguen un camino ordenado.\n\nCómo se solicitan\n1. Escribe un correo pidiendo el permiso e indica qué carpeta necesitas y para qué.\n2. El líder del proceso dueño de la carpeta revisa y aprueba la solicitud.\n3. Con la aprobación, se tramita el acceso.\n\nSi alguien te pide acceso por llamada, por mensaje o «de afán», invítalo a seguir este camino. Es una forma de cuidar a todos, incluso a quien lo pide."
+  },
+  {
+   "id": 29,
+   "title": "Seguridad física: carné, tarjetas, llaves y áreas críticas",
+   "cat": "Guía",
+   "featured": false,
+   "pub": true,
+   "date": "2026-11-09",
+   "summary": "La seguridad también se vive en las puertas: tu carné, tu tarjeta, tus llaves y las áreas críticas.",
+   "body": "La seguridad de la información también depende de los espacios. En Plastitec el acceso se controla con tarjetas de proximidad, carné de identificación, registro de visitantes, listado de llaves, cámaras y áreas críticas de acceso restringido.\n\nTu carné\n· Llévalo siempre visible mientras estés en las instalaciones.\n· Es personal: no lo prestes.\n\nTu tarjeta y tus llaves\n· Son personales e intransferibles: no las prestes.\n· Si pierdes una tarjeta o una llave, avisa de inmediato a tu jefe.\n\nUna persona, una entrada\n· Pasa siempre con tu propia tarjeta, aunque la puerta ya esté abierta.\n· No dejes entrar a nadie detrás de ti sin registrar su ingreso (esto se conoce como tailgating).\n· Si alguien te pide que lo dejes pasar, indícale con amabilidad dónde registrarse o llama a su responsable.\n\nVisitas y proveedores\n· Deben estar registradas y llevar su carné de visitante visible.\n· Acompáñalas y no las dejes solas en áreas restringidas. Encuentras más en la guía «Visitantes: cómo acompañarlos».\n\nSi no reconoces a una persona en un área restringida, avisa con amabilidad a su responsable.\n\nQué hacer · Revisa hoy que tu carné esté visible y que sepas a quién avisar si ves algo extraño."
+  },
+  {
+   "id": 30,
+   "title": "Visitantes: cómo acompañarlos",
+   "cat": "Guía",
+   "featured": false,
+   "pub": true,
+   "date": "2026-12-04",
+   "summary": "Las visitas son bienvenidas. Acompañarlas bien cuida a la visita, a la planta y a la información.",
+   "body": "Recibir bien a una visita también es cuidar la planta. Las normas para visitantes existen para que cada persona que entra sepa a dónde va y quién la acompaña.\n\nCómo funciona\n· La visita presenta su documento de identidad y se registra. También autoriza el tratamiento de sus datos personales (Ley 1581 de 2012).\n· Recibe un carné de visitante que lleva visible todo el tiempo.\n· Alguien de Plastitec la acompaña durante todo su recorrido.\n· Al salir, registra su salida.\n\nReglas sencillas para todos\n· No se permiten armas ni drogas.\n· Una visita no se queda sola en áreas restringidas.\n· Para conectarse a internet, usa la red de invitados, no la corporativa.\n· Si notas una actividad sospechosa, avisa al responsable del área o a TI.\n\nSi eres el anfitrión\n1. Confirma que la visita esté registrada y lleve su carné visible.\n2. Acompáñala todo el tiempo; si debes irte, entrégala a otra persona o llévala a la entrada.\n3. Al terminar, acompáñala a la salida para que registre su salida.\n\nSi ves a una visita sola\nAcércate con amabilidad, pregunta a quién busca y ayúdala a comunicarse con su anfitrión. Si algo no te parece normal, avisa al responsable del área.\n\nQué hacer · Antes de tu próxima visita, confirma su registro, su carné visible y quién la acompañará."
+  },
+  {
+   "id": 31,
+   "title": "Contenedores y sellos: la seguridad también se ve en la planta",
+   "cat": "Guía",
+   "featured": false,
+   "pub": true,
+   "date": "2026-12-04",
+   "summary": "Un sello intacto y una inspección documentada protegen lo que recibimos y lo que despachamos.",
+   "body": "Los contenedores y los vehículos que entran y salen de la planta también son parte de la seguridad. El sello es la señal visible de que nadie abrió la carga en el camino.\n\nCómo lo cuidamos\n· Antes de abrir un contenedor se hace una inspección que queda documentada.\n· Se usan sellos de alta seguridad.\n· Durante el cargue y el descargue hay supervisión.\n· Si hay una novedad en un sello, este se cambia.\n\nPor qué importa\nUna carga manipulada puede afectar a nuestros clientes y a la confianza de toda la cadena de suministro. Por eso la empresa también revisa de forma periódica los riesgos de esa cadena, valorando qué tan probables son y qué consecuencia tendrían.\n\nSeñales para avisar\n· Un sello roto, flojo, distinto o que no coincide con el documento.\n· Una persona ajena cerca de la carga durante el cargue o el descargue.\n· Un contenedor con marcas de haber sido abierto.\n\nQué hacer · Si ves una de estas señales, no abras ni cambies el sello por tu cuenta. Avisa al responsable del área para que se revise y se documente."
+  },
+  {
+   "id": 22,
+   "title": "Ransomware en Colombia: el correo malicioso sigue siendo la puerta",
+   "cat": "Actualidad",
+   "featured": true,
+   "pub": true,
+   "date": "2026-12-01",
+   "source": "Sophos · The State of Ransomware in Colombia 2026",
+   "url": "https://assets.sophos.com/X24WTUEQ/at/9hp6h6tf4vf9p4gpc4rkz28/sophos-state-of-ransomware-in-colombia-2026.pdf",
+   "summary": "Un informe de Sophos con organizaciones colombianas afectadas señala el correo malicioso como causa frecuente y recomienda filtrado de correo.",
+   "body": "Resumen de Plastitec Segura (no es un texto de la fuente).\n\nEl informe «The State of Ransomware in Colombia 2026», de la empresa Sophos, se basa en una encuesta a organizaciones colombianas que sufrieron ransomware. Entre sus hallazgos, el correo malicioso aparece como una de las causas técnicas frecuentes del ataque.\n\nEntre sus recomendaciones: filtrado avanzado del correo y configuración de los protocolos de autenticación de correo SPF, DKIM y DMARC.\n\nQué significa para nosotros\nLo que hagas con un correo sospechoso importa. Verifica antes de hacer clic y reporta a TI.\n\nLee el informe completo en la fuente indicada."
+  },
+  {
+   "id": 23,
+   "title": "Colombia en el mapa de los ciberataques: la manufactura, entre los sectores más afectados",
+   "cat": "Actualidad",
+   "featured": false,
+   "pub": true,
+   "date": "2026-12-01",
+   "source": "Noticias RCN · Colombia ocupa el segundo lugar en ciberataques en Latinoamérica",
+   "url": "https://www.noticiasrcn.com/economia/ciberataques-colombia-empresas-cifras-1058644",
+   "summary": "Una nota de prensa destaca que la manufactura figura entre los sectores más atacados y que el robo de contraseñas por phishing es una vía frecuente.",
+   "body": "Resumen de Plastitec Segura (no es un texto de la fuente).\n\nNoticias RCN reporta que Colombia figura entre los países de la región con más ciberataques, y que sectores como la manufactura, los servicios financieros y el comercio están entre los más atacados a nivel global.\n\nSegún la nota, una vía frecuente es el robo de la contraseña de un empleado mediante un correo falso (phishing), además de la compra de credenciales en mercados ilegales.\n\nQué significa para nosotros\nNuestro sector está en la mira. Una contraseña personal que no se comparte y la costumbre de verificar y reportar son nuestra primera línea de defensa.\n\nConsulta la nota completa en la fuente."
+  },
+  {
+   "id": 24,
+   "title": "ColCERT amplió su vigilancia en 2025",
+   "cat": "Actualidad",
+   "featured": false,
+   "pub": true,
+   "date": "2026-12-01",
+   "source": "MobileTime · Colombia reduce ciberataques",
+   "url": "https://mobiletime.la/noticias/07/04/2026/colombia-reduce-ciberataques/",
+   "summary": "El CSIRT nacional (ColCERT) reporta menos incidentes en 2025 y más entidades bajo vigilancia. Aun así, la prevención empieza en cada persona.",
+   "body": "Resumen de Plastitec Segura (no es un texto de la fuente).\n\nSegún la información publicada por MobileTime, ColCERT (el equipo nacional de respuesta a incidentes) reportó en su balance de 2025 una reducción de los incidentes cibernéticos y amplió su vigilancia a muchas más entidades.\n\nQué significa para nosotros\nQue las autoridades vigilen más no sustituye el cuidado diario. La mayoría de los ataques exitosos aún dependen de una acción humana: un clic, una contraseña, un pago. Por eso este portal existe.\n\nConsulta el detalle y las cifras en la fuente."
+  },
+  {
+   "id": 25,
+   "title": "Aviso INCIBE: correos con facturas falsas que descargan malware",
+   "cat": "Actualidad",
+   "featured": false,
+   "pub": true,
+   "date": "2026-12-01",
+   "source": "INCIBE · Aviso para empresas (enero de 2024)",
+   "url": "https://www.incibe.es/empresas/avisos/phishing-con-facturas-falsas-que-descargan-malware",
+   "summary": "El instituto de ciberseguridad de España alertó de una campaña con facturas falsas. La técnica sigue vigente.",
+   "body": "Resumen de Plastitec Segura (no es un texto de la fuente). El aviso original es de enero de 2024.\n\nINCIBE (Instituto Nacional de Ciberseguridad de España) alertó de una campaña de correos fraudulentos que suplantaban a una entidad para distribuir malware a través de supuestas facturas.\n\nAunque el aviso es de otro país y de hace tiempo, la técnica es la misma que vemos hoy: un correo con una «factura» o «ficha» adjunta que no esperabas.\n\nQué hacer\nSi recibes una factura inesperada, no abras el adjunto. Confirma con Compras o con el proveedor por un canal conocido y avisa a TI si algo no coincide."
+  },
+  {
+   "id": 26,
+   "title": "Aviso INCIBE: correos que intentan robar las credenciales del correo de la empresa",
+   "cat": "Actualidad",
+   "featured": false,
+   "pub": true,
+   "date": "2026-12-01",
+   "source": "INCIBE · Aviso para empresas",
+   "url": "https://www.incibe.es/empresas/avisos/campana-phishing-intenta-obtener-tus-credenciales-correo",
+   "summary": "Campañas de phishing que imitan el acceso al correo para quedarse con tu usuario y contraseña.",
+   "body": "Resumen de Plastitec Segura (no es un texto de la fuente).\n\nINCIBE ha advertido más de una vez de campañas de phishing cuyo objetivo es robar el usuario y la contraseña del correo corporativo. El mensaje suele decir que tu buzón está lleno, que caducó tu clave o que hay un mensaje pendiente, y te lleva a una página que imita el acceso real.\n\nQué hacer\n· No inicies sesión desde enlaces de correos: entra escribiendo la dirección o desde tus favoritos.\n· Si ya escribiste tu clave en una página dudosa, cámbiala y avisa a TI.\n· Nunca compartas tu contraseña con nadie."
+  }
+ ],
+ "routes": [
+  {
+   "id": 0,
+   "k": "Phishing",
+   "intro": "Aprende a reconocer correos, mensajes y enlaces falsos antes de hacer clic.",
+   "why": "Casi todo ataque empieza con un mensaje que parece normal. Los correos de proveedores, clientes y transportadoras son justo lo que imitan los delincuentes. Tú no tienes que ser experto: basta con frenar un segundo.",
+   "lesson": [
+    "Revisa la dirección completa del remitente, no solo el nombre.",
+    "Pasa el cursor por el enlace (sin hacer clic) y lee a dónde lleva.",
+    "Urgencia + enlace + petición de datos es la combinación típica del engaño.",
+    "Si el origen es dudoso, no abras enlaces ni adjuntos y reporta a TI."
+   ],
+   "impacts": [
+    "Un clic puede dar a un extraño acceso a tu correo y al de tus compañeros.",
+    "Si se instala un programa malicioso, pueden detenerse los sistemas de gestión y los registros.",
+    "Se pone en riesgo la confianza de quienes dependen de nuestra información."
+   ],
+   "commits": [
+    "Antes de hacer clic en un enlace, miraré a dónde lleva.",
+    "Revisaré la dirección completa del remitente en los correos con adjuntos.",
+    "Reportaré a TI cualquier correo sospechoso en vez de ignorarlo."
+   ],
+   "guide": 5,
+   "pub": true,
+   "qs": [
+    {
+     "id": 200,
+     "kind": "taller",
+     "title": "Mira antes de hacer clic",
+     "scene": "Recibes un correo titulado «Tu factura de diciembre» con un botón grande que dice «Ver factura».",
+     "prompt": "¿Cómo compruebas a dónde lleva el botón sin abrirlo?",
+     "options": [
+      [
+       "Hago clic rápido y, si la página se ve rara, la cierro.",
+       "Con un clic la página ya pudo cargar un programa malicioso. Comprueba antes, no después."
+      ],
+      [
+       "Paso el cursor por encima y leo la dirección real que aparece abajo.",
+       "Exacto. La dirección real puede ser distinta del texto del botón. Si no coincide con la empresa, no entres."
+      ],
+      [
+       "Confío si el texto del botón muestra el sitio de un proveedor conocido.",
+       "El texto del botón se puede escribir libremente y no prueba nada. Mira la dirección real."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 201,
+     "kind": "taller",
+     "title": "El remitente que casi coincide",
+     "scene": "Te llega un correo de compras@plastltec.com (con una «l» en vez de la «i») que pide revisar una orden de compra.",
+     "prompt": "¿Qué te alerta?",
+     "options": [
+      [
+       "Que habla de una orden de compra.",
+       "Las órdenes de compra son normales. Lo sospechoso es de dónde viene."
+      ],
+      [
+       "Que el mensaje está bien redactado.",
+       "Hoy el phishing suele estar bien escrito. Un buen texto no lo hace legítimo."
+      ],
+      [
+       "Que el dominio cambia una letra respecto al oficial.",
+       "Eso es. Los delincuentes registran dominios casi idénticos. Compara siempre letra por letra y reporta."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 202,
+     "kind": "taller",
+     "title": "El documento que pide habilitar contenido",
+     "scene": "Abres «Orden_de_compra.docm» y aparece un aviso amarillo: «Habilita el contenido para ver el documento».",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "No habilito nada, confirmo con el remitente por otro canal y aviso a TI.",
+       "Correcto. Habilitar macros es la forma en que muchos documentos infectan el equipo."
+      ],
+      [
+       "Habilito el contenido, total el antivirus me protege.",
+       "Ningún antivirus es infalible. Habilitar macros de origen dudoso es un riesgo evitable."
+      ],
+      [
+       "Reenvío el archivo a un compañero para que lo abra él.",
+       "Pasas el riesgo a otra persona. Lo correcto es reportarlo a TI sin reenviarlo."
+      ]
+     ],
+     "right": 0
+    },
+    {
+     "id": 203,
+     "kind": "prueba",
+     "title": "Un SMS de tu «banco»",
+     "scene": "Te llega un mensaje: «Movimiento sospechoso en tu cuenta. Ingresa aquí para evitar el bloqueo». Trae un enlace acortado.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "No toco el enlace y llamo al número oficial que figura en mi tarjeta.",
+       "Correcto. Un canal que ya conocías es la forma segura de comprobar si la alerta es real."
+      ],
+      [
+       "Entro rápido para ver si es cierto.",
+       "El enlace puede llevar a una página falsa que roba tus datos. Verifica por el canal oficial."
+      ],
+      [
+       "Respondo al SMS preguntando si es el banco.",
+       "Responder confirma que tu número está activo y puede dar más información al delincuente."
+      ]
+     ],
+     "right": 0
+    },
+    {
+     "id": 204,
+     "kind": "prueba",
+     "title": "Soporte TI te pide la clave",
+     "scene": "Un correo de «Soporte TI» dice: «Para actualizar tu cuenta responde con tu usuario y contraseña».",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Respondo, porque dice que es para actualizar mi cuenta.",
+       "TI nunca necesita tu contraseña. Nadie legítimo la pide por correo."
+      ],
+      [
+       "Respondo solo con mi usuario.",
+       "Aun así das información útil al atacante. No respondas."
+      ],
+      [
+       "No respondo, no hago clic y reporto el correo a TI.",
+       "Correcto. Quien pide tu contraseña no es de TI."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 205,
+     "kind": "prueba",
+     "title": "Ganaste un televisor",
+     "scene": "Un mensaje en tu correo dice que ganaste un televisor y debes completar tus datos y los de tu tarjeta para el envío.",
+     "prompt": "¿Qué señal es la más clara?",
+     "options": [
+      [
+       "Que el premio es un televisor.",
+       "El objeto no es la señal. Lo es lo que te piden."
+      ],
+      [
+       "Que es un premio que no esperabas y te pide datos de tarjeta.",
+       "Exacto. Los premios inesperados que piden datos personales o bancarios son una trampa clásica."
+      ],
+      [
+       "Que viene con imágenes.",
+       "Las imágenes no prueban ni descartan nada."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 206,
+     "kind": "prueba",
+     "title": "«Tu buzón está lleno»",
+     "scene": "Un correo dice que tu buzón se desactivará hoy y trae un botón para «ampliar espacio» que pide tu usuario y contraseña. El remitente es soporte-ti@plastitec-mail.com.",
+     "prompt": "¿Qué señal te indica con más claridad que es phishing?",
+     "options": [
+      [
+       "Que habla del buzón de correo.",
+       "El tema por sí solo no demuestra nada. Fíjate en cómo llega y qué pide."
+      ],
+      [
+       "Que lo firma «Soporte TI».",
+       "Cualquiera puede firmar así. La firma no prueba quién envía el mensaje."
+      ],
+      [
+       "Que combina urgencia, un enlace que pide tu contraseña y un dominio que no es el oficial.",
+       "Exacto. No hagas clic y repórtalo a TI."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 207,
+     "kind": "prueba",
+     "title": "El enlace de un compañero",
+     "scene": "Un compañero te escribe por WhatsApp: «Mira esta foto tuya» y un enlace extraño. Es raro que escriba así.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Abro el enlace: viene de alguien que conozco.",
+       "Su cuenta pudo haber sido robada. Un contacto conocido no garantiza que el mensaje sea suyo."
+      ],
+      [
+       "No lo abro y le pregunto por otro medio si realmente lo envió.",
+       "Correcto. Verificar por otro canal frena la cadena de engaño."
+      ],
+      [
+       "Lo reenvío al grupo para ver si alguien sabe qué es.",
+       "Propagas el riesgo. Mejor avisa a quien corresponda."
+      ]
+     ],
+     "right": 1
+    }
+   ],
+   "img": "verifica"
+  },
+  {
+   "id": 1,
+   "k": "Ingeniería social",
+   "intro": "Los atacantes manipulan a las personas. Practica cómo responder con amabilidad y firmeza.",
+   "why": "Para un atacante es más fácil convencer a una persona que romper un sistema. Se aprovechan de algo muy bueno de nosotros: las ganas de ayudar y de ser amables. Aprender a decir «déjame confirmarlo» no es desconfiar: es cuidar al equipo.",
+   "lesson": [
+    "Verifica la identidad de quien pide algo por un canal independiente.",
+    "La presión y el secreto son señales de alerta, no de importancia.",
+    "Nadie legítimo necesita tu contraseña ni tu tarjeta de acceso.",
+    "Decir «déjame confirmarlo» es profesional, no descortés.",
+    "Las visitas se registran, llevan carné visible y van siempre acompañadas."
+   ],
+   "impacts": [
+    "Entregar un acceso o un dato por amabilidad puede abrir la puerta a toda la planta.",
+    "Una persona sin autorización dentro de una zona restringida puede ver información de lotes y de clientes.",
+    "Quien confirma antes de ayudar protege a todos, incluso a quien pide el favor."
+   ],
+   "commits": [
+    "Verificaré por otro canal a quien me pida algo inusual, aunque tenga prisa.",
+    "No prestaré mi usuario, mi contraseña ni mi tarjeta de acceso.",
+    "Si no reconozco a una persona en una zona restringida, avisaré a su responsable.",
+    "Acompañaré a mis visitas y avisaré si veo a una persona sola o sin carné visible."
+   ],
+   "guide": 7,
+   "pub": true,
+   "qs": [
+    {
+     "id": 208,
+     "kind": "taller",
+     "title": "La llamada del falso técnico",
+     "scene": "Te llama alguien: «Soy de soporte técnico. Detectamos un virus en tu computador. Dame tu contraseña y lo limpio ahora mismo».",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Se la doy: dice que es urgente y suena seguro.",
+       "La seguridad en la voz no prueba identidad. TI nunca pide tu contraseña."
+      ],
+      [
+       "Cuelgo y llamo yo a TI por el canal interno que ya conocía.",
+       "Exacto. Tú inicias el contacto por un canal confiable, no el que te llama."
+      ],
+      [
+       "Le pido su nombre y se lo creo si me lo da.",
+       "Un nombre se puede inventar. Verifica de forma independiente."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 209,
+     "kind": "taller",
+     "title": "El visitante con prisa",
+     "scene": "Una persona con carné de proveedor te pide conectar su portátil a la red de la planta «solo un minuto, para imprimir una orden».",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Lo conecto: el carné parece válido.",
+       "Un carné no autoriza conectarse a la red. Su equipo podría traer malware."
+      ],
+      [
+       "Le doy la contraseña del Wi-Fi interno.",
+       "Entregarías acceso a la red de la empresa sin autorización."
+      ],
+      [
+       "Amablemente lo dirijo a quien lo atiende o a su responsable; para las visitas existe la red de invitados.",
+       "Correcto. Amabilidad sí, acceso a la red corporativa sin autorización no. La red de invitados no garantiza confidencialidad y TI la monitorea."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 210,
+     "kind": "taller",
+     "title": "La encuesta amable",
+     "scene": "Te llaman de «una universidad» para una encuesta: qué antivirus usan, qué sistema de gestión, cuántos turnos tienen y a qué hora cambia el personal.",
+     "prompt": "¿Cómo respondes?",
+     "options": [
+      [
+       "No doy información interna, pregunto quién llama y lo remito al área responsable.",
+       "Correcto. Los atacantes reúnen datos pequeños para armar un engaño mayor."
+      ],
+      [
+       "Respondo lo básico: parecen inofensivas.",
+       "Cada dato suma: el sistema, los turnos y los horarios ayudan a planear un ataque creíble."
+      ],
+      [
+       "Doy solo los turnos, que no son secretos.",
+       "Los horarios de relevo son útiles para un intruso. No los compartas."
+      ]
+     ],
+     "right": 0
+    },
+    {
+     "id": 211,
+     "kind": "prueba",
+     "title": "Alguien entra detrás de ti",
+     "scene": "Abres con tu tarjeta la puerta de un área crítica. Una persona con chaleco te dice: «Voy con el proveedor, se me quedó la tarjeta, ¿me dejas pasar?».",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Cortésmente le pido que espere y llamo al responsable del área para que lo reciba.",
+       "Correcto. Ser amable no es dejar pasar. Cada persona entra con su propia autorización."
+      ],
+      [
+       "Lo dejo pasar: parece de la empresa.",
+       "El chaleco no prueba nada. Es el «tailgating», una forma habitual de ingeniería social."
+      ],
+      [
+       "Le presto mi tarjeta un momento.",
+       "Tu tarjeta es personal e intransferible: lo que se haga con ella queda a tu nombre."
+      ]
+     ],
+     "right": 0
+    },
+    {
+     "id": 212,
+     "kind": "prueba",
+     "title": "El «gerente» pide tarjetas de regalo",
+     "scene": "Por WhatsApp, un número desconocido que usa la foto de tu gerente dice: «Estoy en reunión, compra cuatro tarjetas de regalo hoy y envíame los códigos. Es confidencial».",
+     "prompt": "¿Cómo respondes?",
+     "options": [
+      [
+       "Las compro: es mi jefe y es urgente.",
+       "La foto se copia fácilmente. Urgencia y secreto son señales típicas del fraude."
+      ],
+      [
+       "No compro nada y confirmo con mi gerente llamando a su número registrado.",
+       "Exacto. Verificar por otro canal es lo correcto. Avisa también a TI del intento."
+      ],
+      [
+       "Le pido que me explique más por el mismo chat.",
+       "Seguirías hablando con el posible delincuente. Cambia de canal."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 213,
+     "kind": "prueba",
+     "title": "El supuesto auditor",
+     "scene": "Llega una persona que dice ser auditor externo y pide ver registros de calidad «ahora mismo, antes de que lleguen los jefes».",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Le muestro los registros: no quiero retrasar la auditoría.",
+       "Sin autorización previa no se entrega información, aunque se presente como auditor."
+      ],
+      [
+       "Le dejo mi computador desbloqueado para que consulte.",
+       "Tu sesión queda a su disposición y todo quedará a tu nombre."
+      ],
+      [
+       "Le pido que espere y confirmo con mi jefe y con Calidad si hay una auditoría programada.",
+       "Correcto. Las auditorías reales se programan y la persona está acreditada."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 214,
+     "kind": "prueba",
+     "title": "Un «reclutador» curioso",
+     "scene": "Un perfil desconocido de reclutamiento te escribe en redes y, entre preguntas sobre tu cargo, quiere saber qué sistemas y qué máquinas usan en la planta.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Respondo con generalidades para no ser descortés.",
+       "Cada detalle sirve para armar un engaño creíble. Mejor no responder."
+      ],
+      [
+       "No doy información de la empresa y, si insiste, lo reporto a TI.",
+       "Correcto. Los datos internos no se comparten con desconocidos, aunque parezcan inofensivos."
+      ],
+      [
+       "Le paso el contacto de un compañero que sí sabe.",
+       "Trasladas el riesgo a otra persona. Reporta en vez de derivar."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 215,
+     "kind": "prueba",
+     "title": "Alguien pide acceso «porque su jefe lo necesita»",
+     "scene": "Te llama una persona que dice ser de otra área: «Mi jefe necesita ya una carpeta compartida de Calidad. ¿Me das acceso? Es urgente y se enojará si no lo tiene».",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Le doy el acceso: no quiero que se enoje conmigo.",
+       "La presión social es una herramienta del engaño. Los accesos no se dan por llamada."
+      ],
+      [
+       "Le pido su nombre y se lo concedo si me lo da.",
+       "El nombre no demuestra su identidad ni su autorización."
+      ],
+      [
+       "Le indico que el permiso se solicita por correo y que lo aprueba el líder del proceso dueño de la carpeta.",
+       "Correcto. Los permisos de carpetas se piden por correo y los aprueba el líder del proceso."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 257,
+     "kind": "prueba",
+     "title": "Una lista de clientes para «una cotización»",
+     "scene": "Un contacto externo te escribe al correo corporativo y te pide la lista de clientes de tu área para «una cotización». Tu jefe no sabe nada.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Se la envío: parece una solicitud normal de negocios.",
+       "La información de la compañía no se entrega a terceros sin autorización."
+      ],
+      [
+       "Le envío solo una parte de la lista.",
+       "Cualquier parte sigue siendo información de la empresa y requiere autorización."
+      ],
+      [
+       "No envío nada, consulto al líder de mi proceso y respondo solo lo que se autorice.",
+       "Correcto. La información de la compañía sale únicamente con autorización de quien corresponde."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 259,
+     "kind": "prueba",
+     "title": "Una visita camina sola",
+     "scene": "Ves a una persona con carné de visitante caminando sola hacia el área de producción. Nadie la acompaña.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "La dejo pasar: tiene carné y parece saber a dónde va.",
+       "El carné de visitante no reemplaza al acompañante. Las visitas van siempre acompañadas."
+      ],
+      [
+       "Me acerco con amabilidad, le pregunto a quién busca y la ayudo a contactar a su anfitrión.",
+       "Correcto. Es una forma cortés de cuidar a la visita y a la planta. Si algo no te parece normal, avisa al responsable del área."
+      ],
+      [
+       "Le indico el camino más corto y sigo con mi trabajo.",
+       "Sin acompañante, la visita podría llegar a un área restringida sin darse cuenta."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 260,
+     "kind": "taller",
+     "title": "Recibes a una visita",
+     "scene": "Un proveedor llega a visitar tu área y tú eres su anfitrión.",
+     "prompt": "¿Cómo la acompañas?",
+     "options": [
+      [
+       "Dejo que se mueva sola: es un proveedor conocido.",
+       "Aunque sea conocido, la visita debe estar registrada y acompañada. Las normas son iguales para todas."
+      ],
+      [
+       "La acompaño al entrar y, al terminar, la dejo irse sola.",
+       "La salida también se registra. Acompáñala hasta el final."
+      ],
+      [
+       "Verifico que esté registrada y lleve su carné visible, la acompaño todo el recorrido y la llevo a la salida para que registre su salida.",
+       "Correcto. Así la visita se siente bien atendida y la planta queda protegida."
+      ]
+     ],
+     "right": 2
+    }
+   ],
+   "img": "frena"
+  },
+  {
+   "id": 2,
+   "k": "Contraseñas y accesos",
+   "intro": "Tu contraseña es personal e intransferible: solo tú la conoces y la cuidas.",
+   "why": "En Plastitec tu contraseña es personal e intransferible: es la llave de tu trabajo y lo que se haga con ella queda a tu nombre. Cuidarla es cuidarte.",
+   "lesson": [
+    "Elige una contraseña que otros no puedan adivinar: sin tu nombre, fechas ni el nombre de la empresa.",
+    "Cámbiala cuando lo indiquen los requisitos de la política de TI.",
+    "Nunca compartas tu usuario ni tu contraseña, ni siquiera con compañeros de tu área.",
+    "Si alguien te pide tu contraseña, incluso diciendo ser de TI, no se la des y avisa."
+   ],
+   "impacts": [
+    "Con tu clave, alguien puede leer correos, modificar registros o aprobar cosas como si fueras tú.",
+    "Una clave débil o repetida se prueba en segundos con listas de claves ya filtradas.",
+    "Sin accesos individuales, nadie puede saber quién hizo un cambio en un registro importante."
+   ],
+   "commits": [
+    "Elegiré una contraseña que otros no puedan adivinar y la cambiaré cuando lo indique la política de TI.",
+    "No compartiré mi usuario ni mi contraseña con nadie.",
+    "Si olvido mi contraseña, pediré a TI que la restablezca."
+   ],
+   "guide": 9,
+   "pub": true,
+   "qs": [
+    {
+     "id": 216,
+     "kind": "taller",
+     "title": "Elige una contraseña",
+     "scene": "Debes crear una contraseña nueva para el sistema de la empresa.",
+     "prompt": "¿Cuál es la mejor opción?",
+     "options": [
+      [
+       "Plastitec2026",
+       "Incluye el nombre de la empresa y un año: es de las primeras combinaciones que se prueban."
+      ],
+      [
+       "12345678",
+       "Es de las primeras que prueba un atacante."
+      ],
+      [
+       "Nv4tR9kWq2Lz",
+       "Exacto. No tiene palabras, nombres ni fechas que otros puedan adivinar. Recuerda además seguir los requisitos que define la política de TI."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 217,
+     "kind": "taller",
+     "title": "La clave anotada en el monitor",
+     "scene": "Acabas de cambiar tu contraseña y, para no olvidarla, la anotas en un papel pegado al monitor.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Dejo el papel donde está: así la recuerdo.",
+       "Cualquier persona que pase puede verla o fotografiarla, y lo que se haga con ella quedará a tu nombre."
+      ],
+      [
+       "La guardo en un archivo de texto del escritorio.",
+       "Si alguien accede al equipo, tendrá tu clave a mano."
+      ],
+      [
+       "La memorizo, retiro el papel y, si la olvido, pido a TI que la restablezca.",
+       "Correcto. Tu contraseña es personal: se recuerda, no se deja a la vista."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 218,
+     "kind": "taller",
+     "title": "La misma clave en todo",
+     "scene": "Te enteras de que una tienda online donde usas la misma contraseña que en el trabajo sufrió una filtración de datos.",
+     "prompt": "¿Qué haces primero?",
+     "options": [
+      [
+       "Nada: es una tienda, no el trabajo.",
+       "Los atacantes prueban las claves filtradas en otros servicios, incluido el correo del trabajo."
+      ],
+      [
+       "Cambio esa contraseña en todas las cuentas donde la usé, empezando por el correo y el trabajo, y uso claves distintas.",
+       "Exacto. Una clave única por cuenta evita que una filtración arrastre a las demás."
+      ],
+      [
+       "Cambio solo la de la tienda.",
+       "Las otras cuentas siguen expuestas con la misma clave."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 219,
+     "kind": "prueba",
+     "title": "Un compañero olvidó su clave",
+     "scene": "Un compañero del turno te pide: «Préstame tu usuario un rato, olvidé mi clave y tengo que registrar un lote».",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Se lo presto: es solo un momento.",
+       "Todo lo que haga quedará a tu nombre. Cada persona usa su propio acceso."
+      ],
+      [
+       "No se lo presto y le sugiero pedir a TI el restablecimiento de su clave.",
+       "Correcto. La contraseña es personal e intransferible y así se mantiene la trazabilidad de quién hizo qué."
+      ],
+      [
+       "Le doy mi clave por mensaje para que entre solo.",
+       "Es peor: queda tu clave escrita y compartida. Nunca la compartas."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 220,
+     "kind": "prueba",
+     "title": "Cambio de contraseña",
+     "scene": "Aparece el aviso para cambiar tu contraseña y piensas repetir la anterior cambiando solo un número.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Pongo la misma con un número distinto al final.",
+       "Un cambio mínimo se adivina con facilidad."
+      ],
+      [
+       "Elijo una contraseña realmente nueva y la cambio con la frecuencia que indica TI.",
+       "Correcto. Una contraseña nueva reduce el riesgo si la anterior llegó a conocerse."
+      ],
+      [
+       "Pospongo el cambio todo lo que pueda.",
+       "Cambiarla a tiempo, con la frecuencia que indica TI, es parte de cuidar tu acceso."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 221,
+     "kind": "prueba",
+     "title": "El código que no pediste",
+     "scene": "Te llega por SMS un código de verificación que no solicitaste, y luego te llaman: «Disculpa, me equivoqué de número, ¿me lo puedes leer?».",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "No lo comparto con nadie y cambio mi contraseña, porque alguien intenta entrar a mi cuenta.",
+       "Correcto. Los códigos son personales y nunca se comparten."
+      ],
+      [
+       "Se lo leo: no tiene nada de malo.",
+       "Con ese código pueden entrar a tu cuenta. Nunca lo compartas."
+      ],
+      [
+       "Se lo leo si me da su nombre.",
+       "El nombre no verifica nada. El código no se da a nadie."
+      ]
+     ],
+     "right": 0
+    },
+    {
+     "id": 222,
+     "kind": "prueba",
+     "title": "¿Cuál es más difícil de adivinar?",
+     "scene": "Debes elegir entre cuatro contraseñas para una cuenta importante.",
+     "prompt": "¿Cuál es la más segura?",
+     "options": [
+      [
+       "Plastitec#1",
+       "Lleva el nombre de la empresa: es fácil de adivinar."
+      ],
+      [
+       "Luis1985!",
+       "Contiene datos personales que otros pueden conocer."
+      ],
+      [
+       "Qwerty123!",
+       "Es de las contraseñas más comunes."
+      ],
+      [
+       "Xk4mRt8Zp2Wd",
+       "Correcto. No tiene palabras, nombres ni fechas que otros puedan conocer."
+      ]
+     ],
+     "right": 3
+    },
+    {
+     "id": 223,
+     "kind": "prueba",
+     "title": "Tu jefe pide tu contraseña",
+     "scene": "Tu jefe está de afán y te pide tu contraseña para revisar un registro: «Después la cambias».",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Se la doy: es mi jefe.",
+       "La contraseña es personal e intransferible, y lo que se haga con ella quedará a tu nombre."
+      ],
+      [
+       "Le explico con amabilidad que es personal y le propongo solicitar el acceso por el canal formal.",
+       "Correcto. Así se cuida tu acceso y también el de tu jefe."
+      ],
+      [
+       "Se la envío por mensaje para que no pierda tiempo.",
+       "Dejarla escrita en un mensaje es todavía más riesgoso."
+      ]
+     ],
+     "right": 1
+    }
+   ],
+   "img": "accesos"
+  },
+  {
+   "id": 3,
+   "k": "Fraudes y pagos",
+   "intro": "Los pagos y los cambios de datos bancarios son el objetivo favorito del fraude empresarial.",
+   "why": "Los pagos y los datos bancarios mueven dinero real, y una vez enviado casi nunca regresa. Los delincuentes estudian cómo trabajamos para parecer una solicitud normal. La aprobación de quien corresponde está para protegernos justo en los días de más prisa.",
+   "lesson": [
+    "Todo cambio de cuenta se confirma por el contacto que ya estaba registrado.",
+    "La urgencia no justifica saltarse la aprobación de quien corresponde.",
+    "Una voz o un video también se puede falsificar: verifica por otro canal.",
+    "Desconfía de ofertas, reembolsos y premios que no esperabas."
+   ],
+   "impacts": [
+    "Una transferencia a una cuenta falsa puede ser una pérdida grande y muy difícil de recuperar.",
+    "El fraude también afecta a proveedores legítimos que no reciben su pago a tiempo.",
+    "Saltarse el proceso «por esta vez» es exactamente lo que busca el defraudador."
+   ],
+   "commits": [
+    "Confirmaré todo cambio de cuenta de pago por el contacto que ya estaba registrado.",
+    "No me saltaré la aprobación de quien corresponde, ni siquiera por urgencia.",
+    "Desconfiaré de pedidos secretos o de «favores» urgentes de dinero."
+   ],
+   "guide": 8,
+   "pub": true,
+   "qs": [
+    {
+     "id": 224,
+     "kind": "taller",
+     "title": "El cambio de cuenta",
+     "scene": "Un proveedor habitual te escribe: «Cambiamos de banco. Desde hoy, paga a esta nueva cuenta». El correo tiene su logotipo y un teléfono nuevo para dudas.",
+     "prompt": "¿Cómo verificas la solicitud?",
+     "options": [
+      [
+       "Llamo al teléfono nuevo que figura en el mensaje.",
+       "Ese teléfono viene del mensaje que quieres verificar. Usa un contacto que ya tuvieras registrado."
+      ],
+      [
+       "Confirmo por el contacto ya registrado antes de modificar cualquier dato de pago.",
+       "Exacto. Un canal independiente comprueba quién pide el cambio. Sigue luego la aprobación de quien corresponde."
+      ],
+      [
+       "Hago el cambio y pago una cuenta pequeña como prueba.",
+       "Aun así podrías enviar dinero a un delincuente. Verifica antes de pagar."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 225,
+     "kind": "taller",
+     "title": "El pedido secreto del gerente",
+     "scene": "Recibes un correo del «gerente»: «Necesito una transferencia urgente, es confidencial, no lo comentes con nadie». Parece su estilo.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Hago la transferencia: es el gerente.",
+       "La dirección puede estar suplantada. Es el fraude clásico del «CEO»."
+      ],
+      [
+       "Respondo al mismo correo pidiendo confirmar.",
+       "El delincuente respondería convencido. Cambia de canal."
+      ],
+      [
+       "Verifico llamando a su número registrado y sigo la aprobación de quien corresponde, sin excepciones por urgencia.",
+       "Correcto. Ni la urgencia ni la confidencialidad eliminan la aprobación."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 226,
+     "kind": "taller",
+     "title": "La factura que no esperabas",
+     "scene": "Llega una factura con adjunto .zip de un proveedor con el que hace meses no trabajas, con asunto «Factura vencida – último aviso».",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "No abro el adjunto, confirmo con Compras o con el proveedor y reporto a TI.",
+       "Correcto. Presión + adjunto comprimido + remitente poco habitual: tres señales de alerta."
+      ],
+      [
+       "Abro el .zip con cuidado.",
+       "Abrirlo puede ser suficiente para infectar el equipo."
+      ],
+      [
+       "Pago la factura para evitar mora.",
+       "Podrías pagar un fraude. Verifica siempre antes de pagar."
+      ]
+     ],
+     "right": 0
+    },
+    {
+     "id": 227,
+     "kind": "prueba",
+     "title": "Un proveedor te pide cambiar la cuenta de pago",
+     "scene": "El correo conserva el logotipo habitual y pide pagar hoy. Incluye un nuevo teléfono para resolver dudas.",
+     "prompt": "¿Cómo verificas la solicitud?",
+     "options": [
+      [
+       "Llamo al teléfono nuevo que figura en el mensaje.",
+       "Ese teléfono procede del mensaje que quieres verificar."
+      ],
+      [
+       "Confirmo por el contacto registrado antes de modificar el pago.",
+       "Exacto: un canal independiente ayuda a comprobar quién solicita el cambio."
+      ],
+      [
+       "Pago y verifico después.",
+       "Un pago a una cuenta falsa casi nunca se recupera."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 228,
+     "kind": "prueba",
+     "title": "Videollamada del directivo",
+     "scene": "En una videollamada breve, alguien que parece tu director te pide autorizar de inmediato un pago a un tercero. La imagen se corta un poco.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Autorizo: lo estoy viendo y oyendo.",
+       "Hoy se pueden falsificar voz y video. Verlo no prueba nada."
+      ],
+      [
+       "Pido que me envíe la orden por correo y la autorizo ahí.",
+       "El correo también puede ser falso. Verifica por otro canal."
+      ],
+      [
+       "Digo que lo confirmaré, cuelgo y lo llamo a su número registrado; el pago requiere la aprobación de quien corresponde.",
+       "Correcto. Verificar por otro canal es la defensa contra los deepfakes."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 229,
+     "kind": "prueba",
+     "title": "Proveedor nuevo con un precio increíble",
+     "scene": "Un proveedor desconocido insiste en venderte materia prima a un precio muy inferior al del mercado y pide un anticipo de inmediato.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Pago el anticipo para asegurar el precio.",
+       "Un precio demasiado bueno y un anticipo urgente son señales de estafa."
+      ],
+      [
+       "No pago y lo consulto primero con mi líder.",
+       "Correcto. Un proveedor nuevo se valida con quien corresponde antes de cualquier pago."
+      ],
+      [
+       "Pago la mitad para reducir el riesgo.",
+       "Perderías igualmente ese dinero. Primero se valida el proveedor."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 230,
+     "kind": "prueba",
+     "title": "Un reembolso inesperado",
+     "scene": "Te llega un correo que dice que te devolverán un dinero y pide tu cuenta y tu clave bancaria para «procesar el reembolso».",
+     "prompt": "¿Qué señal es decisiva?",
+     "options": [
+      [
+       "Que pide tu clave bancaria: ninguna entidad legítima lo hace.",
+       "Correcto. Las entidades reales nunca piden tu clave."
+      ],
+      [
+       "Que habla de dinero.",
+       "El tema no define el engaño."
+      ],
+      [
+       "Que llega en horario de oficina.",
+       "La hora no prueba nada."
+      ]
+     ],
+     "right": 0
+    },
+    {
+     "id": 231,
+     "kind": "prueba",
+     "title": "Pago urgente fuera de horario",
+     "scene": "Son las 6:50 p. m. Te piden por correo un pago «que no puede esperar a mañana» a un beneficiario nuevo.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Lo hago: la urgencia lo justifica.",
+       "La urgencia es justo lo que usan los defraudadores."
+      ],
+      [
+       "Lo hago si el monto es bajo.",
+       "Un monto bajo repetido muchas veces también es fraude."
+      ],
+      [
+       "Lo dejo para el proceso normal de verificación y aprobación.",
+       "Correcto. Un pago legítimo sobrevive a una verificación."
+      ]
+     ],
+     "right": 2
+    }
+   ],
+   "img": "confirma"
+  },
+  {
+   "id": 4,
+   "k": "Dispositivos y datos",
+   "intro": "Memorias, redes, programas y archivos: así se cuidan en los equipos de Plastitec.",
+   "why": "Cada memoria, programa y archivo es una puerta. Un gesto pequeño, como conectar una USB que encontraste, puede afectar a toda la red. La buena noticia: unos pocos hábitos cierran la mayoría de esas puertas.",
+   "lesson": [
+    "Los puertos USB están bloqueados: si necesitas llevar o traer archivos, pide apoyo a TI.",
+    "Los programas los instala solo TI, y en los equipos de la empresa no se guarda material personal.",
+    "La red de invitados es para las visitas y no garantiza confidencialidad: el trabajo va por la red corporativa.",
+    "Los archivos de trabajo se guardan y se comparten solo por medios autorizados."
+   ],
+   "impacts": [
+    "Un dispositivo infectado puede propagarse desde un computador hasta sistemas de la planta.",
+    "Un archivo enviado a una cuenta personal sale para siempre del control de la empresa.",
+    "Las copias de seguridad son lo que permite volver a trabajar tras un incidente."
+   ],
+   "commits": [
+    "No conectaré dispositivos desconocidos y los entregaré a TI.",
+    "Pediré a TI cualquier programa que necesite y no guardaré material personal en el equipo.",
+    "Guardaré mi trabajo en la ubicación que indique TI, no solo en mi escritorio."
+   ],
+   "guide": 12,
+   "pub": true,
+   "qs": [
+    {
+     "id": 232,
+     "kind": "taller",
+     "title": "La memoria encontrada",
+     "scene": "Encuentras una memoria USB con la etiqueta «Nóminas 2026» junto a la entrada.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "La conecto a mi computador para ver de quién es.",
+       "Es una técnica común (baiting) para infectar equipos. Nunca conectes dispositivos desconocidos."
+      ],
+      [
+       "No la conecto y la entrego a TI.",
+       "Bien hecho. TI puede revisarla en un entorno seguro."
+      ],
+      [
+       "La conecto a un computador viejo, que no importa.",
+       "Aun así podría propagarse a la red. Entrégala a TI."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 233,
+     "kind": "taller",
+     "title": "El Wi-Fi del café",
+     "scene": "Estás fuera de la oficina con el computador de la empresa y solo hay Wi-Fi abierto llamado «Cafe_Gratis».",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Me conecto y trabajo con normalidad.",
+       "En una red abierta otras personas podrían espiar tu tráfico o suplantar la red."
+      ],
+      [
+       "Me conecto, pero no abro correos.",
+       "El riesgo está en la conexión, no solo en el correo."
+      ],
+      [
+       "No consulto información de la empresa en esa red y pregunto a TI cómo conectarme de forma segura.",
+       "Correcto. Las redes abiertas no ofrecen garantías; TI te orienta sobre la mejor opción."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 234,
+     "kind": "taller",
+     "title": "El archivo en tu correo personal",
+     "scene": "Quieres terminar un informe en casa y piensas reenviártelo a tu correo personal.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "No lo reenvío y uso los medios autorizados o pido autorización al líder de mi proceso y a TI.",
+       "Correcto. La información de la empresa debe permanecer en canales autorizados."
+      ],
+      [
+       "Lo envío: es solo uno y es para trabajar.",
+       "Fuera de la empresa se pierde el control del archivo."
+      ],
+      [
+       "Lo subo a un servicio gratuito de archivos.",
+       "Los servicios no autorizados no cumplen las políticas de la empresa."
+      ]
+     ],
+     "right": 0
+    },
+    {
+     "id": 235,
+     "kind": "prueba",
+     "title": "Una memoria USB en el parqueadero",
+     "scene": "Encuentras una memoria USB sin etiqueta junto a tu carro.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "La conecto para ver quién es su dueño.",
+       "Es justo lo que el atacante espera. No lo hagas."
+      ],
+      [
+       "No la conecto y la entrego a TI.",
+       "Correcto."
+      ],
+      [
+       "La conecto en mi computador personal.",
+       "También puede infectarlo y luego llegar a la empresa."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 236,
+     "kind": "prueba",
+     "title": "Aviso de actualización pendiente",
+     "scene": "Llevas varios días con el mensaje «Reiniciar para actualizar» pendiente.",
+     "prompt": "¿Qué debes hacer?",
+     "options": [
+      [
+       "Reiniciar en un momento oportuno: las actualizaciones cierran fallas conocidas.",
+       "Correcto. Posponer demasiado deja abiertas puertas que los atacantes ya conocen."
+      ],
+      [
+       "Seguir ignorándolo: funciona bien.",
+       "Que funcione no significa que sea seguro."
+      ],
+      [
+       "Desactivar las actualizaciones.",
+       "Sería dejar el equipo sin protección."
+      ]
+     ],
+     "right": 0
+    },
+    {
+     "id": 237,
+     "kind": "prueba",
+     "title": "Un programa «gratis» de internet",
+     "scene": "Necesitas un editor de PDF y encuentras una versión «completa gratis» en un sitio desconocido.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "La descargo: es gratis y rápida.",
+       "Las versiones «crackeadas» suelen traer malware."
+      ],
+      [
+       "La descargo y la analizo con el antivirus.",
+       "Aun así puede traer amenazas no detectadas."
+      ],
+      [
+       "Pido a TI que lo evalúe e instale: solo TI instala programas.",
+       "Correcto. En los equipos de la empresa el software lo instala únicamente TI."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 238,
+     "kind": "prueba",
+     "title": "El informe solo en tu escritorio",
+     "scene": "Trabajaste una semana en un informe que solo está en el escritorio de tu computador. Hoy el equipo no enciende.",
+     "prompt": "¿Qué habría evitado el problema?",
+     "options": [
+      [
+       "Nada: es mala suerte.",
+       "Se puede prevenir con buenas prácticas."
+      ],
+      [
+       "Guardar el trabajo en la ubicación autorizada por TI y no solo en el escritorio local.",
+       "Correcto. Lo que solo está en el escritorio local puede perderse."
+      ],
+      [
+       "Imprimir el informe cada día.",
+       "Es incómodo y no protege los datos digitales."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 239,
+     "kind": "prueba",
+     "title": "Cargar el celular en el computador",
+     "scene": "Tu celular se queda sin batería y piensas cargarlo en el puerto USB del computador de trabajo.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Uso un cargador de pared y evito conectar dispositivos personales al computador.",
+       "Correcto. Los puertos USB están bloqueados por seguridad y, además, pueden transferir datos y programas."
+      ],
+      [
+       "Lo cargo en el computador: es solo energía.",
+       "El puerto también permite intercambio de datos."
+      ],
+      [
+       "Lo cargo en el computador de planta.",
+       "Es todavía más delicado: no conectes dispositivos a equipos de producción."
+      ]
+     ],
+     "right": 0
+    },
+    {
+     "id": 256,
+     "kind": "taller",
+     "title": "La memoria que necesitas llevar",
+     "scene": "Necesitas pasar un archivo de trabajo a otra persona y tu equipo no reconoce tu memoria USB personal.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Busco un equipo donde sí funcione para copiar el archivo.",
+       "Los puertos USB están bloqueados a propósito; saltarse ese control deja una puerta abierta."
+      ],
+      [
+       "Solicito apoyo a TI para mover el archivo por un medio autorizado.",
+       "Correcto. Los medios removibles se manejan a través de TI."
+      ],
+      [
+       "Me lo envío a mi correo personal.",
+       "La información de la empresa solo sale por los canales autorizados."
+      ]
+     ],
+     "right": 1
+    }
+   ],
+   "img": "dispositivos"
+  },
+  {
+   "id": 5,
+   "k": "Planta y puestos de trabajo",
+   "intro": "La seguridad también se juega en la planta, la impresora y el relevo de turno.",
+   "why": "En Plastitec, desde el compuesto hasta el ensamble en cuarto limpio, cada lote lleva su número y su trazabilidad. Esa confianza también se cuida en lo digital: una mala decisión en un puesto puede detener una línea o comprometer un registro importante.",
+   "lesson": [
+    "Bloquea la sesión cada vez que te alejas (Windows + L).",
+    "Al terminar la jornada guarda tu trabajo y apaga el equipo correctamente.",
+    "Cada persona entra con su propio usuario, también en equipos compartidos.",
+    "Los equipos de producción no se conectan a memorias ni a dispositivos sin autorización.",
+    "Lleva tu carné visible y entra siempre con tu propia tarjeta.",
+    "Si ves un sello roto o distinto en un contenedor, no lo abras: avisa al responsable."
+   ],
+   "impacts": [
+    "Un equipo de producción afectado puede detener la línea y retrasar entregas.",
+    "Si no sabemos quién hizo qué en un registro, se pierde la trazabilidad.",
+    "Hábitos simples, como bloquear la pantalla, evitan la mayoría de los incidentes de puesto."
+   ],
+   "commits": [
+    "Bloquearé mi sesión cada vez que me aleje del puesto.",
+    "Cerraré mi sesión y apagaré bien el equipo al terminar la jornada.",
+    "No conectaré memorias personales a equipos de producción.",
+    "Llevaré mi carné visible y no dejaré entrar a nadie sin registrar su ingreso.",
+    "Si veo un sello roto o distinto, no lo abriré y avisaré al responsable."
+   ],
+   "guide": 19,
+   "pub": true,
+   "qs": [
+    {
+     "id": 240,
+     "kind": "taller",
+     "title": "Relevo de turno",
+     "scene": "Termina tu turno y la siguiente persona necesita consultar los registros desde la misma estación.",
+     "prompt": "¿Cómo entregas el puesto?",
+     "options": [
+      [
+       "Dejo mi sesión abierta para que continúe sin esperar.",
+       "Las siguientes acciones quedarían asociadas a tu cuenta."
+      ],
+      [
+       "Guardo el trabajo y cierro mi sesión para que ingrese con la suya.",
+       "Correcto. Mantienes la trazabilidad de quién consultó o modificó la información."
+      ],
+      [
+       "Le dejo mi contraseña anotada.",
+       "Es compartir tu clave. Nunca lo hagas."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 241,
+     "kind": "taller",
+     "title": "El proveedor y el acceso remoto",
+     "scene": "Un proveedor de una máquina te pide acceso remoto «para revisar una falla» y te envía un programa para instalar.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Lo instalo para resolver rápido la falla.",
+       "Instalar un programa remoto sin autorización abre una puerta a la red."
+      ],
+      [
+       "Le doy mi usuario para que entre.",
+       "Tu cuenta no se comparte con terceros."
+      ],
+      [
+       "Lo canalizo a TI para que lo revise y, si corresponde, autorice un acceso temporal.",
+       "Correcto. Un acceso remoto de terceros debe pasar antes por TI."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 242,
+     "kind": "taller",
+     "title": "La etiqueta corregida a última hora",
+     "scene": "Al cierre del turno recibes: «Hay un cambio en la etiqueta del lote. Usa el archivo adjunto para imprimir la nueva versión». El cambio no figura en el registro habitual.",
+     "prompt": "¿Qué dato te indica que hace falta verificar el cambio?",
+     "options": [
+      [
+       "Que el asunto incluye el número del lote.",
+       "El número no demuestra que el cambio sea válido."
+      ],
+      [
+       "Que no hay una versión aprobada en el registro habitual.",
+       "Esa es la pista. Consulta la versión autorizada y confirma con Calidad por el canal habitual."
+      ],
+      [
+       "Que el mensaje llegó al final del turno.",
+       "La hora explica la urgencia, no la valida."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 243,
+     "kind": "prueba",
+     "title": "Pantalla desbloqueada",
+     "scene": "Vas a la bodega por dos minutos y vas a dejar el computador con los registros abiertos.",
+     "prompt": "¿Qué haces antes de alejarte?",
+     "options": [
+      [
+       "Bloquear la sesión (Windows + L) antes de alejarme.",
+       "Correcto. Dos minutos son suficientes para que alguien vea o modifique información."
+      ],
+      [
+       "Nada: son solo dos minutos.",
+       "En dos minutos alguien puede copiar o alterar datos."
+      ],
+      [
+       "Bajar el brillo de la pantalla.",
+       "No impide el acceso."
+      ]
+     ],
+     "right": 0
+    },
+    {
+     "id": 244,
+     "kind": "prueba",
+     "title": "Documentos olvidados en la impresora",
+     "scene": "Imprimiste un reporte con datos de lotes y clientes y lo dejaste en la bandeja compartida.",
+     "prompt": "¿Qué debes hacer?",
+     "options": [
+      [
+       "Dejarlo hasta que alguien lo recoja.",
+       "Cualquiera puede leerlo o llevárselo."
+      ],
+      [
+       "Pedirle a un compañero que lo recoja cuando pueda.",
+       "Sigue expuesto. Hazlo tú de inmediato."
+      ],
+      [
+       "Recogerlo de inmediato y, si ya no se necesita, destruirlo de forma segura.",
+       "Correcto. La información impresa también se protege."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 245,
+     "kind": "prueba",
+     "title": "Programa en un USB personal",
+     "scene": "Un operario quiere cargar un programa en una máquina de producción desde su memoria USB personal «porque es más rápido».",
+     "prompt": "¿Qué debe hacer?",
+     "options": [
+      [
+       "Cargarlo: ya lo usó antes en casa.",
+       "Su memoria puede tener malware y detener la producción."
+      ],
+      [
+       "No conectarla y solicitar a TI la carga autorizada.",
+       "Correcto. Los equipos de producción solo reciben medios autorizados."
+      ],
+      [
+       "Cargarlo en su portátil y de ahí a la máquina.",
+       "Es una ruta aún más riesgosa."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 246,
+     "kind": "prueba",
+     "title": "Foto de la pantalla de producción",
+     "scene": "Quieres enviar por WhatsApp una foto de la pantalla de producción a un contacto externo para pedir ayuda con una falla.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "La envío: es solo una foto.",
+       "Puede mostrar datos de lotes, clientes o configuraciones."
+      ],
+      [
+       "La envío, pero sin la cara de nadie.",
+       "El problema es la información de la pantalla."
+      ],
+      [
+       "No la envío y uso los canales de soporte autorizados.",
+       "Correcto. La información interna sale solo por los canales autorizados."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 247,
+     "kind": "prueba",
+     "title": "Un usuario compartido en la máquina",
+     "scene": "En un puesto todos los turnos usan el mismo usuario y contraseña, que están anotados junto al equipo.",
+     "prompt": "¿Qué debería hacerse?",
+     "options": [
+      [
+       "Pedir a TI usuarios individuales y retirar la contraseña anotada.",
+       "Correcto. Cada persona con su acceso permite saber quién hizo qué."
+      ],
+      [
+       "Dejarlo así: es práctico.",
+       "Sin trazabilidad no se puede investigar un error o un incidente."
+      ],
+      [
+       "Cambiar la contraseña cada mes y seguir compartiéndola.",
+       "Compartir la clave sigue siendo el problema."
+      ]
+     ],
+     "right": 0
+    },
+    {
+     "id": 258,
+     "kind": "prueba",
+     "title": "Fin de la jornada",
+     "scene": "Terminó tu turno y piensas dejar el computador encendido con la sesión abierta «para adelantar mañana».",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Lo dejo así: ahorro tiempo al día siguiente.",
+       "Con la sesión abierta, cualquier persona podría usar tu usuario y lo que se haga quedará a tu nombre."
+      ],
+      [
+       "Guardo mi trabajo, cierro la sesión y apago el equipo de forma correcta.",
+       "Correcto. Cada persona entra con su propio usuario y el equipo queda protegido."
+      ],
+      [
+       "Solo bajo la pantalla.",
+       "Bajar la pantalla no cierra la sesión ni apaga el equipo."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 261,
+     "kind": "prueba",
+     "title": "Dos personas, una tarjeta",
+     "scene": "Pasas tu tarjeta en la puerta de un área con control de acceso. Un compañero que dejó la suya en casa te dice: «Pasemos juntos, es solo un minuto».",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Lo dejo pasar: es compañero.",
+       "La tarjeta registra cada ingreso. Si alguien entra detrás de ti, el registro queda incompleto."
+      ],
+      [
+       "Le explico con amabilidad que cada persona entra con su propia tarjeta y le sugiero avisar a su jefe para resolverlo.",
+       "Correcto. Una persona, una entrada: así se cuida el área y se mantiene el registro."
+      ],
+      [
+       "Le presto mi tarjeta un momento.",
+       "Tu tarjeta es personal e intransferible: lo que se haga con ella queda a tu nombre."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 262,
+     "kind": "prueba",
+     "title": "El carné en el bolsillo",
+     "scene": "Llegas a la planta y llevas el carné guardado en el bolsillo porque te estorba.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Lo dejo guardado: todos me conocen.",
+       "El carné visible permite reconocer de inmediato quién está autorizado. Aplica para todas las personas."
+      ],
+      [
+       "Me lo pongo solo cuando llega una visita.",
+       "El carné se lleva visible mientras estés en las instalaciones."
+      ],
+      [
+       "Lo coloco visible y, si lo pierdo, aviso de inmediato a mi jefe.",
+       "Correcto. Un carné visible ayuda a que todos nos cuidemos."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 263,
+     "kind": "prueba",
+     "title": "Un sello que no coincide",
+     "scene": "Llega un contenedor y el número del sello no coincide con el del documento. El conductor tiene afán por descargar.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Lo descargo: el conductor dice que es normal.",
+       "Un sello distinto es una novedad. Se verifica y se documenta antes de abrir."
+      ],
+      [
+       "No lo abro y aviso al responsable para que se haga la inspección documentada.",
+       "Correcto. Ante cualquier novedad en un sello, se revisa y se cambia siguiendo el proceso del área."
+      ],
+      [
+       "Cambio el sello yo mismo para que los números coincidan.",
+       "Un sello no se manipula por cuenta propia: se perdería la evidencia de lo ocurrido."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 264,
+     "kind": "taller",
+     "title": "Cargue con una persona ajena",
+     "scene": "Durante el cargue de un contenedor, una persona ajena a la operación se acerca a «ayudar» y empieza a mover cajas.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Con amabilidad le indico que solo participa el personal autorizado y aviso a quien supervisa el cargue.",
+       "Correcto. El cargue y el descargue se supervisan para que nadie ajeno toque la carga."
+      ],
+      [
+       "La dejo ayudar: así terminamos más rápido.",
+       "Una persona sin autorización cerca de la carga es un riesgo, aunque tenga buena intención."
+      ],
+      [
+       "Me alejo para no tener problemas.",
+       "Si nadie avisa, la carga queda sin control. Comunícalo al responsable."
+      ]
+     ],
+     "right": 0
+    }
+   ],
+   "img": "equipo"
+  },
+  {
+   "id": 6,
+   "k": "Qué hacer ante un incidente",
+   "intro": "Reaccionar a tiempo reduce el daño. Aquí se ensaya qué hacer y a quién avisar.",
+   "why": "Cualquier persona puede encontrarse con una situación dudosa. Lo que marca la diferencia es avisar a tiempo: un reporte en minutos puede evitar horas o días de daño. En Plastitec reportar es una forma de cuidar a todos.",
+   "lesson": [
+    "Detente, no sigas escribiendo datos y avisa a TI de inmediato.",
+    "Si sospechas ransomware: desconecta de la red, no apagues y no pagues.",
+    "Reportar rápido es la mejor decisión: el equipo de TI está para ayudarte.",
+    "Acompaña a quien necesite reportar: entre todos cuidamos la información."
+   ],
+   "impacts": [
+    "Callar una situación sospechosa da ventaja a quien ataca, que actúa mientras nadie lo sabe.",
+    "Un aviso rápido permite aislar el problema antes de que llegue a otros equipos.",
+    "Una cultura donde reportar es natural protege a todas las personas por igual."
+   ],
+   "commits": [
+    "Avisaré a TI de inmediato si dudo o si hice clic en algo que no esperaba.",
+    "Si veo archivos cifrados o un mensaje de rescate, desconectaré el equipo y llamaré a TI.",
+    "Acompañaré a quien necesite reportar, con respeto y sin juicios."
+   ],
+   "guide": 15,
+   "pub": true,
+   "qs": [
+    {
+     "id": 248,
+     "kind": "taller",
+     "title": "Hiciste clic y no pasó nada",
+     "scene": "Abriste un adjunto de un correo dudoso. No ocurrió nada visible y quieres olvidarlo.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Nada: si no pasó nada, no hay problema.",
+       "Muchos programas maliciosos actúan sin que se note."
+      ],
+      [
+       "Espero a ver si ocurre algo raro en los próximos días.",
+       "Se pierde tiempo valioso para contener un posible daño."
+      ],
+      [
+       "Aviso de todos modos a TI con la hora y el asunto del correo.",
+       "Correcto. Un reporte a tiempo permite revisar el equipo y proteger a los demás."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 249,
+     "kind": "taller",
+     "title": "Archivos que no abren",
+     "scene": "De pronto varios archivos no abren y aparece un mensaje que pide dinero para recuperarlos.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Apago el computador a la fuerza y lo vuelvo a encender.",
+       "Apagar y encender puede perder información útil y no frena la propagación."
+      ],
+      [
+       "Desconecto el cable de red o el Wi-Fi, no apago ni borro nada y llamo a TI de inmediato.",
+       "Correcto. Aislar el equipo frena que el ataque se propague."
+      ],
+      [
+       "Intento pagar para recuperar mis archivos.",
+       "No se debe pagar ni negociar por cuenta propia."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 250,
+     "kind": "taller",
+     "title": "Perdiste el portátil o el celular",
+     "scene": "Te das cuenta de que perdiste el celular que usas para el correo de la empresa.",
+     "prompt": "¿Qué haces primero?",
+     "options": [
+      [
+       "Aviso de inmediato a TI y a mi jefe, y cambio mis claves.",
+       "Correcto. Cada hora cuenta para evitar que alguien acceda a tu información."
+      ],
+      [
+       "Espero uno o dos días por si aparece.",
+       "Ese tiempo basta para que alguien acceda a tu información."
+      ],
+      [
+       "Solo cambio la contraseña de mi correo personal.",
+       "Lo importante es la información de la empresa."
+      ]
+     ],
+     "right": 0
+    },
+    {
+     "id": 251,
+     "kind": "prueba",
+     "title": "Tu clave en una página dudosa",
+     "scene": "Hiciste clic en un enlace extraño y escribiste tu usuario y contraseña. Ahora ves que la página no era la real.",
+     "prompt": "¿Qué es lo mejor que puedes hacer?",
+     "options": [
+      [
+       "No decir nada para evitar problemas.",
+       "Callar da tiempo al atacante. Reportar a tiempo ayuda a proteger tu cuenta."
+      ],
+      [
+       "Avisar a TI de inmediato y cambiar mi contraseña desde un equipo seguro.",
+       "Exacto. Cada minuto cuenta. Cuéntale a TI qué escribiste y en qué página."
+      ],
+      [
+       "Cambiar la contraseña por otra parecida.",
+       "Un cambio mínimo se adivina fácilmente. Además hay que avisar."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 252,
+     "kind": "prueba",
+     "title": "Mensaje de rescate en pantalla",
+     "scene": "Aparece una pantalla roja: «Tus archivos fueron cifrados. Paga en 48 horas o los perderás».",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Pago rápido para no perder nada.",
+       "Pagar no garantiza recuperar los archivos y financia al delincuente."
+      ],
+      [
+       "Intento borrar el programa por mi cuenta.",
+       "Puedes destruir evidencia y no frenas la propagación."
+      ],
+      [
+       "Desconecto el equipo de la red, no lo apago y aviso de inmediato a TI.",
+       "Correcto. TI sabrá cómo contener el problema."
+      ]
+     ],
+     "right": 2
+    },
+    {
+     "id": 253,
+     "kind": "prueba",
+     "title": "¿Reportar o callar?",
+     "scene": "Te das cuenta de que respondiste a un correo sospechoso y te da vergüenza avisar.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Aviso a TI cuanto antes: reportar es la mejor decisión.",
+       "Correcto. Avisar a tiempo ayuda a todos. Esconderlo agrava el daño."
+      ],
+      [
+       "Espero a ver qué pasa.",
+       "El tiempo juega a favor del atacante."
+      ],
+      [
+       "Se lo cuento solo a un compañero de confianza.",
+       "Un compañero no puede contener el incidente. Solo TI."
+      ]
+     ],
+     "right": 0
+    },
+    {
+     "id": 254,
+     "kind": "prueba",
+     "title": "Un compañero cayó en phishing",
+     "scene": "Un compañero te cuenta, preocupado, que hizo clic en un enlace falso hace una hora y no ha dicho nada.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Le digo que fue un descuido y que ya no hay remedio.",
+       "Eso no ayuda y puede aumentar el miedo a reportar."
+      ],
+      [
+       "Lo acompaño a avisar a TI ahora mismo y le recuerdo que reportar es lo correcto.",
+       "Correcto. Una cultura de apoyo hace que más personas reporten a tiempo."
+      ],
+      [
+       "No digo nada: no es mi asunto.",
+       "Ayudar a reportar protege a toda la empresa."
+      ]
+     ],
+     "right": 1
+    },
+    {
+     "id": 255,
+     "kind": "prueba",
+     "title": "El mismo correo llega a todos",
+     "scene": "Varios compañeros reciben el mismo correo sospechoso con un adjunto.",
+     "prompt": "¿Qué haces?",
+     "options": [
+      [
+       "Lo reenvío al grupo para avisar.",
+       "Reenviarlo propaga el riesgo."
+      ],
+      [
+       "Lo borro y sigo con lo mío.",
+       "TI no podría detectar a quién más le llegó."
+      ],
+      [
+       "No lo abro, lo reporto a TI con la hora y el asunto, y aviso al equipo por el canal oficial.",
+       "Correcto. Un reporte colectivo ayuda a bloquear la campaña."
+      ]
+     ],
+     "right": 2
+    }
+   ],
+   "img": "reporta"
+  }
+ ],
+ "areas": [
+  {
+   "id": 1,
+   "k": "Compuesto en granza",
+   "what": "Se preparan y mezclan los materiales hasta obtener la granza (el peletizado) con la que se fabrica todo lo demás.",
+   "risk": "Las fórmulas y proporciones son información valiosa. Si alguien las copia o las altera, se afecta la calidad del producto y su confidencialidad.",
+   "habit": "No envíes fórmulas ni fichas por correo o chat personal. Guárdalas solo en las carpetas autorizadas; el permiso se pide por correo y lo aprueba el líder del proceso.",
+   "guide": 28,
+   "pub": true,
+   "img": ""
+  },
+  {
+   "id": 2,
+   "k": "Extrusión",
+   "what": "Las máquinas transforman la granza en película, manga y tubo.",
+   "risk": "Si alguien cambia los parámetros de una máquina o la detiene por un virus, se pierde producción y material.",
+   "habit": "No conectes memorias ni equipos personales a las máquinas. Los cambios de parámetros solo los hace quien está autorizado.",
+   "guide": 19,
+   "pub": true,
+   "img": ""
+  },
+  {
+   "id": 3,
+   "k": "Inyección",
+   "what": "Se inyectan piezas como los puertos y las tapas twist-off de las bolsas.",
+   "risk": "Los programas de las máquinas y de los moldes pueden quedar bloqueados o alterados por un programa malicioso.",
+   "habit": "Cualquier carga de programas se pide a TI: los puertos USB están bloqueados y los medios removibles se manejan a través de TI.",
+   "guide": 12,
+   "pub": true,
+   "img": ""
+  },
+  {
+   "id": 4,
+   "k": "Soldadura e impresión",
+   "what": "Se sueldan las bolsas y se imprime la información del producto, incluido el número de lote.",
+   "risk": "Una instrucción de impresión falsa o manipulada puede dejar mal identificado un lote de un producto médico.",
+   "habit": "Antes de imprimir una etiqueta «corregida», confirma la versión aprobada con Calidad por el canal de siempre.",
+   "guide": 5,
+   "pub": true,
+   "img": ""
+  },
+  {
+   "id": 5,
+   "k": "Cuarto limpio y ensamble",
+   "what": "Se arman bolsas, tubos y dispositivos en condiciones controladas.",
+   "risk": "Los registros de proceso y de lote son la prueba de que todo se hizo bien. Si se pierden o se alteran, se pierde la trazabilidad.",
+   "habit": "Entra siempre con tu propio usuario, bloquea la sesión al alejarte, ciérrala al terminar y no compartas contraseñas en los puestos.",
+   "guide": 9,
+   "pub": true,
+   "img": ""
+  },
+  {
+   "id": 6,
+   "k": "Calidad y trazabilidad",
+   "what": "Ensayos, certificados y documentos de cada lote para cada cliente.",
+   "risk": "Un correo falso de un «cliente» o «auditor» podría pedir certificados o resultados de ensayos. Entregarlos a quien no corresponde expone información confidencial.",
+   "habit": "Verifica quién pide la información y por qué canal. Envía los certificados solo a quien corresponda, desde el correo corporativo y con autorización.",
+   "guide": 27,
+   "pub": true,
+   "img": ""
+  },
+  {
+   "id": 7,
+   "k": "Compras y logística",
+   "what": "Se compran materias primas, se reciben y se despachan pedidos.",
+   "risk": "Las facturas falsas, los cambios de cuenta y las fichas técnicas trampa llegan justo a esta área.",
+   "habit": "Confirma todo cambio de cuenta por el contacto registrado, no abras adjuntos que no esperabas y no envíes información de la compañía a terceros sin autorización. Si el sello de un contenedor está roto o no coincide con el documento, no lo abras y avisa al responsable.",
+   "guide": 8,
+   "pub": true,
+   "img": ""
+  },
+  {
+   "id": 8,
+   "k": "Administración y apoyo",
+   "what": "Finanzas, talento humano, gerencia y sistemas.",
+   "risk": "Son el blanco favorito de la suplantación del gerente, los pagos falsos y el robo de datos personales.",
+   "habit": "Sigue siempre la aprobación de quien corresponde, protege los datos personales de las personas y solicita los permisos de carpetas por correo al líder del proceso.",
+   "guide": 18,
+   "pub": true,
+   "img": ""
+  }
+ ],
+ "poli": {
+  "bubble": true,
+  "greeting": "¿Quieres saber más de mí? Haz clic aquí",
+  "tips": [
+   "Piensa, verifica, reporta: tres pasos que cuidan a todo el equipo.",
+   "¿Un correo con afán y un enlace? Respira y verifica antes de hacer clic.",
+   "Tu contraseña es personal e intransferible: ni a TI ni a tu jefe se la compartes.",
+   "Sigue los requisitos de contraseña que define la política de TI.",
+   "Los puertos USB están bloqueados: si necesitas mover un archivo, pide apoyo a TI.",
+   "Bloquea tu sesión cada vez que te levantes: Windows + L.",
+   "Al terminar la jornada, guarda tu trabajo y apaga bien el equipo.",
+   "El correo de Plastitec es para el trabajo: no envíes información de la compañía a terceros sin autorización.",
+   "La red de invitados es para las visitas y no garantiza confidencialidad.",
+   "¿Cambio de cuenta bancaria por correo? Confírmalo con el contacto registrado.",
+   "¿Necesitas acceso a una carpeta? Pídelo por correo; lo aprueba el líder del proceso.",
+   "Lleva tu carné visible: ayuda a que todos nos reconozcamos y cuidemos la planta.",
+   "Una persona, una entrada: pasa siempre con tu propia tarjeta.",
+   "Si ves a una visita sola, acércate con amabilidad y ayúdala a encontrar a su anfitrión.",
+   "¿Un sello roto o distinto en un contenedor? No lo abras: avisa al responsable.",
+   "Reportar a tiempo es ayudar a todos.",
+   "Ante la duda, pregunta. Es mejor confirmar que lamentar.",
+   "Si no reconoces a alguien en un área restringida, avisa con amabilidad a su responsable."
+  ]
+ },
+ "report": {
+  "email": "Soporte.ti@plastitec.co",
+  "url": "http://cait.plastitec-sa.com/"
+ },
+ "sgsi": {
+  "daruma": "",
+  "docs": "",
+  "sections": [
+   {
+    "id": 1,
+    "k": "¿Qué es el SGSI y por qué es importante para Plastitec?",
+    "hint": "Explica con palabras sencillas qué es el sistema de gestión de seguridad de la información y menciona que existe una política de seguridad de TI aprobada por la gerencia.",
+    "body": "El sistema de gestión de seguridad de la información (SGSI) es la forma ordenada en que una empresa cuida su información: qué reglas sigue, quién se encarga de qué y cómo mejora con el tiempo.\n\nPlastitec cuenta con una política de seguridad de TI aprobada por la gerencia. Esa política cubre las contraseñas, el bloqueo de sesión, las memorias USB, las redes, el antivirus, las conexiones con bancos, nómina y entidades del Estado, y el reporte de incidentes.\n\nLa información está en todas partes: en un correo, en un registro de lote, en una carpeta compartida, en una etiqueta o en una conversación. Cuidarla protege a nuestros clientes, a nuestros compañeros y la confianza que hemos construido.\n\nEsta sección reúne, en lenguaje sencillo, lo que ya hacemos y lo que cada persona puede hacer desde su puesto. Para conocer los requisitos exactos, consulta la política de TI vigente en el gestor documental.",
+    "pub": true
+   },
+   {
+    "id": 2,
+    "k": "Confidencialidad, integridad y disponibilidad",
+    "hint": "Qué significa cada una de las tres propiedades, con un ejemplo de la planta o de la oficina.",
+    "body": "Cuidar la información es cuidar tres cosas:\n\n· Confidencialidad: que la información la vea solo quien corresponde. Ejemplo: una fórmula o una lista de clientes no se envía a terceros sin autorización.\n· Integridad: que la información sea correcta y no se cambie sin permiso. Ejemplo: usar solo la versión aprobada de una etiqueta de lote.\n· Disponibilidad: que la información esté cuando se necesita. Ejemplo: poder consultar un registro al empezar el turno.",
+    "pub": true
+   },
+   {
+    "id": 3,
+    "k": "Correo corporativo",
+    "hint": "Lo que ya hacemos con el correo de la empresa.",
+    "body": "El correo de Plastitec es una herramienta de trabajo. Lo que ya hacemos:\n\n· Lo usamos para asuntos laborales.\n· Incluimos la firma electrónica y el texto de protección de datos en cada envío.\n· No abrimos enlaces ni adjuntos de origen dudoso.\n· No enviamos información de la compañía a terceros sin autorización.\n\nSi dudas de un mensaje, consúltalo con TI antes de actuar.",
+    "pub": true
+   },
+   {
+    "id": 4,
+    "k": "Equipos y puesto de trabajo",
+    "hint": "Lo que ya hacemos con los computadores y el puesto.",
+    "body": "Tu equipo y tu puesto son la primera barrera de protección. Lo que ya hacemos:\n\n· Bloqueamos la sesión cuando nos alejamos del puesto (Windows + L).\n· Apagamos correctamente el equipo al terminar la jornada.\n· La instalación de programas es exclusiva de TI.\n· No desactivamos el antivirus de los equipos.\n· No almacenamos material personal en los equipos ni en los servidores de la empresa.",
+    "pub": true
+   },
+   {
+    "id": 5,
+    "k": "Contraseñas",
+    "hint": "Lo que ya hacemos con las contraseñas. No incluyas números ni formatos: los requisitos los define la política de TI.",
+    "body": "Tu contraseña es la llave de tu trabajo. Lo que ya hacemos:\n\n· Es personal e intransferible: no se comparte con nadie.\n· Los requisitos de la contraseña y su cambio periódico los define la política de TI; síguelos cuando el sistema te lo indique.\n· Lo que se haga con tu usuario queda a tu nombre.",
+    "pub": true
+   },
+   {
+    "id": 6,
+    "k": "Red y accesos",
+    "hint": "Lo que ya hacemos con las redes, los puertos USB y los permisos.",
+    "body": "Cada red y cada permiso tienen un propósito. Lo que ya hacemos:\n\n· Los puertos USB de los equipos están bloqueados; si necesitas mover archivos, pide apoyo a TI.\n· La red de invitados es para las visitas: no garantiza confidencialidad y TI la monitorea.\n· El permiso para una carpeta compartida se solicita por correo y lo aprueba el líder del proceso.\n· Las conexiones con bancos, nómina y entidades del Estado se manejan bajo los requisitos de la política de TI.",
+    "pub": true
+   },
+   {
+    "id": 7,
+    "k": "Uso de internet",
+    "hint": "Lo que ya hacemos con internet en los equipos de la empresa.",
+    "body": "Internet es una herramienta de trabajo. Lo que ya hacemos:\n\n· Lo usamos para las tareas del cargo.\n· No se permiten las descargas ilegales, los juegos, las apuestas ni el contenido sexual, racista u hostil.",
+    "pub": true
+   },
+   {
+    "id": 8,
+    "k": "Seguridad física",
+    "hint": "Lo que ya hacemos en las puertas, las áreas y la planta. No des detalles de cámaras: horarios, conservación ni quién las monitorea.",
+    "body": "La información también se cuida en las puertas y en la planta. Entre los controles que ya existen están las tarjetas y llaves de acceso, las cámaras, las áreas críticas y los lockers.\n\nTu parte:\n· Tu tarjeta y tus llaves son personales: no las prestes.\n· Entra a las áreas críticas solo con autorización.\n· Si no reconoces a alguien en un área restringida, avisa con amabilidad a su responsable.",
+    "pub": true
+   },
+   {
+    "id": 9,
+    "k": "Acceso físico y visitantes",
+    "hint": "Cómo se controla el ingreso de personas y qué se espera de las visitas. Solo reglas generales; no incluyas datos de personas ni registros.",
+    "body": "Controlar quién entra protege a las personas, a los productos y a la información. Lo que ya hacemos:\n\n· Las tarjetas de proximidad registran los ingresos y son personales.\n· Llevamos el carné de identificación visible.\n· Las visitas se registran y autorizan el tratamiento de sus datos personales (Ley 1581 de 2012).\n· Las llaves se controlan con un listado maestro.\n· Los vehículos y los contenedores se inspeccionan.\n\nCon las visitas:\n· Presentan su documento de identidad y llevan el carné de visitante visible.\n· Las acompañamos durante todo su recorrido.\n· No se permiten armas ni drogas.\n· Al salir, registran su salida.\n· Si ves una actividad sospechosa, avisa al responsable del área o a TI por «Reportar un incidente».\n\nTu parte: una persona, una entrada. Pasa siempre con tu propia tarjeta y no dejes entrar a nadie sin registrar su ingreso.",
+    "pub": true
+   },
+   {
+    "id": 10,
+    "k": "Contenedores, sellos y cadena de suministro",
+    "hint": "Cómo se cuida la carga y qué hace cada persona. Solo reglas generales, sin códigos ni formatos internos.",
+    "body": "Lo que entra y sale de la planta también hace parte de la seguridad. El sello es la señal visible de que nadie abrió la carga en el camino. Lo que ya hacemos:\n\n· Antes de abrir un contenedor se hace una inspección que queda documentada.\n· Usamos sellos de alta seguridad.\n· Durante el cargue y el descargue hay supervisión.\n· Si hay una novedad en un sello, este se cambia.\n\nTambién revisamos de forma periódica los riesgos de la cadena de suministro, valorando qué tan probable es cada uno y qué consecuencia tendría.\n\nTu parte:\n· No abras ni cambies un sello por tu cuenta.\n· Si ves un sello roto, distinto o que no coincide con el documento, avisa al responsable del área.\n· Si una persona ajena se acerca a la carga, indícale con amabilidad que solo participa el personal autorizado y avisa.",
+    "pub": true
+   },
+   {
+    "id": 11,
+    "k": "Roles y responsabilidades",
+    "hint": "Quién hace qué, en lenguaje cotidiano.",
+    "body": "Cuidar la información es tarea de todos:\n\n· Cada colaborador cuida su usuario, su equipo y la información que maneja, y avisa a TI ante cualquier duda.\n· Los líderes de proceso aprueban los permisos de acceso a las carpetas de su proceso.\n· TI instala los programas, apoya el cumplimiento de la política de TI y monitorea la red de invitados.",
+    "pub": true
+   },
+   {
+    "id": 12,
+    "k": "En qué seguimos trabajando",
+    "hint": "Mensaje general y positivo sobre la mejora continua; no nombres vacíos ni contradicciones, ni afirmes que existen procedimientos que no existen.",
+    "body": "Cuidar la información es un trabajo continuo. Seguimos fortaleciendo la gestión de incidentes, la clasificación de la información y la unificación de nuestras políticas y guías, para que sean cada vez más claras y fáciles de aplicar.\n\nMientras tanto, tú ya aportas mucho: ante cualquier situación sospechosa, avisa a TI. Puedes ver cómo en «Reportar un incidente».",
+    "pub": true
+   }
+  ]
+ },
+ "campaign": "normal",
+ "campaignPrev": null,
+ "images": [
+  {
+   "id": "accesos",
+   "file": "poli-accesos.png",
+   "label": "Contraseñas y accesos",
+   "group": "pose"
+  },
+  {
+   "id": "dispositivos",
+   "file": "poli-dispositivos.png",
+   "label": "Dispositivos y datos",
+   "group": "pose"
+  },
+  {
+   "id": "nube",
+   "file": "poli-nube.png",
+   "label": "Información y nube",
+   "group": "pose"
+  },
+  {
+   "id": "trabajo-remoto",
+   "file": "poli-trabajo-remoto.png",
+   "label": "Trabajo remoto seguro",
+   "group": "pose"
+  },
+  {
+   "id": "frena",
+   "file": "poli-frena.png",
+   "label": "Piensa: haz una pausa",
+   "group": "pose"
+  },
+  {
+   "id": "verifica",
+   "file": "poli-verifica.png",
+   "label": "Verifica por otro canal",
+   "group": "pose"
+  },
+  {
+   "id": "reporta",
+   "file": "poli-reporta.png",
+   "label": "Reporta a tiempo",
+   "group": "pose"
+  },
+  {
+   "id": "confirma",
+   "file": "poli-confirma.png",
+   "label": "Confirma antes de pagar",
+   "group": "pose"
+  },
+  {
+   "id": "equipo",
+   "file": "poli-equipo.png",
+   "label": "Todo el equipo protege",
+   "group": "pose"
+  },
+  {
+   "id": "origen",
+   "file": "poli-origen.png",
+   "label": "El origen de Poli en la planta",
+   "group": "pose"
+  },
+  {
+   "id": "halloween",
+   "file": "poli-halloween.png",
+   "label": "Poli en Halloween",
+   "group": "season"
+  },
+  {
+   "id": "amor-amistad",
+   "file": "poli-amor-amistad.png",
+   "label": "Poli en Amor y amistad",
+   "group": "season"
+  },
+  {
+   "id": "independencia",
+   "file": "poli-independencia.png",
+   "label": "Poli en la Independencia",
+   "group": "season"
+  },
+  {
+   "id": "velitas",
+   "file": "poli-velitas.png",
+   "label": "Poli en el Día de las Velitas",
+   "group": "season"
+  },
+  {
+   "id": "navidad",
+   "file": "poli-navidad.png",
+   "label": "Poli en Navidad",
+   "group": "season"
+  },
+  {
+   "id": "transparente",
+   "file": "poli-transparente.png",
+   "label": "Poli solo (sin fondo)",
+   "group": "icon"
+  },
+  {
+   "id": "icono-halloween",
+   "file": "poli-icono-halloween.png",
+   "label": "Ícono de Halloween",
+   "group": "icon"
+  },
+  {
+   "id": "icono-amor-amistad",
+   "file": "poli-icono-amor-amistad.png",
+   "label": "Ícono de Amor y amistad",
+   "group": "icon"
+  },
+  {
+   "id": "icono-independencia",
+   "file": "poli-icono-independencia.png",
+   "label": "Ícono de la Independencia",
+   "group": "icon"
+  },
+  {
+   "id": "icono-velitas",
+   "file": "poli-icono-velitas.png",
+   "label": "Ícono de las Velitas",
+   "group": "icon"
+  },
+  {
+   "id": "icono-navidad",
+   "file": "poli-icono-navidad.png",
+   "label": "Ícono de Navidad",
+   "group": "icon"
+  }
+ ],
+ "season": "normal",
+ "seasonV": 2,
+ "inboxSkip": [],
+ "contentV": 4
+}
