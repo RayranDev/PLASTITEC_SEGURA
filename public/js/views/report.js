@@ -1,7 +1,7 @@
 /* Incident reporting page. */
 import{esc,mailOk}from'../lib/util.js';
 import{S}from'../state/content.js';
-import{poliSay}from'./components.js';
+import{poliSay,guideLink}from'./components.js';
 
 export function reportHtml(d){
  const email=mailOk(d.email||'')?d.email:'',url=/^https?:\/\/[^\s]+$/.test(d.url||'')?d.url:'';
@@ -14,6 +14,7 @@ export function reportHtml(d){
  </div>
  <h2 style="font-size:24px;letter-spacing:-.03em;margin-top:28px">Qué contar en tu reporte</h2>
  <ul class="rules3"><li>Qué viste o qué pasó, con tus palabras.</li><li>Cuándo ocurrió y en qué equipo o aplicación.</li><li>Si hiciste clic, abriste un archivo o escribiste una contraseña. Cuéntalo con confianza: es justo lo que más ayuda a TI.</li><li>Nunca escribas tu contraseña en el reporte.</li></ul>
+ ${guideLink(32,'Ver buenas prácticas y un ejemplo de reporte ›')}
  ${poliSay('Un consejo de Poli','Si el mensaje llegó a tu correo, no lo reenvíes a tus compañeros. Cuéntaselo a TI por cualquiera de las dos opciones y deja que el equipo lo revise.','ok')}
  ${poliSay('Si ya hiciste clic o diste una contraseña','Repórtalo de inmediato, no esperes a estar seguro. Cuanto antes se sepa, más fácil es proteger tu cuenta y la información de todos.','no')}
  <div class="actions"><a class="primary" href="#aprende">Seguir aprendiendo con Poli</a></div></article>`}

@@ -9,7 +9,7 @@ test('visitors see the base content before anyone signs in', async (t) => {
   const app = await startServer(t);
   const { status, data } = await app.client().get('/api/content');
   assert.equal(status, 200);
-  assert.equal(data.content.news.length, 30);
+  assert.equal(data.content.news.length, 32);
   assert.equal(data.content.routes.length, 7);
   assert.ok(!('inboxSkip' in data.content) && !('nextId' in data.content));
 });
@@ -36,7 +36,7 @@ test('drafts and editorial data are hidden from the public document', async (t) 
   assert.ok(!visible.images.some((i) => i.id === 'img1000'));
   assert.equal(visible.inboxSkip, undefined);
   // The panel still gets everything.
-  assert.equal((await read(admin)).content.news.length, 30);
+  assert.equal((await read(admin)).content.news.length, 32);
 });
 
 test('a stale write is rejected and nothing is lost', async (t) => {
@@ -158,7 +158,7 @@ test('teaser mode only publishes what the teaser and reporting pages need', asyn
 
   for (const role of ['admin', 'editor']) {
     const full = (await read(await app.signedIn(role))).content;
-    assert.equal(full.news.length, 30, role);
+    assert.equal(full.news.length, 32, role);
     assert.equal(full.routes.length, 7, role);
   }
 });

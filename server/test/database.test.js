@@ -12,10 +12,12 @@ import { runBackup } from '../src/services/backup.js';
 import { tempConfig } from './helpers.js';
 
 // Counts produced by the original single-file front end (seed + migrate) at commit 4f488fe.
-const EXPECTED = {
+const ORIGINAL = {
   news: 30, guides: 21, routes: 7, questions: 65, workshopQuestions: 24, reviewQuestions: 41,
   areas: 8, tips: 18, sgsiSections: 12, images: 21,
 };
+// The seed adds two guides: reporting practices (32) and assertive communication (33).
+const EXPECTED = { ...ORIGINAL, news: 32, guides: 23 };
 
 function countContent(content) {
   const questions = content.routes.flatMap((r) => r.qs);
@@ -62,7 +64,7 @@ test('counts match the original front end, when its commit is available', (t) =>
   const code = html.replace(/\r\n/g, '\n');
   const source = code.slice(code.indexOf('const KEY='), code.indexOf('const load=()=>'));
   const original = JSON.parse(vm.runInNewContext(`${source};JSON.stringify(migrate(seed()))`, {}));
-  assert.deepEqual(countContent(original), EXPECTED);
+  assert.deepEqual(countContent(original), ORIGINAL);
 });
 
 test('init-db is idempotent and only replaces the database with --force, after a backup', (t) => {

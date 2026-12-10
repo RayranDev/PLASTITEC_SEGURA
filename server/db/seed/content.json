@@ -253,6 +253,26 @@
    "body": "Los contenedores y los vehículos que entran y salen de la planta también son parte de la seguridad. El sello es la señal visible de que nadie abrió la carga en el camino.\n\nCómo lo cuidamos\n· Antes de abrir un contenedor se hace una inspección que queda documentada.\n· Se usan sellos de alta seguridad.\n· Durante el cargue y el descargue hay supervisión.\n· Si hay una novedad en un sello, este se cambia.\n\nPor qué importa\nUna carga manipulada puede afectar a nuestros clientes y a la confianza de toda la cadena de suministro. Por eso la empresa también revisa de forma periódica los riesgos de esa cadena, valorando qué tan probables son y qué consecuencia tendrían.\n\nSeñales para avisar\n· Un sello roto, flojo, distinto o que no coincide con el documento.\n· Una persona ajena cerca de la carga durante el cargue o el descargue.\n· Un contenedor con marcas de haber sido abierto.\n\nQué hacer · Si ves una de estas señales, no abras ni cambies el sello por tu cuenta. Avisa al responsable del área para que se revise y se documente."
   },
   {
+   "id": 32,
+   "title": "Cómo reportar un caso: buenas prácticas",
+   "cat": "Guía",
+   "featured": false,
+   "pub": true,
+   "date": "2026-12-10",
+   "summary": "Un reporte claro y a tiempo le permite a TI actuar más rápido. No necesitas ser experto: cuenta lo que viste.",
+   "body": "Reportar no es acusar a nadie ni requiere saber de tecnología. Es contar a tiempo algo que no te parece normal, para que TI lo revise.\n\nPor dónde reportar\n· Opción 1: escribe un correo a Soporte.ti@plastitec.co. TI lo registra como un caso en CAIT.\n· Opción 2, si no tienes correo corporativo: entra a CAIT desde el portal de aplicaciones y crea el caso.\n\nQué incluir\n1. Un asunto claro. Por ejemplo: «Correo sospechoso que pide mi contraseña».\n2. Qué pasó, con tus palabras y en orden.\n3. Cuándo ocurrió.\n4. En qué equipo o aplicación.\n5. Qué alcanzaste a hacer: abrir, descargar, hacer clic o escribir datos.\n6. Una captura de pantalla, si la puedes tomar sin volver a abrir el enlace o el archivo.\n\nUn ejemplo\nAsunto: Correo sospechoso que pide mi contraseña\n«Hoy hacia las 9:15 a. m. me llegó a mi correo un mensaje que pedía actualizar mi contraseña. Hice clic en el enlace, pero no escribí ningún dato. Fue en el computador de mi puesto. Adjunto la captura.»\n\nPara tener presente\n· No esperes a estar seguro: ante la duda, reporta.\n· Nunca escribas tu contraseña en el reporte.\n· No reenvíes el mensaje o archivo sospechoso a tus compañeros.\n· No borres el mensaje ni intentes arreglar el problema por tu cuenta.\n· Si hiciste clic o diste una contraseña, cuéntalo. Es justo la información que más ayuda.\n\nQué hacer · Después de reportar, está atento a las indicaciones de TI y cuenta cualquier novedad en el mismo caso."
+  },
+  {
+   "id": 33,
+   "title": "Comunicación asertiva: claridad y respeto al enviar información",
+   "cat": "Guía",
+   "featured": false,
+   "pub": true,
+   "date": "2026-12-10",
+   "summary": "Un mensaje claro, respetuoso y enviado a quien corresponde evita errores y protege la información.",
+   "body": "Comunicar de forma asertiva es decir lo que necesitas con claridad y respeto, sin rodeos y sin agredir. En seguridad importa mucho: un mensaje confuso o enviado a la persona equivocada puede terminar en un error o en información expuesta.\n\nAntes de enviar, pregúntate\n· ¿Quién necesita realmente esta información?\n· ¿Estoy autorizado para compartirla?\n· ¿El medio que voy a usar es el adecuado?\n· ¿Los destinatarios y los adjuntos son los correctos?\n\nCómo escribir el mensaje\n1. Un asunto que diga de qué se trata.\n2. Un saludo breve.\n3. El punto principal en las primeras líneas.\n4. El contexto necesario, sin información de más.\n5. Qué esperas de la otra persona y para cuándo.\n6. Un cierre cordial y tu firma.\n\nUn ejemplo\nEn lugar de: «Necesito eso ya, otra vez no llegó».\nPrueba con: «Hola. Todavía no he recibido el reporte de la semana. ¿Me lo puedes enviar hoy antes de las 3:00 p. m.? Lo necesito para cerrar el informe. Gracias».\n\nTono\n· Habla de los hechos, no de la persona.\n· Evita las mayúsculas sostenidas y los signos repetidos: se leen como un grito.\n· Si el tema te molesta, espera unos minutos antes de responder.\n· Si el asunto es delicado o se está enredando, conversen directamente.\n\nCuida la información\n· Usa «Responder a todos» solo cuando todos necesiten la respuesta.\n· Revisa el historial antes de reenviar: puede llevar datos que el nuevo destinatario no debe ver.\n· No envíes contraseñas por correo ni por chat.\n· No uses cuentas personales para temas de trabajo.\n\nQué hacer · Si enviaste información a quien no era, no lo dejes pasar: avisa a TI por los canales de «Reportar un incidente»."
+  },
+  {
    "id": 22,
    "title": "Ransomware en Colombia: el correo malicioso sigue siendo la puerta",
    "cat": "Actualidad",
