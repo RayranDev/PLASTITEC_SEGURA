@@ -2,6 +2,7 @@ import{adminAction,adminChange,adminInput,adminSubmit}from'./admin/actions.js';
 import{initRelogin}from'./admin/login.js';
 import{resetSystemData}from'./admin/system.js';
 import{initBubble}from'./app/bubble.js';
+import{initMenu}from'./app/menu.js';
 import{publicAction}from'./app/public-actions.js';
 import{route}from'./app/router.js';
 import{api}from'./lib/api.js';
@@ -32,6 +33,7 @@ function bindEvents(){
   window.scrollTo(0,0);
   if(started)$('#app').focus({preventScroll:true});
  });
+ $('.skip').addEventListener('click',e=>{e.preventDefault();app.focus()});
  window.addEventListener('beforeunload',e=>{if(ui.dirty){e.preventDefault();e.returnValue=''}});
 }
 
@@ -48,6 +50,7 @@ async function start(){
  }catch(error){return showLoadError(error)}
  bindEvents();
  initBubble();
+ initMenu();
  initRelogin();
  route();
  started=true;

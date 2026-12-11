@@ -11,7 +11,7 @@ function pbText(text,tip){const m=$('#pbMsg');$('#pbText').textContent=text;$('#
 const pwSeen=()=>{try{return localStorage.getItem('ps-poli-bienvenida')==='1'}catch{return true}};
 function pwClose(){try{localStorage.setItem('ps-poli-bienvenida','1')}catch{}$('#pw').hidden=true;pbSync(curName)}
 let curName='';
-export function pbSync(name){curName=name;const tzb=campaign()==='teaser',wel=!tzb&&S.poli.bubble!==false&&!pwSeen()&&name!=='poli'&&name!=='admin';$('#pw').hidden=!wel;if(name==='poli'&&!pwSeen())try{localStorage.setItem('ps-poli-bienvenida','1')}catch{}$('#pb').hidden=tzb||wel||!(S.poli.bubble!==false&&!pbGone()&&name!=='poli'&&name!=='admin');if($('#pb').hidden)PB.paused=false;if(!PB.tip)$('#pbText').textContent=fx(S.poli.greeting)||GREET}
+export function pbSync(name){curName=name;const tzb=campaign()==='teaser',wel=!tzb&&S.poli.bubble!==false&&!pwSeen()&&name!=='poli'&&name!=='admin'&&name!=='reportar';$('#pw').hidden=!wel;if(name==='poli'&&!pwSeen())try{localStorage.setItem('ps-poli-bienvenida','1')}catch{}$('#pb').hidden=tzb||wel||!(S.poli.bubble!==false&&!pbGone()&&name!=='poli'&&name!=='admin'&&name!=='reportar');if($('#pb').hidden)PB.paused=false;if(!PB.tip)$('#pbText').textContent=fx(S.poli.greeting)||GREET}
 function pbLoop(ms){clearTimeout(PB.t);PB.t=setTimeout(()=>{
  if($('#pb').hidden||PB.paused||RMQ.matches)return pbLoop(1500);
  if(!PB.tip){const tips=(S.poli.tips||[]).map(fx).filter(Boolean);if(!tips.length)return pbLoop(14000);PB.tip=true;pbText(tips[PB.i++%tips.length],true);pbLoop(7000)}
